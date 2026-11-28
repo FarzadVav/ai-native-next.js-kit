@@ -1,0 +1,9 @@
+folders
+files
+features
+shared
+clean-architecture
+app
+layouts
+pages
+route-handlers

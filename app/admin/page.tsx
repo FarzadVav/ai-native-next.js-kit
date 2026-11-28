@@ -1,7 +1,7 @@
-function HomePage() {
+function AdminPage() {
   return (
-    <div>HomePage</div>
+    <div>AdminPage</div>
   )
 }
 
-export default HomePage;
+export default AdminPage;
