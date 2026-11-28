@@ -8,7 +8,10 @@
 
 * Prettier, ESLint, Husky, CI/CD.
 
+* Per commit journals
+
 * Docs:
+  * project-architecture
   * business-logic
   * target-user (persona, identity, story, flow)
 
@@ -23,8 +26,6 @@
 * Skills:
   * rules-code-review
   * testing (unit, integrate, e2e)
-
-* Journals (Per commit)
 
 * AGENTS.md:
   * Ask if anything is vague or there aren't specification
