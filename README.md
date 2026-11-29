@@ -1,4 +1,4 @@
-# Next.js-AI-Dev Framework
+# AI-Native Next.js Kit
 
 * Shared/UI - 8
 * Home, login, user profile, admin pages - 9
