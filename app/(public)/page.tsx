@@ -1,7 +1,7 @@
 function HomePage() {
   return (
-    <div className="flex h-screen w-screen items-center justify-center bg-gray-300 text-gray-700">
-      HomePage
+    <div className="my-6">
+      <div className="px-6">Home Page</div>
     </div>
   );
 }
