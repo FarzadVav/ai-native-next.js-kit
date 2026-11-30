@@ -1,6 +1,5 @@
 # AI-Native Next.js Kit
 
-- Home, login, user profile, admin pages - 9
 - Services/Auth (Fake OTP) - 10
 - Services/DB - 11
 - Features/User - 12
