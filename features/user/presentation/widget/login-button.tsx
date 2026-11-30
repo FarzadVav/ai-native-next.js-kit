@@ -1,3 +1,4 @@
+import LoginForm from "../form/login-form";
 import { Button, ButtonProps } from "@/shared/ui/button";
 import {
   Dialog,
@@ -6,8 +7,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/shared/ui/dialog";
-
-import LoginForm from "../form/login-form";
 
 function LoginButton({ children, ...p }: ButtonProps) {
   return (
