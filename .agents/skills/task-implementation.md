@@ -1,7 +1,7 @@
-* Ask if anything is vague or there aren't specification
+- Ask if anything is vague or there aren't specification
 
-* Breaking down task to a plan
+- Breaking down task to a plan
 
-* Husky (Prettier, ESLint, Build, CI/CD)
+- Husky (Prettier, ESLint, Build, CI/CD)
 
-* Give a commit suggestions after finish the task
+- Give a commit suggestions after finish the task
