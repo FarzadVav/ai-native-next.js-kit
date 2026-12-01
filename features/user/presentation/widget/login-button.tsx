@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 import LoginForm from "../form/login-form";
 import { Button, ButtonProps } from "@/shared/ui/button";
 import {
@@ -9,18 +13,18 @@ import {
 } from "@/shared/ui/dialog";
 
 function LoginButton({ children, ...p }: ButtonProps) {
-  return (
-    <Dialog>
-      <form>
-        <DialogTrigger render={<Button {...p}>{children || "Login"}</Button>} />
-        <DialogContent className="sm:max-w-sm">
-          <DialogHeader>
-            <DialogTitle>Login</DialogTitle>
-          </DialogHeader>
+  const [open, setOpen] = useState(false);
 
-          <LoginForm />
-        </DialogContent>
-      </form>
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={<Button {...p}>{children || "Login"}</Button>} />
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle>Login</DialogTitle>
+        </DialogHeader>
+
+        <LoginForm onSuccess={() => setOpen(false)} />
+      </DialogContent>
     </Dialog>
   );
 }

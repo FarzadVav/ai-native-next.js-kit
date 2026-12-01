@@ -9,7 +9,11 @@ import { DialogClose, DialogFooter } from "@/shared/ui/dialog";
 
 import { logout } from "../user.action";
 
-function LogoutForm() {
+type LogoutFormProps = {
+  onSuccess?: () => void;
+};
+
+function LogoutForm({ onSuccess }: LogoutFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
@@ -34,6 +38,7 @@ function LogoutForm() {
         type: "success",
       });
 
+      onSuccess?.();
       router.replace("/");
       router.refresh();
     } catch {
@@ -57,7 +62,7 @@ function LogoutForm() {
         }
       />
 
-      <Button type="button" onClick={handleLogout} disabled={loading} variant={"destructive"}>
+      <Button type="button" onClick={handleLogout} disabled={loading} variant="destructive">
         {loading ? "Logging out..." : "Yes"}
       </Button>
     </DialogFooter>

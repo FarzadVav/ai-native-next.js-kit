@@ -1,35 +1,102 @@
 "use server";
 
-export async function sendLoginCode(phoneNumber: string) {
-  await new Promise((resolve) => setTimeout(resolve, 500));
+import { APIError } from "better-auth/api";
+import { headers } from "next/headers";
 
-  return {
-    success: true,
-    message: `A verification code was sent to ${phoneNumber}.`,
-  };
-}
+import { auth } from "@/services/auth/auth";
 
-export async function loginWithCode(phoneNumber: string, code: string) {
-  await new Promise((resolve) => setTimeout(resolve, 500));
+export type AuthActionResult = {
+  success: boolean;
+  message: string;
+};
 
-  if (code !== "1234") {
+export async function sendLoginCode(phoneNumber: string): Promise<AuthActionResult> {
+  try {
+    const data = await auth.api.sendPhoneNumberOTP({
+      body: {
+        phoneNumber,
+      },
+      headers: await headers(),
+    });
+
+    return {
+      success: true,
+      message: data.message ?? `A verification code was sent to ${phoneNumber}.`,
+    };
+  } catch (error) {
+    if (error instanceof APIError) {
+      return {
+        success: false,
+        message: error.message,
+      };
+    }
+
     return {
       success: false,
-      message: "Invalid verification code",
+      message: "Could not send the verification code.",
     };
   }
-
-  return {
-    success: true,
-    message: `Successfully logged in with ${phoneNumber}`,
-  };
 }
 
-export async function logout() {
-  await new Promise((resolve) => setTimeout(resolve, 500));
+export async function loginWithCode(phoneNumber: string, code: string): Promise<AuthActionResult> {
+  try {
+    const data = await auth.api.verifyPhoneNumber({
+      body: {
+        phoneNumber,
+        code,
+        disableSession: false,
+        updatePhoneNumber: false,
+      },
+      headers: await headers(),
+    });
 
-  return {
-    success: true,
-    message: "You have been logged out successfully",
-  };
+    if (!data.status) {
+      return {
+        success: false,
+        message: `Failed to log in with ${phoneNumber}`,
+      };
+    }
+
+    return {
+      success: true,
+      message: `Successfully logged in with ${phoneNumber}`,
+    };
+  } catch (error) {
+    if (error instanceof APIError) {
+      return {
+        success: false,
+        message: error.message,
+      };
+    }
+
+    return {
+      success: false,
+      message: "Could not verify the code.",
+    };
+  }
+}
+
+export async function logout(): Promise<AuthActionResult> {
+  try {
+    await auth.api.signOut({
+      headers: await headers(),
+    });
+
+    return {
+      success: true,
+      message: "You have been logged out successfully",
+    };
+  } catch (error) {
+    if (error instanceof APIError) {
+      return {
+        success: false,
+        message: error.message,
+      };
+    }
+
+    return {
+      success: false,
+      message: "Could not log out. Please try again.",
+    };
+  }
 }

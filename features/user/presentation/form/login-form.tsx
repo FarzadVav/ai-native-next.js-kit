@@ -2,6 +2,7 @@
 
 import * as v from "valibot";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Form,
   Field as FormischField,
@@ -29,7 +30,12 @@ const OTPSchema = v.object({
   code: v.pipe(v.string(), v.regex(/^\d{4}$/, "Enter a valid 4-digit code.")),
 });
 
-function LoginForm() {
+type LoginFormProps = {
+  onSuccess?: () => void;
+};
+
+function LoginForm({ onSuccess }: LoginFormProps) {
+  const router = useRouter();
   const [step, setStep] = useState<1 | 2>(1);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [loading, setLoading] = useState(false);
@@ -108,7 +114,11 @@ function LoginForm() {
         type: "success",
       });
 
-      // TODO: Handle additional authentication state or redirect.
+      reset(phoneForm);
+      reset(otpForm);
+      setStep(1);
+      onSuccess?.();
+      router.refresh();
     } catch {
       toast.add({
         title: "Something went wrong",
