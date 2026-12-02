@@ -1,15 +1,12 @@
 import { Suspense } from "react";
-import { headers } from "next/headers";
 
-import { auth } from "@/services/auth/auth";
 import LinkButton from "@/shared/ui/link-button";
+import { getSession } from "@/services/auth/utils";
 import LoginButton from "@/features/user/presentation/widget/login-button";
 import LogoutButton from "@/features/user/presentation/widget/logout-button";
 
 async function HeaderAuth() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const session = await getSession();
 
   if (!session) {
     return <LoginButton className="ms-auto" />;
