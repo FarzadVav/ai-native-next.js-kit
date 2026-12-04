@@ -18,7 +18,7 @@ function LoginButton({ children, ...p }: ButtonProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button {...p}>{children || "Login"}</Button>} />
-      <DialogContent className="sm:max-w-sm">
+      <DialogContent className={""}>
         <DialogHeader>
           <DialogTitle>Login</DialogTitle>
         </DialogHeader>

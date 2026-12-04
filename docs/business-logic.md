@@ -1,9 +1,5 @@
 # Theme
 
-- background: #0e1621
-- primary: #0e1621
-- secondary: #0e1621
-
 ---
 
 # Commerce

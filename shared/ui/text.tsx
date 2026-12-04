@@ -7,10 +7,10 @@ type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 const textVariants = cva("", {
   variants: {
     variant: {
-      heading: "text-3xl font-bold tracking-tight",
+      heading: "text-3xl font-bold",
       title: "text-xl font-semibold",
-      text: "text-base leading-7",
-      "sub-text": "text-sm leading-5 text-muted-foreground",
+      text: "text-base",
+      "sub-text": "text-xs text-muted-foreground",
     },
   },
   defaultVariants: {

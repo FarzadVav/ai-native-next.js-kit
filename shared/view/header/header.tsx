@@ -8,7 +8,7 @@ import LogoutButton from "@/features/user/presentation/widget/logout-button";
 
 function Header() {
   return (
-    <Container className="h-20 border-b">
+    <Container className="h-20 border-b" withPadding>
       <Flex className="h-full" alignItems="center">
         <LinkButton href="/">Home</LinkButton>
         <LinkButton href="/user">Profile</LinkButton>

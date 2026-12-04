@@ -13,11 +13,10 @@ const flexVariants = cva("flex", {
       wrap: "flex-wrap",
     },
     gap: {
-      xs: "gap-1",
-      sm: "gap-2",
-      md: "gap-3",
-      lg: "gap-5",
-      xl: "gap-12",
+      sm: "gap-space-sm",
+      md: "gap-space-md",
+      lg: "gap-space-lg",
+      none: "gap-0",
     },
   },
   defaultVariants: {

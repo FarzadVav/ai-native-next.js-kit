@@ -136,116 +136,112 @@ function LoginForm({ onSuccess }: LoginFormProps) {
     setStep(1);
   };
 
-  return (
-    <div>
-      {step === 1 ? (
-        <Form of={phoneForm} onSubmit={handlePhoneSubmit}>
-          <FormischField of={phoneForm} path={["phoneNumber"]}>
-            {(field) => (
-              <Field data-invalid={field.errors !== null}>
-                <FieldLabel htmlFor="phonenumber">Phone number</FieldLabel>
+  return step === 1 ? (
+    <Form of={phoneForm} onSubmit={handlePhoneSubmit}>
+      <FormischField of={phoneForm} path={["phoneNumber"]}>
+        {(field) => (
+          <Field data-invalid={field.errors !== null}>
+            <FieldLabel htmlFor="phonenumber">Phone number</FieldLabel>
 
-                <Input
-                  {...field.props}
-                  id="phonenumber"
-                  type="tel"
-                  value={field.input ?? ""}
-                  placeholder="09** *** ***"
-                  autoComplete="tel"
-                  aria-invalid={field.errors !== null}
-                />
-
-                {field.errors && (
-                  <FieldError
-                    errors={field.errors.map((message) => ({
-                      message,
-                    }))}
-                  />
-                )}
-              </Field>
-            )}
-          </FormischField>
-
-          <DialogFooter className="mt-6">
-            <DialogClose
-              render={
-                <Button type="button" variant="outline">
-                  Cancel
-                </Button>
-              }
+            <Input
+              {...field.props}
+              id="phonenumber"
+              type="tel"
+              value={field.input ?? ""}
+              placeholder="09** *** ***"
+              autoComplete="tel"
+              aria-invalid={field.errors !== null}
             />
 
-            <Button type="submit" disabled={loading}>
-              {loading ? "Sending..." : "Get Code"}
-            </Button>
-          </DialogFooter>
-        </Form>
-      ) : (
-        <Form of={otpForm} onSubmit={handleOTPSubmit}>
-          <div className="space-y-2">
-            <h2 className="text-lg font-semibold">Enter the code we sent</h2>
-
-            <p className="text-muted-foreground text-sm">
-              We sent a code to <span className="text-foreground font-medium">{phoneNumber}</span>
-            </p>
-          </div>
-
-          <FormischField of={otpForm} path={["code"]}>
-            {(field) => (
-              <Field data-invalid={field.errors !== null} className="mt-4">
-                <FieldLabel htmlFor="otp">Verification code</FieldLabel>
-
-                <InputOTP
-                  id="otp"
-                  maxLength={4}
-                  value={field.input ?? ""}
-                  onChange={(value) => {
-                    field.onChange(value);
-
-                    // Automatically submit when all four digits are entered.
-                    if (value.length === 4 && !loading) {
-                      submit(otpForm);
-                    }
-                  }}
-                  inputMode="numeric"
-                  pattern={REGEXP_ONLY_DIGITS}
-                  autoComplete="one-time-code"
-                  autoFocus
-                  disabled={loading}
-                  aria-invalid={field.errors !== null}
-                  containerClassName="mt-2"
-                >
-                  <InputOTPGroup className="flex-1 *:flex-1">
-                    <InputOTPSlot index={0} aria-invalid={field.errors !== null} />
-                    <InputOTPSlot index={1} aria-invalid={field.errors !== null} />
-                    <InputOTPSlot index={2} aria-invalid={field.errors !== null} />
-                    <InputOTPSlot index={3} aria-invalid={field.errors !== null} />
-                  </InputOTPGroup>
-                </InputOTP>
-
-                {field.errors && (
-                  <FieldError
-                    errors={field.errors.map((message) => ({
-                      message,
-                    }))}
-                  />
-                )}
-              </Field>
+            {field.errors && (
+              <FieldError
+                errors={field.errors.map((message) => ({
+                  message,
+                }))}
+              />
             )}
-          </FormischField>
+          </Field>
+        )}
+      </FormischField>
 
-          <DialogFooter className="mt-6">
-            <Button type="button" variant="outline" onClick={handleChangeNumber} disabled={loading}>
-              Change Number
+      <DialogFooter className="mt-6">
+        <DialogClose
+          render={
+            <Button type="button" variant="outline">
+              Cancel
             </Button>
+          }
+        />
 
-            <Button type="submit" disabled={loading}>
-              {loading ? "Logging in..." : "Login"}
-            </Button>
-          </DialogFooter>
-        </Form>
-      )}
-    </div>
+        <Button type="submit" disabled={loading}>
+          {loading ? "Sending..." : "Get Code"}
+        </Button>
+      </DialogFooter>
+    </Form>
+  ) : (
+    <Form of={otpForm} onSubmit={handleOTPSubmit}>
+      <div className="space-y-2">
+        <h2 className="text-lg font-semibold">Enter the code we sent</h2>
+
+        <p className="text-muted-foreground text-sm">
+          We sent a code to <span className="text-foreground font-medium">{phoneNumber}</span>
+        </p>
+      </div>
+
+      <FormischField of={otpForm} path={["code"]}>
+        {(field) => (
+          <Field data-invalid={field.errors !== null} className="mt-4">
+            <FieldLabel htmlFor="otp">Verification code</FieldLabel>
+
+            <InputOTP
+              id="otp"
+              maxLength={4}
+              value={field.input ?? ""}
+              onChange={(value) => {
+                field.onChange(value);
+
+                // Automatically submit when all four digits are entered.
+                if (value.length === 4 && !loading) {
+                  submit(otpForm);
+                }
+              }}
+              inputMode="numeric"
+              pattern={REGEXP_ONLY_DIGITS}
+              autoComplete="one-time-code"
+              autoFocus
+              disabled={loading}
+              aria-invalid={field.errors !== null}
+              containerClassName="mt-2"
+            >
+              <InputOTPGroup className="flex-1 *:flex-1">
+                <InputOTPSlot index={0} aria-invalid={field.errors !== null} />
+                <InputOTPSlot index={1} aria-invalid={field.errors !== null} />
+                <InputOTPSlot index={2} aria-invalid={field.errors !== null} />
+                <InputOTPSlot index={3} aria-invalid={field.errors !== null} />
+              </InputOTPGroup>
+            </InputOTP>
+
+            {field.errors && (
+              <FieldError
+                errors={field.errors.map((message) => ({
+                  message,
+                }))}
+              />
+            )}
+          </Field>
+        )}
+      </FormischField>
+
+      <DialogFooter className="mt-6">
+        <Button type="button" variant="outline" onClick={handleChangeNumber} disabled={loading}>
+          Change Number
+        </Button>
+
+        <Button type="submit" disabled={loading}>
+          {loading ? "Logging in..." : "Login"}
+        </Button>
+      </DialogFooter>
+    </Form>
   );
 }
 

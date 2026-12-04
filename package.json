@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:r": "pnpm dlx rimraf .next && next dev",
     "build": "next build",
+    "build:r": "pnpm dlx rimraf .next && next build",
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
