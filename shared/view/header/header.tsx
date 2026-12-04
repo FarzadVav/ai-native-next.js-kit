@@ -15,7 +15,7 @@ function Header() {
         <LinkButton href="/admin">Admin</LinkButton>
         <AuthGuard fallback={<LoginButton className="ms-auto" />}>
           {(session) => (
-            <Flex className="ms-auto">
+            <Flex className="ms-auto" alignItems="center">
               <Text>{session.user.phoneNumber ?? session.user.name}</Text>
               <LogoutButton />
             </Flex>

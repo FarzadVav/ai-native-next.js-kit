@@ -58,13 +58,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            render={
-              <Button
-                size="icon-sm"
-                variant="ghost"
-                className="bg-secondary absolute end-4 top-4"
-              />
-            }
+            render={<Button size="icon-sm" variant="ghost" className="absolute end-4 top-4" />}
           >
             <XIcon />
             <span className="sr-only">Close</span>

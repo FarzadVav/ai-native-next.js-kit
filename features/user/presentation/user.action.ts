@@ -42,8 +42,8 @@ export async function loginWithCode(phoneNumber: string, code: string): Promise<
   try {
     const data = await auth.api.verifyPhoneNumber({
       body: {
-        phoneNumber,
         code,
+        phoneNumber,
         disableSession: false,
         updatePhoneNumber: false,
       },

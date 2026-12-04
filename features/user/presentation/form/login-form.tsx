@@ -1,34 +1,28 @@
 "use client";
 
-import * as v from "valibot";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { REGEXP_ONLY_DIGITS } from "input-otp";
 import {
   Form,
-  Field as FormischField,
   reset,
   submit,
   useForm,
+  Field as FormischField,
   type SubmitHandler,
 } from "@formisch/react";
-import { REGEXP_ONLY_DIGITS } from "input-otp";
 
+import Text from "@/shared/ui/text";
+import Flex from "@/shared/ui/flex";
+import Spacer from "@/shared/ui/spacer";
 import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
+import { OTPSchema, PhoneSchema } from "../user.schema";
+import { sendLoginCode, loginWithCode } from "../user.action";
 import { DialogClose, DialogFooter } from "@/shared/ui/dialog";
 import { Field, FieldLabel, FieldError } from "@/shared/ui/field";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/shared/ui/input-otp";
-
-import { sendLoginCode, loginWithCode } from "../user.action";
-
-const PhoneSchema = v.object({
-  phoneNumber: v.pipe(v.string(), v.regex(/^09\d{9}$/, "Enter a valid phone number.")),
-});
-
-const OTPSchema = v.object({
-  code: v.pipe(v.string(), v.regex(/^\d{4}$/, "Enter a valid 4-digit code.")),
-});
 
 type LoginFormProps = {
   onSuccess?: () => void;
@@ -144,13 +138,13 @@ function LoginForm({ onSuccess }: LoginFormProps) {
             <FieldLabel htmlFor="phonenumber">Phone number</FieldLabel>
 
             <Input
-              {...field.props}
-              id="phonenumber"
               type="tel"
-              value={field.input ?? ""}
-              placeholder="09** *** ***"
+              id="phonenumber"
               autoComplete="tel"
+              value={field.input ?? ""}
+              placeholder="09********"
               aria-invalid={field.errors !== null}
+              {...field.props}
             />
 
             {field.errors && (
@@ -164,7 +158,9 @@ function LoginForm({ onSuccess }: LoginFormProps) {
         )}
       </FormischField>
 
-      <DialogFooter className="mt-6">
+      <Spacer />
+
+      <DialogFooter>
         <DialogClose
           render={
             <Button type="button" variant="outline">
@@ -180,23 +176,28 @@ function LoginForm({ onSuccess }: LoginFormProps) {
     </Form>
   ) : (
     <Form of={otpForm} onSubmit={handleOTPSubmit}>
-      <div className="space-y-2">
-        <h2 className="text-lg font-semibold">Enter the code we sent</h2>
+      <Flex direction="col" gap={"sm"}>
+        <Text>Enter the code we sent</Text>
+        <Text variant="sub-text">We sent a code to {phoneNumber}</Text>
+      </Flex>
 
-        <p className="text-muted-foreground text-sm">
-          We sent a code to <span className="text-foreground font-medium">{phoneNumber}</span>
-        </p>
-      </div>
+      <Spacer />
 
       <FormischField of={otpForm} path={["code"]}>
         {(field) => (
-          <Field data-invalid={field.errors !== null} className="mt-4">
+          <Field data-invalid={field.errors !== null}>
             <FieldLabel htmlFor="otp">Verification code</FieldLabel>
 
             <InputOTP
               id="otp"
+              autoFocus
               maxLength={4}
+              inputMode="numeric"
+              disabled={loading}
               value={field.input ?? ""}
+              autoComplete="one-time-code"
+              pattern={REGEXP_ONLY_DIGITS}
+              aria-invalid={field.errors !== null}
               onChange={(value) => {
                 field.onChange(value);
 
@@ -205,13 +206,6 @@ function LoginForm({ onSuccess }: LoginFormProps) {
                   submit(otpForm);
                 }
               }}
-              inputMode="numeric"
-              pattern={REGEXP_ONLY_DIGITS}
-              autoComplete="one-time-code"
-              autoFocus
-              disabled={loading}
-              aria-invalid={field.errors !== null}
-              containerClassName="mt-2"
             >
               <InputOTPGroup className="flex-1 *:flex-1">
                 <InputOTPSlot index={0} aria-invalid={field.errors !== null} />
@@ -232,7 +226,9 @@ function LoginForm({ onSuccess }: LoginFormProps) {
         )}
       </FormischField>
 
-      <DialogFooter className="mt-6">
+      <Spacer />
+
+      <DialogFooter>
         <Button type="button" variant="outline" onClick={handleChangeNumber} disabled={loading}>
           Change Number
         </Button>

@@ -1,41 +1,33 @@
-import { Suspense } from "react";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
+"use client";
 
-import { auth } from "@/services/auth/auth";
+import Text from "@/shared/ui/text";
+import Flex from "@/shared/ui/flex";
+import Container from "@/shared/ui/container";
 import LinkButton from "@/shared/ui/link-button";
+import PageWrapper from "@/shared/ui/page-wrapper";
+import { useSession } from "@/services/auth/auth-client";
 import LogoutButton from "@/features/user/presentation/widget/logout-button";
 
-async function UserContent() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-
-  if (!session) {
-    redirect("/");
-  }
-
-  return (
-    <div className="p-6">
-      <h1 className="font-heading text-3xl">Hello Dear User</h1>
-      <p className="text-muted-foreground mt-2 text-sm">
-        Signed in as {session.user.phoneNumber ?? session.user.name}
-      </p>
-      <div className="mt-6 flex items-center gap-3">
-        <LinkButton href="/" variant="outline">
-          Home
-        </LinkButton>
-        <LogoutButton />
-      </div>
-    </div>
-  );
-}
-
 function UserPage() {
+  const { data: session } = useSession();
+
   return (
-    <Suspense fallback={<div className="p-6">Loading...</div>}>
-      <UserContent />
-    </Suspense>
+    <PageWrapper>
+      <Container withPadding withSpacing="y" width={"mobile"}>
+        <Flex direction="col">
+          <Text variant="heading" render="h1">
+            Hello Dear User
+          </Text>
+          <Text>Signed in as {session?.user.phoneNumber}</Text>
+        </Flex>
+        <Flex alignItems="center">
+          <LinkButton href="/" variant="outline">
+            Home
+          </LinkButton>
+          <LogoutButton />
+        </Flex>
+      </Container>
+    </PageWrapper>
   );
 }
 

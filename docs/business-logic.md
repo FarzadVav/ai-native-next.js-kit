@@ -1,7 +1,3 @@
-# Theme
-
----
-
 # Commerce
 
 - Stars list or manual value

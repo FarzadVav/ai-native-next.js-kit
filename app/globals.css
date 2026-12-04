@@ -44,7 +44,7 @@
   --spacing-space-md: calc(var(--spacing) * 3) /* 0.75rem = 12px */;
   --spacing-space-lg: calc(var(--spacing) * 6) /* 1.5rem = 24px */;
   --spacing-element: calc(var(--spacing) * 16) /* 4rem = 64px */;
-  --spacing-section: calc(var(--spacing) * 48) /* 12rem = 192px */;
+  --spacing-section: calc(var(--spacing) * 40) /* 10rem = 160px */;
 
   --breakpoint-mobile: 40rem /* 640px */;
   --breakpoint-tablet: 64rem /* 1024px */;
