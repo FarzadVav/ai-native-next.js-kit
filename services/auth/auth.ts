@@ -6,6 +6,8 @@ import { phoneNumber } from "better-auth/plugins";
 import { db } from "../db/db";
 import { account, session, user, verification } from "../db/schema";
 
+export type Session = typeof auth.$Infer.Session;
+
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "pg",
