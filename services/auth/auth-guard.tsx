@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, Suspense } from "react";
 import { redirect as nextRedirect } from "next/navigation";
 
 import { Session } from "./auth";
@@ -6,17 +6,23 @@ import { getSession } from "./utils";
 
 type AuthGuardProps = {
   redirect?: string;
-  forAdmin?: boolean;
   fallback?: ReactNode;
+  suspenseFallback?: ReactNode;
+  allowedRoles?: Session["user"]["role"][];
   children: (session: Session) => ReactNode;
 };
 
-async function AuthGuard({ children, fallback, redirect, forAdmin }: AuthGuardProps) {
+async function AuthGuardContent({
+  children,
+  fallback,
+  redirect,
+  allowedRoles,
+}: Omit<AuthGuardProps, "suspenseFallback">) {
   const session = await getSession();
 
-  const isAdmin = session?.user?.role === "admin";
+  const roleCondition = allowedRoles && !allowedRoles.includes(session?.user.role);
 
-  if (!session || (forAdmin && !isAdmin)) {
+  if (!session || roleCondition) {
     if (redirect) {
       return nextRedirect(redirect);
     }
@@ -29,6 +35,14 @@ async function AuthGuard({ children, fallback, redirect, forAdmin }: AuthGuardPr
   }
 
   return children(session);
+}
+
+function AuthGuard({ suspenseFallback, ...p }: AuthGuardProps) {
+  return (
+    <Suspense fallback={suspenseFallback}>
+      <AuthGuardContent {...p} />
+    </Suspense>
+  );
 }
 
 export default AuthGuard;
