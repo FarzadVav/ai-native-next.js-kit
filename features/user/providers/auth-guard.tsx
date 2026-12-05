@@ -3,7 +3,7 @@ import { redirect as nextRedirect } from "next/navigation";
 
 import { UserDTO } from "@/features/user/user.types";
 import { createLogger } from "@/services/logging/logging";
-import { getSession } from "../../features/user/functions/user.session.function";
+import { getSession } from "../functions/user.session.function";
 
 type AuthGuardProps = {
   redirect?: string;
@@ -39,7 +39,7 @@ async function AuthGuardContent({
 
     if (roleCondition) {
       authLog.warn("AuthGuard blocked unauthorized role", { allowedRoles });
-      handleFailedSession();
+      return handleFailedSession();
     }
 
     authLog.debug("AuthGuard authorized access");
@@ -50,7 +50,7 @@ async function AuthGuardContent({
     redirect,
     hasFallback: Boolean(fallback),
   });
-  handleFailedSession();
+  return handleFailedSession();
 }
 
 function AuthGuard({ suspenseFallback, ...p }: AuthGuardProps) {

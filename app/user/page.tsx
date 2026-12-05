@@ -3,7 +3,7 @@ import Flex from "@/shared/ui/flex";
 import Container from "@/shared/ui/container";
 import LinkButton from "@/shared/ui/link-button";
 import PageWrapper from "@/shared/ui/page-wrapper";
-import AuthGuard from "@/services/auth/auth-guard";
+import AuthGuard from "@/features/user/providers/auth-guard";
 import { createLogger } from "@/services/logging/logging";
 import LogoutButton from "@/features/user/widgets/logout-button";
 

@@ -1,0 +1,32 @@
+"use server";
+
+import { unstable_rethrow } from "next/navigation";
+
+import { adminRepository } from "../admin.repository";
+import type { AdminUserDTO } from "../admin.types";
+import { createLogger } from "@/services/logging/logging";
+import { getAdminActionErrorMessage } from "../admin.helpers";
+import type { ServerFunctionResult } from "@/shared/lib/types";
+
+export async function getUsers(): Promise<ServerFunctionResult<AdminUserDTO[]>> {
+  const log = createLogger("admin", "admin");
+
+  try {
+    const users = await adminRepository.listUsers();
+
+    log.debug("Fetched admin users list", { count: users.length });
+    return {
+      success: true,
+      message: "Users retrieved successfully",
+      data: users,
+    };
+  } catch (error) {
+    unstable_rethrow(error);
+    const message = getAdminActionErrorMessage(error, "Could not retrieve users");
+    log.error("Failed to fetch admin users list", error);
+    return {
+      success: false,
+      message,
+    };
+  }
+}
