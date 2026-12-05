@@ -63,6 +63,3 @@ export const auth = betterAuth({
     nextCookies(),
   ],
 });
-
-export type Session = typeof auth.$Infer.Session;
-export type SessionUser = Session["user"];

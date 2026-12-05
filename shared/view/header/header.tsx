@@ -3,8 +3,8 @@ import Text from "@/shared/ui/text";
 import Container from "@/shared/ui/container";
 import LinkButton from "@/shared/ui/link-button";
 import AuthGuard from "@/services/auth/auth-guard";
-import LoginButton from "@/features/user/presentation/widget/login-button";
-import LogoutButton from "@/features/user/presentation/widget/logout-button";
+import LoginButton from "@/features/user/widgets/login-button";
+import LogoutButton from "@/features/user/widgets/logout-button";
 
 function Header() {
   return (
@@ -16,7 +16,7 @@ function Header() {
         <AuthGuard fallback={<LoginButton className="ms-auto" />}>
           {(session) => (
             <Flex className="ms-auto" alignItems="center">
-              <Text>{session.user.phoneNumber ?? session.user.name}</Text>
+              <Text>{session.phoneNumber}</Text>
               <LogoutButton />
             </Flex>
           )}

@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { logout } from "../user.action";
 import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
+import { logout } from "../functions/user.logout.function";
 import { DialogClose, DialogFooter } from "@/shared/ui/dialog";
 
 type LogoutFormProps = {

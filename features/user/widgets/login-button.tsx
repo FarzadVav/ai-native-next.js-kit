@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import LoginForm from "../form/login-form";
+import LoginForm from "../forms/login-form";
 import { Button, ButtonProps } from "@/shared/ui/button";
 import {
   Dialog,

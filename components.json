@@ -15,9 +15,9 @@
   "aliases": {
     "components": "@/shared",
     "utils": "@/shared/lib/utils",
-    "ui": "@/components/ui",
+    "ui": "@/shared/ui",
     "lib": "@/shared/lib",
-    "hooks": "@/shared/hooks"
+    "hooks": "@/shared/hook"
   },
   "menuColor": "default",
   "menuAccent": "subtle",

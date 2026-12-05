@@ -4,7 +4,7 @@ import Container from "@/shared/ui/container";
 import LinkButton from "@/shared/ui/link-button";
 import PageWrapper from "@/shared/ui/page-wrapper";
 import AuthGuard from "@/services/auth/auth-guard";
-import LogoutButton from "@/features/user/presentation/widget/logout-button";
+import LogoutButton from "@/features/user/widgets/logout-button";
 
 function AdminPage() {
   return (
@@ -16,7 +16,7 @@ function AdminPage() {
               <Text variant="heading" render="h1">
                 Hello Dear Admin
               </Text>
-              <Text>Signed in as {session.user.phoneNumber}</Text>
+              <Text>Signed in as {session.phoneNumber}</Text>
             </Flex>
             <Flex alignItems="center">
               <LinkButton href="/" variant="outline">

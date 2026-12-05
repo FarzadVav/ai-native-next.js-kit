@@ -18,9 +18,10 @@ import Spacer from "@/shared/ui/spacer";
 import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
-import { OTPSchema, PhoneSchema } from "../user.schema";
-import { sendLoginCode, loginWithCode } from "../user.action";
+import { login } from "../functions/user.login.function";
+import { OTPSchema, PhoneSchema } from "../user.schemas";
 import { DialogClose, DialogFooter } from "@/shared/ui/dialog";
+import { sendOTPCode } from "../functions/user.send-otp.function";
 import { Field, FieldLabel, FieldError } from "@/shared/ui/field";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/shared/ui/input-otp";
 
@@ -55,7 +56,7 @@ function LoginForm({ onSuccess }: LoginFormProps) {
     setLoading(true);
 
     try {
-      const result = await sendLoginCode(output.phoneNumber);
+      const result = await sendOTPCode(output.phoneNumber);
 
       if (!result.success) {
         toast.add({
@@ -91,7 +92,7 @@ function LoginForm({ onSuccess }: LoginFormProps) {
     setLoading(true);
 
     try {
-      const result = await loginWithCode(phoneNumber, output.code);
+      const result = await login(phoneNumber, output.code);
 
       if (!result.success) {
         toast.add({

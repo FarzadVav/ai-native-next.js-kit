@@ -1,1 +1,1 @@
-export * from "@/features/user/infrastructure/user.drizzle.table";
+export * from "@/features/user/user.table";
