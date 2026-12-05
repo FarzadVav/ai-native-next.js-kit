@@ -3,6 +3,13 @@ import { defineRelations } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 
 import * as schema from "./schema";
+import { createLogger } from "../logging/logging";
+
+const dbLog = createLogger("db", "system");
+
+if (!process.env.DATABASE_URL) {
+  dbLog.error("DATABASE_URL environment variable is not configured");
+}
 
 export const relations = defineRelations(schema, (r) => ({
   user: {
@@ -30,3 +37,9 @@ export const relations = defineRelations(schema, (r) => ({
 }));
 
 export const db = drizzle(process.env.DATABASE_URL!, { relations });
+
+db.$client.on("error", (error) => {
+  dbLog.error("Unexpected PostgreSQL pool error", error);
+});
+
+dbLog.debug("PostgreSQL Drizzle client initialized");

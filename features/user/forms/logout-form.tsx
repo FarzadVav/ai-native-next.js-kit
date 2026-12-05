@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 
 import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
+import { useSession } from "../hooks/user.useSession";
 import { logout } from "../functions/user.logout.function";
+import { createLogger } from "@/services/logging/logging";
 import { DialogClose, DialogFooter } from "@/shared/ui/dialog";
 
 type LogoutFormProps = {
@@ -14,15 +16,18 @@ type LogoutFormProps = {
 
 function LogoutForm({ onSuccess }: LogoutFormProps) {
   const router = useRouter();
+  const { data: session } = useSession();
   const [loading, setLoading] = useState(false);
 
   const handleLogout = async () => {
+    const log = createLogger("user", session?.user ?? "authenticated");
     setLoading(true);
 
     try {
       const result = await logout();
 
       if (!result.success) {
+        log.warn("Client logout failed", { reason: result.message });
         toast.add({
           title: "Logout failed",
           description: result.message,
@@ -31,6 +36,7 @@ function LogoutForm({ onSuccess }: LogoutFormProps) {
         return;
       }
 
+      log.info("Client logout succeeded");
       toast.add({
         title: "Logged out",
         description: result.message,
@@ -40,7 +46,8 @@ function LogoutForm({ onSuccess }: LogoutFormProps) {
       onSuccess?.();
       router.replace("/");
       router.refresh();
-    } catch {
+    } catch (error) {
+      log.error("Client logout threw an unexpected error", error);
       toast.add({
         title: "Something went wrong",
         description: "Could not log out. Please try again.",

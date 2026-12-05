@@ -20,6 +20,7 @@ import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
 import { login } from "../functions/user.login.function";
 import { OTPSchema, PhoneSchema } from "../user.schemas";
+import { createLogger } from "@/services/logging/logging";
 import { DialogClose, DialogFooter } from "@/shared/ui/dialog";
 import { sendOTPCode } from "../functions/user.send-otp.function";
 import { Field, FieldLabel, FieldError } from "@/shared/ui/field";
@@ -53,12 +54,14 @@ function LoginForm({ onSuccess }: LoginFormProps) {
 
   // Step 1: Send verification code
   const handlePhoneSubmit: SubmitHandler<typeof PhoneSchema> = async (output) => {
+    const log = createLogger("user", output.phoneNumber);
     setLoading(true);
 
     try {
       const result = await sendOTPCode(output.phoneNumber);
 
       if (!result.success) {
+        log.warn("Client OTP request failed", { reason: result.message });
         toast.add({
           title: "Something went wrong",
           description: result.message,
@@ -67,6 +70,7 @@ function LoginForm({ onSuccess }: LoginFormProps) {
         return;
       }
 
+      log.info("Client OTP requested");
       setPhoneNumber(output.phoneNumber);
       reset(otpForm);
       setStep(2);
@@ -76,7 +80,8 @@ function LoginForm({ onSuccess }: LoginFormProps) {
         description: result.message,
         type: "success",
       });
-    } catch {
+    } catch (error) {
+      log.error("Client OTP request threw an unexpected error", error);
       toast.add({
         title: "Something went wrong",
         description: "Could not send the verification code.",
@@ -89,12 +94,14 @@ function LoginForm({ onSuccess }: LoginFormProps) {
 
   // Step 2: Verify OTP and login
   const handleOTPSubmit: SubmitHandler<typeof OTPSchema> = async (output) => {
+    const log = createLogger("user", phoneNumber || "anonymous");
     setLoading(true);
 
     try {
       const result = await login(phoneNumber, output.code);
 
       if (!result.success) {
+        log.warn("Client login failed", { reason: result.message });
         toast.add({
           title: "Login failed",
           description: result.message,
@@ -103,6 +110,7 @@ function LoginForm({ onSuccess }: LoginFormProps) {
         return;
       }
 
+      log.info("Client login succeeded");
       toast.add({
         title: "Login successful",
         description: result.message,
@@ -114,7 +122,8 @@ function LoginForm({ onSuccess }: LoginFormProps) {
       setStep(1);
       onSuccess?.();
       router.refresh();
-    } catch {
+    } catch (error) {
+      log.error("Client login threw an unexpected error", error);
       toast.add({
         title: "Something went wrong",
         description: "Could not verify the code.",

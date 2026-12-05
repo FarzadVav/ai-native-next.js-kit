@@ -2,7 +2,7 @@
 
 ## Todos
 
-- Clean code and add logging, testing and husky (prettier, eslint, build) - 13
+- Clean code and add logging and husky (prettier, eslint, build) - 13
 - SMS (sms.ir) and Payment (vandar.io) services - 15
 - Docs, Rules, Skills, Journals, AGENTS.md - 14
 - Prompt to generate the demo

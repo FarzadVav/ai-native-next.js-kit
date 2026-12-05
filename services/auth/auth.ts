@@ -5,7 +5,10 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { phoneNumber, customSession } from "better-auth/plugins";
 
 import { db } from "../db/db";
+import { createLogger } from "../logging/logging";
 import { account, session, user, verification } from "../db/schema";
+
+const authSystemLogger = createLogger("auth", "system");
 
 const options = {
   database: drizzleAdapter(db, {
@@ -14,6 +17,19 @@ const options = {
   }),
 
   emailAndPassword: { enabled: false },
+
+  logger: {
+    level: process.env.NODE_ENV === "production" ? "info" : "debug",
+    log: (level, message, ...args) => {
+      const meta = args.length > 0 ? { details: args } : undefined;
+      if (level === "error") {
+        const firstError = args.find((arg) => arg instanceof Error);
+        authSystemLogger.error(message, firstError, meta);
+        return;
+      }
+      authSystemLogger[level](message, meta);
+    },
+  },
 
   user: {
     additionalFields: {
@@ -31,7 +47,11 @@ const options = {
       otpLength: 4,
       phoneNumberValidator: (phone) => /^09\d{9}$/.test(phone),
       sendOTP: ({ phoneNumber, code }) => {
-        console.log(`[Auth OTP] ${phoneNumber}: ${code}`);
+        const otpLogger = createLogger("auth", phoneNumber);
+        otpLogger.info(
+          "Verification OTP generated",
+          process.env.NODE_ENV !== "production" ? { otpPreview: code } : undefined,
+        );
       },
       signUpOnVerification: {
         getTempEmail: (phone) => `${phone}@users.example.com`,

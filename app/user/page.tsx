@@ -4,29 +4,34 @@ import Container from "@/shared/ui/container";
 import LinkButton from "@/shared/ui/link-button";
 import PageWrapper from "@/shared/ui/page-wrapper";
 import AuthGuard from "@/services/auth/auth-guard";
+import { createLogger } from "@/services/logging/logging";
 import LogoutButton from "@/features/user/widgets/logout-button";
 
 function UserPage() {
   return (
     <AuthGuard redirect="/">
-      {(session) => (
-        <PageWrapper>
-          <Container withPadding withSpacing="y" width={"mobile"}>
-            <Flex direction="col">
-              <Text variant="heading" render="h1">
-                Hello Dear User
-              </Text>
-              <Text>Signed in as {session.phoneNumber}</Text>
-            </Flex>
-            <Flex alignItems="center">
-              <LinkButton href="/" variant="outline">
-                Home
-              </LinkButton>
-              <LogoutButton />
-            </Flex>
-          </Container>
-        </PageWrapper>
-      )}
+      {(session) => {
+        createLogger("user", session).info("User page rendered");
+
+        return (
+          <PageWrapper>
+            <Container withPadding withSpacing="y" width={"mobile"}>
+              <Flex direction="col">
+                <Text variant="heading" render="h1">
+                  Hello Dear User
+                </Text>
+                <Text>Signed in as {session.phoneNumber}</Text>
+              </Flex>
+              <Flex alignItems="center">
+                <LinkButton href="/" variant="outline">
+                  Home
+                </LinkButton>
+                <LogoutButton />
+              </Flex>
+            </Container>
+          </PageWrapper>
+        );
+      }}
     </AuthGuard>
   );
 }

@@ -2,6 +2,7 @@ import { ReactNode, Suspense } from "react";
 import { redirect as nextRedirect } from "next/navigation";
 
 import { UserDTO } from "@/features/user/user.types";
+import { createLogger } from "@/services/logging/logging";
 import { getSession } from "../../features/user/functions/user.session.function";
 
 type AuthGuardProps = {
@@ -33,15 +34,22 @@ async function AuthGuardContent({
   };
 
   if (session.success && session.data) {
+    const authLog = createLogger("auth", session.data);
     const roleCondition = allowedRoles && !allowedRoles.includes(session.data.role);
 
     if (roleCondition) {
+      authLog.warn("AuthGuard blocked unauthorized role", { allowedRoles });
       handleFailedSession();
     }
 
+    authLog.debug("AuthGuard authorized access");
     return children(session.data);
   }
 
+  createLogger("auth", "anonymous").warn("AuthGuard blocked unauthenticated access", {
+    redirect,
+    hasFallback: Boolean(fallback),
+  });
   handleFailedSession();
 }
 
