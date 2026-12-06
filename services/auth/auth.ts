@@ -1,4 +1,5 @@
 import { betterAuth } from "better-auth/minimal";
+import { APIError } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import type { BetterAuthOptions } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
@@ -6,6 +7,7 @@ import { phoneNumber, customSession } from "better-auth/plugins";
 
 import { db } from "../db/db";
 import { createLogger } from "../logging/logging";
+import { SmsIrError, smsIrService } from "../sms/sms-ir";
 import { account, session, user, verification } from "../db/schema";
 
 const authSystemLogger = createLogger("auth", "system");
@@ -46,12 +48,35 @@ const options = {
     phoneNumber({
       otpLength: 4,
       phoneNumberValidator: (phone) => /^09\d{9}$/.test(phone),
-      sendOTP: ({ phoneNumber, code }) => {
+      sendOTP: async ({ phoneNumber, code }) => {
         const otpLogger = createLogger("auth", phoneNumber);
-        otpLogger.info(
+        otpLogger.debug(
           "Verification OTP generated",
           process.env.NODE_ENV !== "production" ? { otpPreview: code } : undefined,
         );
+
+        try {
+          const result = await smsIrService.sendVerificationCode(phoneNumber, code);
+          otpLogger.info("Verification OTP SMS sent", {
+            messageId: result.messageId,
+            cost: result.cost,
+          });
+        } catch (error) {
+          otpLogger.error("Failed to send verification OTP SMS", error);
+
+          if (
+            error instanceof SmsIrError &&
+            (error.statusCode === 400 || error.apiStatus === 104)
+          ) {
+            throw new APIError("BAD_REQUEST", {
+              message: "Invalid phone number for SMS verification.",
+            });
+          }
+
+          throw new APIError("INTERNAL_SERVER_ERROR", {
+            message: "Could not send the verification code. Please try again later.",
+          });
+        }
       },
       signUpOnVerification: {
         getTempEmail: (phone) => `${phone}@users.example.com`,
