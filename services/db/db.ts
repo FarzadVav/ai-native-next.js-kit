@@ -21,6 +21,14 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.user.id,
       to: r.account.userId,
     }),
+    orders: r.many.order({
+      from: r.user.id,
+      to: r.order.userId,
+    }),
+    payments: r.many.payment({
+      from: r.user.id,
+      to: r.payment.userId,
+    }),
   },
   session: {
     user: r.one.user({
@@ -32,6 +40,44 @@ export const relations = defineRelations(schema, (r) => ({
     user: r.one.user({
       from: r.account.userId,
       to: r.user.id,
+    }),
+  },
+  product: {
+    orders: r.many.order({
+      from: r.product.id,
+      to: r.order.productId,
+    }),
+    payments: r.many.payment({
+      from: r.product.id,
+      to: r.payment.productId,
+    }),
+  },
+  payment: {
+    user: r.one.user({
+      from: r.payment.userId,
+      to: r.user.id,
+    }),
+    product: r.one.product({
+      from: r.payment.productId,
+      to: r.product.id,
+    }),
+    order: r.one.order({
+      from: r.payment.id,
+      to: r.order.paymentId,
+    }),
+  },
+  order: {
+    user: r.one.user({
+      from: r.order.userId,
+      to: r.user.id,
+    }),
+    product: r.one.product({
+      from: r.order.productId,
+      to: r.product.id,
+    }),
+    payment: r.one.payment({
+      from: r.order.paymentId,
+      to: r.payment.id,
     }),
   },
 }));

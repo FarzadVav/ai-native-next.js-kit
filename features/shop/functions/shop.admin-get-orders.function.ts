@@ -1,0 +1,30 @@
+"use server";
+
+import { unstable_rethrow } from "next/navigation";
+
+import { shopRepository } from "../shop.repository";
+import { createLogger } from "@/services/logging/logging";
+import { getShopActionErrorMessage } from "../shop.helpers";
+import type { ServerFunctionResult } from "@/shared/lib/types";
+import type { AdminOrderDTO } from "../shop.types";
+
+export async function getAdminOrders(): Promise<ServerFunctionResult<AdminOrderDTO[]>> {
+  const log = createLogger("shop", "admin");
+
+  try {
+    const orders = await shopRepository.listAllOrders();
+    return {
+      success: true,
+      message: "Orders retrieved successfully",
+      data: orders,
+    };
+  } catch (error) {
+    unstable_rethrow(error);
+    const message = getShopActionErrorMessage(error, "Could not load orders");
+    log.error("Admin get orders action failed", error);
+    return {
+      success: false,
+      message,
+    };
+  }
+}

@@ -11,6 +11,7 @@ function Header() {
     <Container className="h-20 border-b" withPadding>
       <Flex className="h-full" alignItems="center">
         <LinkButton href="/">Home</LinkButton>
+        <LinkButton href="/shop">Shop</LinkButton>
         <AuthGuard fallback={<LoginButton className="ms-auto" />}>
           {(session) => (
             <>

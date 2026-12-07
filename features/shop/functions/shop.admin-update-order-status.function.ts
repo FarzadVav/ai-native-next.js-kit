@@ -1,0 +1,41 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+
+import { shopRepository } from "../shop.repository";
+import { createLogger } from "@/services/logging/logging";
+import { getShopActionErrorMessage } from "../shop.helpers";
+import type { ServerFunctionResult } from "@/shared/lib/types";
+import type { AdminOrderDTO, OrderStatus } from "../shop.types";
+
+export async function updateOrderStatus(
+  orderId: string,
+  status: OrderStatus,
+): Promise<ServerFunctionResult<AdminOrderDTO>> {
+  const log = createLogger("shop", "admin");
+
+  try {
+    const updated = await shopRepository.updateOrderStatus(orderId, status);
+    revalidatePath("/admin");
+    revalidatePath("/user");
+
+    log.info("Admin update order status action completed", {
+      orderId: updated.id,
+      status: updated.status,
+    });
+    return {
+      success: true,
+      message: `Order status updated to ${updated.status}`,
+      data: updated,
+    };
+  } catch (error) {
+    unstable_rethrow(error);
+    const message = getShopActionErrorMessage(error, "Could not update order status");
+    log.error("Admin update order status action failed", error, { orderId, status });
+    return {
+      success: false,
+      message,
+    };
+  }
+}

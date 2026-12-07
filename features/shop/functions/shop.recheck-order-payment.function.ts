@@ -1,0 +1,36 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
+
+import { shopRepository } from "../shop.repository";
+import { createLogger } from "@/services/logging/logging";
+import { getShopActionErrorMessage } from "../shop.helpers";
+import type { ServerFunctionResult } from "@/shared/lib/types";
+import type { OrderDTO } from "../shop.types";
+
+export async function recheckOrderPayment(
+  orderId: string,
+): Promise<ServerFunctionResult<OrderDTO>> {
+  const log = createLogger("shop", "user");
+
+  try {
+    const updatedOrder = await shopRepository.recheckOrderPayment(orderId);
+    revalidatePath("/user");
+    revalidatePath("/admin");
+
+    return {
+      success: true,
+      message: `Order status is ${updatedOrder.status}`,
+      data: updatedOrder,
+    };
+  } catch (error) {
+    unstable_rethrow(error);
+    const message = getShopActionErrorMessage(error, "Could not check payment status");
+    log.error("Recheck order payment action failed", error, { orderId });
+    return {
+      success: false,
+      message,
+    };
+  }
+}
