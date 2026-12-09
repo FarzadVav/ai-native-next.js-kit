@@ -10,6 +10,7 @@ const ADMIN_NAV_ITEMS = [
   { href: "/admin/products", label: "Products", exact: false },
   { href: "/admin/orders", label: "Orders", exact: false },
   { href: "/admin/users", label: "Users", exact: false },
+  { href: "/admin/support", label: "Support", exact: false },
 ] as const;
 
 function AdminNav() {

@@ -7,6 +7,7 @@ import PageWrapper from "@/shared/ui/page-wrapper";
 import AuthGuard from "@/features/user/providers/auth-guard";
 import { createLogger } from "@/services/logging/logging";
 import UserOrdersSummaryCard from "@/features/shop/widgets/user-orders-summary-card";
+import UserSupportSummaryCard from "@/features/support/widgets/user-support-summary-card";
 
 function UserPage() {
   return (
@@ -52,6 +53,16 @@ function UserPage() {
                 }
               >
                 <UserOrdersSummaryCard />
+              </Suspense>
+
+              <Suspense
+                fallback={
+                  <div className="bg-card rounded-2xl border p-6">
+                    <Text variant="sub-text">Loading support summary...</Text>
+                  </div>
+                }
+              >
+                <UserSupportSummaryCard />
               </Suspense>
             </Container>
           </PageWrapper>

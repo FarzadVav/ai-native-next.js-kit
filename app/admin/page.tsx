@@ -9,6 +9,7 @@ import { createLogger } from "@/services/logging/logging";
 import AdminUsersSummaryCard from "@/features/admin/widgets/admin-users-summary-card";
 import AdminProductsSummaryCard from "@/features/shop/widgets/admin-products-summary-card";
 import AdminOrdersSummaryCard from "@/features/shop/widgets/admin-orders-summary-card";
+import AdminSupportSummaryCard from "@/features/support/widgets/admin-support-summary-card";
 
 function AdminPage() {
   return (
@@ -26,7 +27,7 @@ function AdminPage() {
                 <Text variant="sub-text">Signed in as {session.phoneNumber}</Text>
               </Flex>
 
-              <div className="gap-space-md grid grid-cols-1 md:grid-cols-3">
+              <div className="gap-space-md grid grid-cols-1 md:grid-cols-2">
                 <Suspense
                   fallback={
                     <div className="bg-card rounded-2xl border p-6">
@@ -55,6 +56,16 @@ function AdminPage() {
                   }
                 >
                   <AdminUsersSummaryCard />
+                </Suspense>
+
+                <Suspense
+                  fallback={
+                    <div className="bg-card rounded-2xl border p-6">
+                      <Text variant="sub-text">Loading support summary...</Text>
+                    </div>
+                  }
+                >
+                  <AdminSupportSummaryCard />
                 </Suspense>
               </div>
             </Container>
