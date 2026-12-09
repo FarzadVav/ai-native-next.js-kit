@@ -14,6 +14,7 @@ export async function deleteProduct(productId: string): Promise<ServerFunctionRe
   try {
     await shopRepository.deleteProduct(productId);
     revalidatePath("/admin");
+    revalidatePath("/admin/products");
     revalidatePath("/shop");
 
     log.info("Admin delete product action completed", { productId });

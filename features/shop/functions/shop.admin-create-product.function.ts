@@ -17,6 +17,7 @@ export async function createProduct(
   try {
     const created = await shopRepository.createProduct(input);
     revalidatePath("/admin");
+    revalidatePath("/admin/products");
     revalidatePath("/shop");
 
     log.info("Admin create product action completed", { productId: created.id });

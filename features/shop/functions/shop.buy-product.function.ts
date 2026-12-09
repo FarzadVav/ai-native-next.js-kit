@@ -17,7 +17,9 @@ export async function buyProduct(
   try {
     const result = await shopRepository.createPaymentAndOrder(productId);
     revalidatePath("/user");
+    revalidatePath("/user/orders");
     revalidatePath("/admin");
+    revalidatePath("/admin/orders");
 
     log.info("Direct purchase initiated", {
       orderId: result.orderId,

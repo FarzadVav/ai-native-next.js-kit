@@ -26,7 +26,7 @@ async function PaymentCallbackView({ authority, status }: PaymentCallbackViewPro
           </Text>
           <Flex alignItems="center" gap="md">
             <LinkButton href="/shop">Back to Shop</LinkButton>
-            <LinkButton href="/user" variant="outline">
+            <LinkButton href="/user/orders" variant="outline">
               My Orders
             </LinkButton>
           </Flex>
@@ -103,7 +103,7 @@ async function PaymentCallbackView({ authority, status }: PaymentCallbackViewPro
         <Separator />
 
         <Flex alignItems="center" gap="md" wrap="wrap">
-          <LinkButton href="/user">View My Orders</LinkButton>
+          <LinkButton href="/user/orders">View My Orders</LinkButton>
           <LinkButton href="/shop" variant="outline">
             Back to Shop
           </LinkButton>

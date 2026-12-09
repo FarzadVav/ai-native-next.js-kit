@@ -83,3 +83,27 @@ export type VerifyPaymentCallbackResult = {
   outcome: "paid" | "already_paid" | "cancelled" | "failed";
   message: string;
 };
+
+export type AdminProductsSummaryDTO = {
+  totalProducts: number;
+  activeProducts: number;
+  inactiveProducts: number;
+};
+
+export type AdminOrdersSummaryDTO = {
+  totalOrders: number;
+  pendingOrders: number;
+  paidOrProcessingOrders: number;
+  finishedOrders: number;
+  issueOrders: number;
+  revenueByCurrency: Record<ShopCurrency, number>;
+};
+
+export type UserOrdersSummaryDTO = {
+  totalOrders: number;
+  pendingOrders: number;
+  activeOrders: number;
+  finishedOrders: number;
+  spentByCurrency: Record<ShopCurrency, number>;
+  latestOrder: OrderDTO | null;
+};

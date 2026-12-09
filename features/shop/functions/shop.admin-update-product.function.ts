@@ -17,6 +17,7 @@ export async function updateProduct(
   try {
     const updated = await shopRepository.updateProduct(input);
     revalidatePath("/admin");
+    revalidatePath("/admin/products");
     revalidatePath("/shop");
 
     log.info("Admin update product action completed", { productId: updated.id });

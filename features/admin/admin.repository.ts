@@ -1,5 +1,5 @@
 import * as v from "valibot";
-import { desc, eq } from "drizzle-orm";
+import { count, desc, eq, sql } from "drizzle-orm";
 
 import { db } from "@/services/db/db";
 import { user } from "@/features/user/user.table";
@@ -9,6 +9,7 @@ import { AdminUserFormSchema, AdminUserIdSchema, UpdateAdminUserRoleSchema } fro
 import type {
   AdminUserDTO,
   AdminUserRole,
+  AdminUsersSummaryDTO,
   CreateAdminUserInput,
   UpdateAdminUserInput,
 } from "./admin.types";
@@ -31,6 +32,7 @@ function resolveUserEmail(phoneNumber: string, email?: string): string {
 
 export interface IAdminRepository {
   listUsers(): Promise<AdminUserDTO[]>;
+  getUsersSummary(): Promise<AdminUsersSummaryDTO>;
   findUserById(userId: string): Promise<AdminUserDTO | null>;
   createUser(input: CreateAdminUserInput): Promise<AdminUserDTO>;
   updateUser(input: UpdateAdminUserInput): Promise<AdminUserDTO>;
@@ -47,6 +49,28 @@ export class AdminRepository implements IAdminRepository {
 
     log.debug("Admin listed users", { count: records.length });
     return records;
+  }
+
+  public async getUsersSummary(): Promise<AdminUsersSummaryDTO> {
+    const session = await userRepository.requireRole(["admin"]);
+    const log = createLogger("admin", session.user);
+
+    const [row] = await db
+      .select({
+        totalUsers: count(),
+        adminCount: sql<number>`count(*) filter (where ${user.role} = 'admin')::int`,
+        regularUserCount: sql<number>`count(*) filter (where ${user.role} = 'user')::int`,
+      })
+      .from(user);
+
+    const summary: AdminUsersSummaryDTO = {
+      totalUsers: Number(row?.totalUsers ?? 0),
+      adminCount: Number(row?.adminCount ?? 0),
+      regularUserCount: Number(row?.regularUserCount ?? 0),
+    };
+
+    log.debug("Admin retrieved users summary", summary);
+    return summary;
   }
 
   public async findUserById(userId: string): Promise<AdminUserDTO | null> {

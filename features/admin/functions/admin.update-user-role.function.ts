@@ -17,6 +17,7 @@ export async function updateUserRole(
   try {
     const updated = await adminRepository.updateUserRole(userId, role);
     revalidatePath("/admin");
+    revalidatePath("/admin/users");
 
     log.info("Update user role action completed", {
       targetUserId: updated.id,

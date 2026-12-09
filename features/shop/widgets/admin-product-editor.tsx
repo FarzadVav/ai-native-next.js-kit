@@ -26,8 +26,8 @@ async function AdminProductEditor({ currentUserId, editId }: AdminProductEditorP
           <Text variant="sub-text">
             {result.success ? "The requested product could not be found." : result.message}
           </Text>
-          <LinkButton href="/admin" variant="outline">
-            Back to Admin
+          <LinkButton href="/admin/products" variant="outline">
+            Back to Products
           </LinkButton>
         </Flex>
       );

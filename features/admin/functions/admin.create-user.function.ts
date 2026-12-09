@@ -16,6 +16,7 @@ export async function createUser(
   try {
     const created = await adminRepository.createUser(input);
     revalidatePath("/admin");
+    revalidatePath("/admin/users");
 
     log.info("Create user action completed", { targetUserId: created.id });
     return {

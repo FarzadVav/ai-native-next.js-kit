@@ -18,7 +18,9 @@ export async function updateOrderStatus(
   try {
     const updated = await shopRepository.updateOrderStatus(orderId, status);
     revalidatePath("/admin");
+    revalidatePath("/admin/orders");
     revalidatePath("/user");
+    revalidatePath("/user/orders");
 
     log.info("Admin update order status action completed", {
       orderId: updated.id,

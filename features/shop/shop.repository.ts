@@ -1,5 +1,5 @@
 import * as v from "valibot";
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, count, desc, eq, sql } from "drizzle-orm";
 
 import { db } from "@/services/db/db";
 import { user } from "@/features/user/user.table";
@@ -11,13 +11,17 @@ import { getShopActionErrorMessage, resolveAppBaseUrl } from "./shop.helpers";
 import { ProductFormSchema, ShopEntityIdSchema, UpdateOrderStatusSchema } from "./shop.schemas";
 import type {
   AdminOrderDTO,
+  AdminOrdersSummaryDTO,
+  AdminProductsSummaryDTO,
   CreateProductInput,
   DirectPurchaseResult,
   OrderDTO,
   OrderPaymentDTO,
   OrderStatus,
   ProductDTO,
+  ShopCurrency,
   UpdateProductInput,
+  UserOrdersSummaryDTO,
   VerifyPaymentCallbackInput,
   VerifyPaymentCallbackResult,
 } from "./shop.types";
@@ -72,6 +76,7 @@ function toOrderDTO(
 export interface IShopRepository {
   listActiveProducts(): Promise<ProductDTO[]>;
   listAllProducts(): Promise<ProductDTO[]>;
+  getProductsSummary(): Promise<AdminProductsSummaryDTO>;
   findProductById(productId: string): Promise<ProductDTO | null>;
   createProduct(input: CreateProductInput): Promise<ProductDTO>;
   updateProduct(input: UpdateProductInput): Promise<ProductDTO>;
@@ -80,7 +85,9 @@ export interface IShopRepository {
   verifyPaymentCallback(input: VerifyPaymentCallbackInput): Promise<VerifyPaymentCallbackResult>;
   recheckOrderPayment(orderId: string): Promise<OrderDTO>;
   listUserOrders(): Promise<OrderDTO[]>;
+  getUserOrdersSummary(): Promise<UserOrdersSummaryDTO>;
   listAllOrders(): Promise<AdminOrderDTO[]>;
+  getAdminOrdersSummary(): Promise<AdminOrdersSummaryDTO>;
   updateOrderStatus(orderId: string, status: OrderStatus): Promise<AdminOrderDTO>;
 }
 
@@ -109,6 +116,28 @@ export class ShopRepository implements IShopRepository {
 
     log.debug("Admin listed all products", { count: records.length });
     return records;
+  }
+
+  public async getProductsSummary(): Promise<AdminProductsSummaryDTO> {
+    const session = await userRepository.requireRole(["admin"]);
+    const log = createLogger("shop", session.user);
+
+    const [row] = await db
+      .select({
+        totalProducts: count(),
+        activeProducts: sql<number>`count(*) filter (where ${product.isActive} = true)::int`,
+        inactiveProducts: sql<number>`count(*) filter (where ${product.isActive} = false)::int`,
+      })
+      .from(product);
+
+    const summary: AdminProductsSummaryDTO = {
+      totalProducts: Number(row?.totalProducts ?? 0),
+      activeProducts: Number(row?.activeProducts ?? 0),
+      inactiveProducts: Number(row?.inactiveProducts ?? 0),
+    };
+
+    log.debug("Admin retrieved products summary", summary);
+    return summary;
   }
 
   public async findProductById(productId: string): Promise<ProductDTO | null> {
@@ -452,6 +481,64 @@ export class ShopRepository implements IShopRepository {
     return rows.map((row) => toOrderDTO(row.order, row.payment));
   }
 
+  public async getUserOrdersSummary(): Promise<UserOrdersSummaryDTO> {
+    const session = await userRepository.verifySession();
+    const log = createLogger("shop", session.user);
+
+    const [countsRow] = await db
+      .select({
+        totalOrders: count(),
+        pendingOrders: sql<number>`count(*) filter (where ${order.status} = 'pending')::int`,
+        activeOrders: sql<number>`count(*) filter (where ${order.status} in ('paid', 'processing'))::int`,
+        finishedOrders: sql<number>`count(*) filter (where ${order.status} = 'finished')::int`,
+      })
+      .from(order)
+      .where(eq(order.userId, session.user.id));
+
+    const spentRows = await db
+      .select({
+        currency: order.currency,
+        totalAmount: sql<number>`coalesce(sum(${order.amount}), 0)::int`,
+      })
+      .from(order)
+      .where(
+        and(
+          eq(order.userId, session.user.id),
+          sql`${order.status} in ('paid', 'processing', 'finished')`,
+        ),
+      )
+      .groupBy(order.currency);
+
+    const [latestRow] = await db
+      .select({ order, payment })
+      .from(order)
+      .innerJoin(payment, eq(order.paymentId, payment.id))
+      .where(eq(order.userId, session.user.id))
+      .orderBy(desc(order.createdAt))
+      .limit(1);
+
+    const spentByCurrency: Record<ShopCurrency, number> = {
+      IRR: 0,
+      IRT: 0,
+    };
+
+    for (const row of spentRows) {
+      spentByCurrency[row.currency] = Number(row.totalAmount ?? 0);
+    }
+
+    const summary: UserOrdersSummaryDTO = {
+      totalOrders: Number(countsRow?.totalOrders ?? 0),
+      pendingOrders: Number(countsRow?.pendingOrders ?? 0),
+      activeOrders: Number(countsRow?.activeOrders ?? 0),
+      finishedOrders: Number(countsRow?.finishedOrders ?? 0),
+      spentByCurrency,
+      latestOrder: latestRow ? toOrderDTO(latestRow.order, latestRow.payment) : null,
+    };
+
+    log.debug("Retrieved user orders summary", { totalOrders: summary.totalOrders });
+    return summary;
+  }
+
   public async listAllOrders(): Promise<AdminOrderDTO[]> {
     const session = await userRepository.requireRole(["admin"]);
     const log = createLogger("shop", session.user);
@@ -477,6 +564,51 @@ export class ShopRepository implements IShopRepository {
       ...toOrderDTO(row.order, row.payment),
       user: row.user,
     }));
+  }
+
+  public async getAdminOrdersSummary(): Promise<AdminOrdersSummaryDTO> {
+    const session = await userRepository.requireRole(["admin"]);
+    const log = createLogger("shop", session.user);
+
+    const [countsRow] = await db
+      .select({
+        totalOrders: count(),
+        pendingOrders: sql<number>`count(*) filter (where ${order.status} = 'pending')::int`,
+        paidOrProcessingOrders: sql<number>`count(*) filter (where ${order.status} in ('paid', 'processing'))::int`,
+        finishedOrders: sql<number>`count(*) filter (where ${order.status} = 'finished')::int`,
+        issueOrders: sql<number>`count(*) filter (where ${order.status} in ('failed', 'cancelled', 'refunded'))::int`,
+      })
+      .from(order);
+
+    const revenueRows = await db
+      .select({
+        currency: order.currency,
+        totalAmount: sql<number>`coalesce(sum(${order.amount}), 0)::int`,
+      })
+      .from(order)
+      .where(sql`${order.status} in ('paid', 'processing', 'finished')`)
+      .groupBy(order.currency);
+
+    const revenueByCurrency: Record<ShopCurrency, number> = {
+      IRR: 0,
+      IRT: 0,
+    };
+
+    for (const row of revenueRows) {
+      revenueByCurrency[row.currency] = Number(row.totalAmount ?? 0);
+    }
+
+    const summary: AdminOrdersSummaryDTO = {
+      totalOrders: Number(countsRow?.totalOrders ?? 0),
+      pendingOrders: Number(countsRow?.pendingOrders ?? 0),
+      paidOrProcessingOrders: Number(countsRow?.paidOrProcessingOrders ?? 0),
+      finishedOrders: Number(countsRow?.finishedOrders ?? 0),
+      issueOrders: Number(countsRow?.issueOrders ?? 0),
+      revenueByCurrency,
+    };
+
+    log.debug("Admin retrieved orders summary", { totalOrders: summary.totalOrders });
+    return summary;
   }
 
   public async updateOrderStatus(orderId: string, status: OrderStatus): Promise<AdminOrderDTO> {

@@ -26,8 +26,8 @@ async function UserEditor({ currentUserId, editId }: UserEditorProps) {
           <Text variant="sub-text">
             {result.success ? "The requested user could not be found." : result.message}
           </Text>
-          <LinkButton href="/admin" variant="outline">
-            Back to Admin
+          <LinkButton href="/admin/users" variant="outline">
+            Back to Users
           </LinkButton>
         </Flex>
       );

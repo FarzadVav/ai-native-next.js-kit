@@ -17,7 +17,9 @@ export async function recheckOrderPayment(
   try {
     const updatedOrder = await shopRepository.recheckOrderPayment(orderId);
     revalidatePath("/user");
+    revalidatePath("/user/orders");
     revalidatePath("/admin");
+    revalidatePath("/admin/orders");
 
     return {
       success: true,

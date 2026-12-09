@@ -27,3 +27,9 @@ export type UpdateAdminUserInput = {
   email?: string;
   role: AdminUserRole;
 };
+
+export type AdminUsersSummaryDTO = {
+  totalUsers: number;
+  adminCount: number;
+  regularUserCount: number;
+};

@@ -16,6 +16,7 @@ export async function updateUser(
   try {
     const updated = await adminRepository.updateUser(input);
     revalidatePath("/admin");
+    revalidatePath("/admin/users");
     revalidatePath("/admin/users/new");
 
     log.info("Update user action completed", { targetUserId: updated.id });

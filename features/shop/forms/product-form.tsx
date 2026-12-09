@@ -94,7 +94,7 @@ function ProductForm({ mode, initialProduct, currentUserId }: ProductFormProps) 
         type: "success",
       });
 
-      router.push("/admin");
+      router.push("/admin/products");
       router.refresh();
     } catch (error) {
       log.error("Admin product form threw an unexpected error", error, { mode });
@@ -243,7 +243,7 @@ function ProductForm({ mode, initialProduct, currentUserId }: ProductFormProps) 
       <Spacer />
 
       <Flex alignItems="center" justifyBetween="end">
-        <LinkButton href="/admin" variant="outline">
+        <LinkButton href="/admin/products" variant="outline">
           Cancel
         </LinkButton>
 

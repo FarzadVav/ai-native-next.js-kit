@@ -85,7 +85,7 @@ function UserForm({ mode, initialUser, currentUserId }: UserFormProps) {
         type: "success",
       });
 
-      router.push("/admin");
+      router.push("/admin/users");
       router.refresh();
     } catch (error) {
       log.error("Admin user form threw an unexpected error", error, { mode });
@@ -193,7 +193,7 @@ function UserForm({ mode, initialUser, currentUserId }: UserFormProps) {
       <Spacer />
 
       <Flex alignItems="center" justifyBetween="end">
-        <LinkButton href="/admin" variant="outline">
+        <LinkButton href="/admin/users" variant="outline">
           Cancel
         </LinkButton>
 

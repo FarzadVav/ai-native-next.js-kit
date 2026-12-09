@@ -13,6 +13,7 @@ export async function deleteUser(userId: string): Promise<ServerFunctionResult> 
   try {
     await adminRepository.deleteUser(userId);
     revalidatePath("/admin");
+    revalidatePath("/admin/users");
 
     log.info("Delete user action completed", { targetUserId: userId });
     return {
