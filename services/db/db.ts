@@ -1,4 +1,4 @@
-import "dotenv/config";
+import { Pool } from "pg";
 import { defineRelations } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 
@@ -82,10 +82,27 @@ export const relations = defineRelations(schema, (r) => ({
   },
 }));
 
-export const db = drizzle(process.env.DATABASE_URL!, { relations });
+const globalForDb = globalThis as typeof globalThis & {
+  pgPool?: Pool;
+};
 
-db.$client.on("error", (error) => {
-  dbLog.error("Unexpected PostgreSQL pool error", error);
-});
+function createPool() {
+  const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+  });
 
-dbLog.debug("PostgreSQL Drizzle client initialized");
+  pool.on("error", (error) => {
+    dbLog.error("Unexpected PostgreSQL pool error", error);
+  });
+
+  dbLog.debug("PostgreSQL Drizzle client initialized");
+  return pool;
+}
+
+const pool = globalForDb.pgPool ?? createPool();
+
+if (process.env.NODE_ENV !== "production") {
+  globalForDb.pgPool = pool;
+}
+
+export const db = drizzle({ client: pool, relations });
