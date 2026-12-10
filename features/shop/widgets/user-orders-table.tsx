@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
 import { toast } from "@/shared/ui/toast";
+import { Card } from "@/shared/ui/card";
 import { Button } from "@/shared/ui/button";
 import LinkButton from "@/shared/ui/link-button";
 import { createLogger } from "@/services/logging/logging";
@@ -79,7 +80,7 @@ function UserOrdersTable({ orders, userId }: UserOrdersTableProps) {
         <LinkButton href="/shop">Browse Shop</LinkButton>
       </Flex>
 
-      <div className="bg-card w-full rounded-2xl border">
+      <Card className="w-full py-0">
         <Table>
           <TableHeader>
             <TableRow>
@@ -164,7 +165,7 @@ function UserOrdersTable({ orders, userId }: UserOrdersTableProps) {
             )}
           </TableBody>
         </Table>
-      </div>
+      </Card>
     </Flex>
   );
 }

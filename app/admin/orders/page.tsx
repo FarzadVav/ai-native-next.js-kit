@@ -2,6 +2,7 @@ import { Suspense } from "react";
 
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
+import { Card, CardContent } from "@/shared/ui/card";
 import Container from "@/shared/ui/container";
 import PageWrapper from "@/shared/ui/page-wrapper";
 import AuthGuard from "@/features/user/providers/auth-guard";
@@ -28,9 +29,11 @@ function AdminOrdersPage() {
 
               <Suspense
                 fallback={
-                  <div className="bg-card rounded-2xl border p-6">
-                    <Text variant="sub-text">Loading orders...</Text>
-                  </div>
+                  <Card>
+                    <CardContent>
+                      <Text variant="sub-text">Loading orders...</Text>
+                    </CardContent>
+                  </Card>
                 }
               >
                 <AdminOrdersSection currentUserId={session.id} />

@@ -11,8 +11,8 @@ import { createLogger } from "@/services/logging/logging";
 import { useSession } from "@/features/user/hooks/user.useSession";
 
 type AppErrorProps = {
-  error: Error & { digest?: string };
   reset: () => void;
+  error: Error & { digest?: string };
 };
 
 export default function AppError({ error, reset }: AppErrorProps) {

@@ -2,6 +2,8 @@ import { Suspense } from "react";
 
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
+import Grid from "@/shared/ui/grid";
+import { Card, CardContent } from "@/shared/ui/card";
 import Container from "@/shared/ui/container";
 import PageWrapper from "@/shared/ui/page-wrapper";
 import AuthGuard from "@/features/user/providers/auth-guard";
@@ -27,12 +29,14 @@ function AdminPage() {
                 <Text variant="sub-text">Signed in as {session.phoneNumber}</Text>
               </Flex>
 
-              <div className="gap-space-md grid grid-cols-1 md:grid-cols-2">
+              <Grid cols={{ base: 1, md: 2 }}>
                 <Suspense
                   fallback={
-                    <div className="bg-card rounded-2xl border p-6">
-                      <Text variant="sub-text">Loading products summary...</Text>
-                    </div>
+                    <Card>
+                      <CardContent>
+                        <Text variant="sub-text">Loading products summary...</Text>
+                      </CardContent>
+                    </Card>
                   }
                 >
                   <AdminProductsSummaryCard />
@@ -40,9 +44,11 @@ function AdminPage() {
 
                 <Suspense
                   fallback={
-                    <div className="bg-card rounded-2xl border p-6">
-                      <Text variant="sub-text">Loading orders summary...</Text>
-                    </div>
+                    <Card>
+                      <CardContent>
+                        <Text variant="sub-text">Loading orders summary...</Text>
+                      </CardContent>
+                    </Card>
                   }
                 >
                   <AdminOrdersSummaryCard />
@@ -50,9 +56,11 @@ function AdminPage() {
 
                 <Suspense
                   fallback={
-                    <div className="bg-card rounded-2xl border p-6">
-                      <Text variant="sub-text">Loading users summary...</Text>
-                    </div>
+                    <Card>
+                      <CardContent>
+                        <Text variant="sub-text">Loading users summary...</Text>
+                      </CardContent>
+                    </Card>
                   }
                 >
                   <AdminUsersSummaryCard />
@@ -60,14 +68,16 @@ function AdminPage() {
 
                 <Suspense
                   fallback={
-                    <div className="bg-card rounded-2xl border p-6">
-                      <Text variant="sub-text">Loading support summary...</Text>
-                    </div>
+                    <Card>
+                      <CardContent>
+                        <Text variant="sub-text">Loading support summary...</Text>
+                      </CardContent>
+                    </Card>
                   }
                 >
                   <AdminSupportSummaryCard />
                 </Suspense>
-              </div>
+              </Grid>
             </Container>
           </PageWrapper>
         );

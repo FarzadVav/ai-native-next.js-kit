@@ -2,11 +2,16 @@
 
 import { useEffect } from "react";
 
+import Flex from "@/shared/ui/flex";
+import Text from "@/shared/ui/text";
+import { Button } from "@/shared/ui/button";
+import Container from "@/shared/ui/container";
+import PageWrapper from "@/shared/ui/page-wrapper";
 import { createLogger } from "@/services/logging/logging";
 
 type GlobalErrorProps = {
-  error: Error & { digest?: string };
   reset: () => void;
+  error: Error & { digest?: string };
 };
 
 export default function GlobalError({ error, reset }: GlobalErrorProps) {
@@ -18,20 +23,18 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
 
   return (
     <html lang="en">
-      <body className="flex min-h-screen items-center justify-center p-6">
-        <div className="max-w-md space-y-4 text-center">
-          <h1 className="text-2xl font-bold">Application Error</h1>
-          <p className="text-sm text-muted-foreground">
-            An unexpected error occurred. Please try again.
-          </p>
-          <button
-            type="button"
-            onClick={reset}
-            className="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-          >
-            Reload
-          </button>
-        </div>
+      <body className="h-screen">
+        <PageWrapper>
+          <Container className="h-full" withPadding withSpacing="y" width="mobile">
+            <Flex className="h-full" direction={"col"} alignItems="center" justifyBetween="center">
+              <Text variant="heading" render="h1">
+                Application Error
+              </Text>
+              <Text>An unexpected error occurred. Please try again.</Text>
+              <Button onClick={reset}>Reload</Button>
+            </Flex>
+          </Container>
+        </PageWrapper>
       </body>
     </html>
   );

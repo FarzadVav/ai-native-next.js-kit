@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
 import { toast } from "@/shared/ui/toast";
+import { Card } from "@/shared/ui/card";
 import { Button } from "@/shared/ui/button";
 import ConfirmDialog from "./confirm-dialog";
 import LinkButton from "@/shared/ui/link-button";
@@ -152,7 +153,7 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
         <LinkButton href="/admin/users/new">Add User</LinkButton>
       </Flex>
 
-      <div className="bg-card w-full rounded-2xl border">
+      <Card className="w-full py-0">
         <Table>
           <TableHeader>
             <TableRow>
@@ -242,7 +243,7 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
             )}
           </TableBody>
         </Table>
-      </div>
+      </Card>
 
       <ConfirmDialog
         open={userToDelete !== null}

@@ -1,5 +1,12 @@
 import Text from "@/shared/ui/text";
-import Flex from "@/shared/ui/flex";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/shared/ui/card";
 import Container from "@/shared/ui/container";
 import LinkButton from "@/shared/ui/link-button";
 import PageWrapper from "@/shared/ui/page-wrapper";
@@ -32,25 +39,27 @@ function ShopCallbackPage({ searchParams }: ShopCallbackPageProps) {
       <Container withPadding withSpacing="y" width="mobile">
         <AuthGuard
           suspenseFallback={
-            <div className="bg-card rounded-2xl border p-6">
-              <Text variant="sub-text">Verifying your payment...</Text>
-            </div>
+            <Card>
+              <CardContent>
+                <Text variant="sub-text">Verifying your payment...</Text>
+              </CardContent>
+            </Card>
           }
           fallback={
-            <div className="bg-card rounded-2xl border p-6">
-              <Flex direction="col" gap="md">
-                <Text variant="title">Sign in required</Text>
-                <Text variant="sub-text" className="text-sm">
+            <Card>
+              <CardHeader>
+                <CardTitle>Sign in required</CardTitle>
+                <CardDescription>
                   Sign in with your account to verify this payment and view your order.
-                </Text>
-                <Flex alignItems="center" gap="md">
-                  <LoginButton>Sign In</LoginButton>
-                  <LinkButton href="/shop" variant="outline">
-                    Back to Shop
-                  </LinkButton>
-                </Flex>
-              </Flex>
-            </div>
+                </CardDescription>
+              </CardHeader>
+              <CardFooter className="gap-space-md">
+                <LoginButton>Sign In</LoginButton>
+                <LinkButton href="/shop" variant="outline">
+                  Back to Shop
+                </LinkButton>
+              </CardFooter>
+            </Card>
           }
         >
           {() => <ShopCallbackContent searchParams={searchParams} />}

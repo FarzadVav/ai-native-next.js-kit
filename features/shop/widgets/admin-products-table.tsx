@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
 import { toast } from "@/shared/ui/toast";
+import { Card } from "@/shared/ui/card";
 import { Button } from "@/shared/ui/button";
 import LinkButton from "@/shared/ui/link-button";
 import { createLogger } from "@/services/logging/logging";
@@ -91,7 +92,7 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
         <LinkButton href="/admin/products/new">Add Product</LinkButton>
       </Flex>
 
-      <div className="bg-card w-full rounded-2xl border">
+      <Card className="w-full py-0">
         <Table>
           <TableHeader>
             <TableRow>
@@ -116,8 +117,10 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
                     <Flex direction="col" gap="none">
                       <span>{item.title}</span>
                       {item.description ? (
-                        <Text variant="sub-text" className="max-w-xs truncate">
-                          {item.description}
+                        <Text variant="sub-text">
+                          {item.description.length > 50
+                            ? `${item.description.slice(0, 50)}…`
+                            : item.description}
                         </Text>
                       ) : null}
                     </Flex>
@@ -162,7 +165,7 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
             )}
           </TableBody>
         </Table>
-      </div>
+      </Card>
 
       <ConfirmDialog
         open={productToDelete !== null}

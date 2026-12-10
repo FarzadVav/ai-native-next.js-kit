@@ -1,5 +1,6 @@
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
+import { Card, CardContent, CardFooter, CardHeader } from "@/shared/ui/card";
 import LinkButton from "@/shared/ui/link-button";
 import { Separator } from "@/shared/ui/separator";
 import { formatShopPrice } from "../shop.helpers";
@@ -10,12 +11,12 @@ async function AdminOrdersSummaryCard() {
 
   if (!result.success || !result.data) {
     return (
-      <div className="bg-card flex flex-col justify-between rounded-2xl border p-6">
-        <Flex direction="col" gap="sm">
+      <Card className="justify-between">
+        <CardHeader>
           <Text variant="title">Orders</Text>
           <Text variant="sub-text">{result.message}</Text>
-        </Flex>
-      </div>
+        </CardHeader>
+      </Card>
     );
   }
 
@@ -37,44 +38,49 @@ async function AdminOrdersSummaryCard() {
   }
 
   return (
-    <div className="bg-card gap-space-md flex flex-col justify-between rounded-2xl border p-6">
-      <Flex direction="col" gap="sm" className="w-full">
-        <Text variant="sub-text">Orders</Text>
-        <Text variant="heading" render="h2">
-          {totalOrders}
-        </Text>
-        <Text variant="sub-text">
-          Revenue: {revenueParts.length > 0 ? revenueParts.join(" + ") : formatShopPrice(0, "IRT")}
-        </Text>
-      </Flex>
+    <Card className="justify-between">
+      <CardHeader>
+        <Flex direction="col" gap="sm" className="w-full">
+          <Text variant="sub-text">Orders</Text>
+          <Text variant="heading" render="h2">
+            {totalOrders}
+          </Text>
+          <Text variant="sub-text">
+            Revenue:{" "}
+            {revenueParts.length > 0 ? revenueParts.join(" + ") : formatShopPrice(0, "IRT")}
+          </Text>
+        </Flex>
+      </CardHeader>
 
       <Separator />
 
-      <Flex direction="col" gap="sm" className="w-full">
-        <Flex className="w-full" alignItems="center" justifyBetween="space-between">
-          <Text variant="sub-text">Pending</Text>
-          <Text className="text-sm font-medium">{pendingOrders}</Text>
+      <CardContent>
+        <Flex direction="col" gap="sm" className="w-full">
+          <Flex className="w-full" alignItems="center" justifyBetween="space-between">
+            <Text variant="sub-text">Pending</Text>
+            <Text>{pendingOrders}</Text>
+          </Flex>
+          <Flex className="w-full" alignItems="center" justifyBetween="space-between">
+            <Text variant="sub-text">Paid / Processing</Text>
+            <Text>{paidOrProcessingOrders}</Text>
+          </Flex>
+          <Flex className="w-full" alignItems="center" justifyBetween="space-between">
+            <Text variant="sub-text">Finished</Text>
+            <Text>{finishedOrders}</Text>
+          </Flex>
+          <Flex className="w-full" alignItems="center" justifyBetween="space-between">
+            <Text variant="sub-text">Failed / Cancelled / Refunded</Text>
+            <Text>{issueOrders}</Text>
+          </Flex>
         </Flex>
-        <Flex className="w-full" alignItems="center" justifyBetween="space-between">
-          <Text variant="sub-text">Paid / Processing</Text>
-          <Text className="text-sm font-medium">{paidOrProcessingOrders}</Text>
-        </Flex>
-        <Flex className="w-full" alignItems="center" justifyBetween="space-between">
-          <Text variant="sub-text">Finished</Text>
-          <Text className="text-sm font-medium">{finishedOrders}</Text>
-        </Flex>
-        <Flex className="w-full" alignItems="center" justifyBetween="space-between">
-          <Text variant="sub-text">Failed / Cancelled / Refunded</Text>
-          <Text className="text-sm font-medium">{issueOrders}</Text>
-        </Flex>
-      </Flex>
+      </CardContent>
 
-      <Flex className="w-full pt-2" alignItems="center" justifyBetween="space-between" wrap="wrap">
+      <CardFooter className="gap-space-md flex-wrap justify-between">
         <LinkButton href="/admin/orders" variant="outline">
           Manage Orders
         </LinkButton>
-      </Flex>
-    </div>
+      </CardFooter>
+    </Card>
   );
 }
 

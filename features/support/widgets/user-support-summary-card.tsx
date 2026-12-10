@@ -1,5 +1,15 @@
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
+import Grid from "@/shared/ui/grid";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/shared/ui/card";
 import LinkButton from "@/shared/ui/link-button";
 import { Separator } from "@/shared/ui/separator";
 import SupportStatusBadge from "./support-status-badge";
@@ -17,57 +27,71 @@ async function UserSupportSummaryCard() {
 
   if (!result.success || !result.data) {
     return (
-      <div className="bg-card rounded-2xl border p-6">
-        <Flex direction="col" gap="sm">
-          <Text variant="title">Support</Text>
-          <Text variant="sub-text">{result.message}</Text>
-        </Flex>
-      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Support</CardTitle>
+          <CardDescription>{result.message}</CardDescription>
+        </CardHeader>
+      </Card>
     );
   }
 
   const { totalTickets, openTickets, answeredTickets, latestTicket } = result.data;
 
   return (
-    <div className="bg-card gap-space-md flex flex-col rounded-2xl border p-6">
-      <Flex className="w-full" alignItems="center" justifyBetween="space-between" wrap="wrap">
-        <Flex direction="col" gap="sm">
-          <Text variant="title">Support Summary</Text>
-          <Text variant="sub-text">
-            {openTickets} {openTickets === 1 ? "open ticket" : "open tickets"} awaiting response
-          </Text>
-        </Flex>
+    <Card>
+      <CardHeader>
+        <CardTitle>Support Summary</CardTitle>
+        <CardDescription>
+          {openTickets} {openTickets === 1 ? "open ticket" : "open tickets"} awaiting response
+        </CardDescription>
+        <CardAction>
+          <Flex alignItems="center" gap="sm" wrap="wrap">
+            <LinkButton href="/user/support" variant="outline">
+              View Tickets
+            </LinkButton>
+            <LinkButton href="/user/support/new">New Ticket</LinkButton>
+          </Flex>
+        </CardAction>
+      </CardHeader>
 
-        <Flex alignItems="center" gap="sm" wrap="wrap">
-          <LinkButton href="/user/support" variant="outline">
-            View Tickets
-          </LinkButton>
-          <LinkButton href="/user/support/new">New Ticket</LinkButton>
-        </Flex>
-      </Flex>
+      <CardContent>
+        <Grid cols={3}>
+          <Card size="sm" className="bg-background">
+            <CardContent>
+              <Flex direction="col" gap="sm">
+                <Text variant="sub-text">Total</Text>
+                <Text variant="title">{totalTickets}</Text>
+              </Flex>
+            </CardContent>
+          </Card>
+          <Card size="sm" className="bg-background">
+            <CardContent>
+              <Flex direction="col" gap="sm">
+                <Text variant="sub-text">Open</Text>
+                <Text variant="title">{openTickets}</Text>
+              </Flex>
+            </CardContent>
+          </Card>
+          <Card size="sm" className="bg-background">
+            <CardContent>
+              <Flex direction="col" gap="sm">
+                <Text variant="sub-text">Answered</Text>
+                <Text variant="title">{answeredTickets}</Text>
+              </Flex>
+            </CardContent>
+          </Card>
+        </Grid>
+      </CardContent>
 
-      <div className="gap-space-md grid grid-cols-3">
-        <div className="bg-background rounded-xl border p-4">
-          <Text variant="sub-text">Total</Text>
-          <Text className="mt-1 text-2xl font-bold">{totalTickets}</Text>
-        </div>
-        <div className="bg-background rounded-xl border p-4">
-          <Text variant="sub-text">Open</Text>
-          <Text className="mt-1 text-2xl font-bold">{openTickets}</Text>
-        </div>
-        <div className="bg-background rounded-xl border p-4">
-          <Text variant="sub-text">Answered</Text>
-          <Text className="mt-1 text-2xl font-bold">{answeredTickets}</Text>
-        </div>
-      </div>
+      <Separator />
 
-      {latestTicket ? (
-        <>
-          <Separator />
+      <CardFooter>
+        {latestTicket ? (
           <Flex className="w-full" alignItems="center" justifyBetween="space-between" wrap="wrap">
             <Flex direction="col" gap="sm">
               <Text variant="sub-text">Latest Ticket</Text>
-              <Text className="font-medium">{latestTicket.title}</Text>
+              <Text>{latestTicket.title}</Text>
               <Text variant="sub-text">
                 {DATE_FORMATTER.format(new Date(latestTicket.createdAt))}
               </Text>
@@ -75,14 +99,11 @@ async function UserSupportSummaryCard() {
 
             <SupportStatusBadge status={latestTicket.status} />
           </Flex>
-        </>
-      ) : (
-        <>
-          <Separator />
+        ) : (
           <Text variant="sub-text">You have not submitted any support tickets yet.</Text>
-        </>
-      )}
-    </div>
+        )}
+      </CardFooter>
+    </Card>
   );
 }
 

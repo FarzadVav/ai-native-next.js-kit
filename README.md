@@ -5,3 +5,7 @@
 - Clean code
 - Docs, Rules, Skills, Journals, AGENTS.md
 - Prompt to generate the demo
+
+### Code Review
+
+- Loggeer

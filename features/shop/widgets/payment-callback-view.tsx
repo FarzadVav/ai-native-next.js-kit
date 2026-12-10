@@ -1,5 +1,6 @@
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
+import { Card, CardContent, CardFooter, CardHeader } from "@/shared/ui/card";
 import LinkButton from "@/shared/ui/link-button";
 import { Separator } from "@/shared/ui/separator";
 import StatusBadge from "./status-badge";
@@ -16,22 +17,20 @@ async function PaymentCallbackView({ authority, status }: PaymentCallbackViewPro
 
   if (!result.success || !result.data) {
     return (
-      <div className="bg-card w-full rounded-2xl border p-6">
-        <Flex direction="col" gap="md">
+      <Card className="w-full">
+        <CardHeader>
           <Text variant="heading" render="h1">
             Payment Verification Error
           </Text>
-          <Text variant="sub-text" className="text-sm">
-            {result.message}
-          </Text>
-          <Flex alignItems="center" gap="md">
-            <LinkButton href="/shop">Back to Shop</LinkButton>
-            <LinkButton href="/user/orders" variant="outline">
-              My Orders
-            </LinkButton>
-          </Flex>
-        </Flex>
-      </div>
+          <Text variant="sub-text">{result.message}</Text>
+        </CardHeader>
+        <CardFooter className="gap-space-md flex-wrap">
+          <LinkButton href="/shop">Back to Shop</LinkButton>
+          <LinkButton href="/user/orders" variant="outline">
+            My Orders
+          </LinkButton>
+        </CardFooter>
+      </Card>
     );
   }
 
@@ -46,19 +45,17 @@ async function PaymentCallbackView({ authority, status }: PaymentCallbackViewPro
           : "Payment Failed";
 
   return (
-    <div className="bg-card w-full rounded-2xl border p-6">
-      <Flex direction="col" gap="md">
-        <Flex direction="col" gap="sm">
-          <Text variant="heading" render="h1">
-            {heading}
-          </Text>
-          <Text variant="sub-text" className="text-sm">
-            {message}
-          </Text>
-        </Flex>
+    <Card className="w-full">
+      <CardHeader>
+        <Text variant="heading" render="h1">
+          {heading}
+        </Text>
+        <Text variant="sub-text">{message}</Text>
+      </CardHeader>
 
-        <Separator />
+      <Separator />
 
+      <CardContent>
         <Flex direction="col" gap="sm" className="w-full text-sm">
           <Flex className="w-full" justifyBetween="space-between" alignItems="center">
             <Text variant="sub-text">Order ID</Text>
@@ -99,17 +96,17 @@ async function PaymentCallbackView({ authority, status }: PaymentCallbackViewPro
             </Flex>
           ) : null}
         </Flex>
+      </CardContent>
 
-        <Separator />
+      <Separator />
 
-        <Flex alignItems="center" gap="md" wrap="wrap">
-          <LinkButton href="/user/orders">View My Orders</LinkButton>
-          <LinkButton href="/shop" variant="outline">
-            Back to Shop
-          </LinkButton>
-        </Flex>
-      </Flex>
-    </div>
+      <CardFooter className="gap-space-md flex-wrap">
+        <LinkButton href="/user/orders">View My Orders</LinkButton>
+        <LinkButton href="/shop" variant="outline">
+          Back to Shop
+        </LinkButton>
+      </CardFooter>
+    </Card>
   );
 }
 

@@ -14,18 +14,10 @@ function ShopPage() {
           <Text variant="heading" render="h1">
             Shop
           </Text>
-          <Text variant="sub-text" className="text-sm">
-            Choose a product to pay directly and create your order instantly.
-          </Text>
+          <Text>Choose a product to pay directly and create your order instantly.</Text>
         </Flex>
 
-        <Suspense
-          fallback={
-            <div className="bg-card rounded-2xl border p-6">
-              <Text variant="sub-text">Loading products...</Text>
-            </div>
-          }
-        >
+        <Suspense>
           <ShopCatalog />
         </Suspense>
       </Container>

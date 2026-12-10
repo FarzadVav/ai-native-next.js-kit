@@ -27,9 +27,9 @@ function AdminHeader() {
           <AuthGuard allowedRoles={["admin"]}>
             {(session) => (
               <Flex alignItems="center" gap="sm">
-                <Text variant="sub-text" className="hidden sm:block">
-                  {session.phoneNumber}
-                </Text>
+                <div className="hidden sm:block">
+                  <Text variant="sub-text">{session.phoneNumber}</Text>
+                </div>
                 <LogoutButton />
               </Flex>
             )}

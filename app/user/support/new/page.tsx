@@ -1,5 +1,6 @@
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
+import { Card, CardContent } from "@/shared/ui/card";
 import Container from "@/shared/ui/container";
 import PageWrapper from "@/shared/ui/page-wrapper";
 import AuthGuard from "@/features/user/providers/auth-guard";
@@ -23,9 +24,11 @@ function UserNewSupportTicketPage() {
                   <Text variant="sub-text">Send your question or issue to our support team</Text>
                 </Flex>
 
-                <div className="bg-card w-full rounded-2xl border p-6">
-                  <SupportTicketForm currentUserId={session.id} />
-                </div>
+                <Card className="w-full">
+                  <CardContent>
+                    <SupportTicketForm currentUserId={session.id} />
+                  </CardContent>
+                </Card>
               </Flex>
             </Container>
           </PageWrapper>

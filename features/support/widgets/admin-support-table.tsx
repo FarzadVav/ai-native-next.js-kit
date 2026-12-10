@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
+import { Card } from "@/shared/ui/card";
 import { Button } from "@/shared/ui/button";
 import { Separator } from "@/shared/ui/separator";
 import {
@@ -42,7 +43,7 @@ function AdminSupportTable({ tickets, currentUserId }: AdminSupportTableProps) {
         </Text>
       </Flex>
 
-      <div className="bg-card w-full rounded-2xl border">
+      <Card className="w-full py-0">
         <Table>
           <TableHeader>
             <TableRow>
@@ -104,7 +105,7 @@ function AdminSupportTable({ tickets, currentUserId }: AdminSupportTableProps) {
             )}
           </TableBody>
         </Table>
-      </div>
+      </Card>
 
       <Dialog
         open={selectedTicket !== null}

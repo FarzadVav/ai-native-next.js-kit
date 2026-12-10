@@ -1,5 +1,15 @@
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
+import Grid from "@/shared/ui/grid";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/shared/ui/card";
 import LinkButton from "@/shared/ui/link-button";
 import { Separator } from "@/shared/ui/separator";
 import StatusBadge from "./status-badge";
@@ -18,12 +28,12 @@ async function UserOrdersSummaryCard() {
 
   if (!result.success || !result.data) {
     return (
-      <div className="bg-card rounded-2xl border p-6">
-        <Flex direction="col" gap="sm">
-          <Text variant="title">My Orders</Text>
-          <Text variant="sub-text">{result.message}</Text>
-        </Flex>
-      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>My Orders</CardTitle>
+          <CardDescription>{result.message}</CardDescription>
+        </CardHeader>
+      </Card>
     );
   }
 
@@ -39,50 +49,67 @@ async function UserOrdersSummaryCard() {
   }
 
   return (
-    <div className="bg-card gap-space-md flex flex-col rounded-2xl border p-6">
-      <Flex className="w-full" alignItems="center" justifyBetween="space-between" wrap="wrap">
-        <Flex direction="col" gap="sm">
-          <Text variant="title">Orders Summary</Text>
-          <Text variant="sub-text">
-            Total spent:{" "}
-            {spentParts.length > 0 ? spentParts.join(" + ") : formatShopPrice(0, "IRT")}
-          </Text>
-        </Flex>
+    <Card>
+      <CardHeader>
+        <CardTitle>Orders Summary</CardTitle>
+        <CardDescription>
+          Total spent: {spentParts.length > 0 ? spentParts.join(" + ") : formatShopPrice(0, "IRT")}
+        </CardDescription>
+        <CardAction>
+          <Flex alignItems="center" gap="sm" wrap="wrap">
+            <LinkButton href="/user/orders" variant="outline">
+              View My Orders
+            </LinkButton>
+            <LinkButton href="/shop">Browse Shop</LinkButton>
+          </Flex>
+        </CardAction>
+      </CardHeader>
 
-        <Flex alignItems="center" gap="sm" wrap="wrap">
-          <LinkButton href="/user/orders" variant="outline">
-            View My Orders
-          </LinkButton>
-          <LinkButton href="/shop">Browse Shop</LinkButton>
-        </Flex>
-      </Flex>
+      <CardContent>
+        <Grid cols={{ base: 2, sm: 4 }}>
+          <Card size="sm" className="bg-background">
+            <CardContent>
+              <Flex direction="col" gap="sm">
+                <Text variant="sub-text">Total Orders</Text>
+                <Text variant="title">{totalOrders}</Text>
+              </Flex>
+            </CardContent>
+          </Card>
+          <Card size="sm" className="bg-background">
+            <CardContent>
+              <Flex direction="col" gap="sm">
+                <Text variant="sub-text">Pending</Text>
+                <Text variant="title">{pendingOrders}</Text>
+              </Flex>
+            </CardContent>
+          </Card>
+          <Card size="sm" className="bg-background">
+            <CardContent>
+              <Flex direction="col" gap="sm">
+                <Text variant="sub-text">Paid / Processing</Text>
+                <Text variant="title">{activeOrders}</Text>
+              </Flex>
+            </CardContent>
+          </Card>
+          <Card size="sm" className="bg-background">
+            <CardContent>
+              <Flex direction="col" gap="sm">
+                <Text variant="sub-text">Finished</Text>
+                <Text variant="title">{finishedOrders}</Text>
+              </Flex>
+            </CardContent>
+          </Card>
+        </Grid>
+      </CardContent>
 
-      <div className="gap-space-md grid grid-cols-2 sm:grid-cols-4">
-        <div className="bg-background rounded-xl border p-4">
-          <Text variant="sub-text">Total Orders</Text>
-          <Text className="mt-1 text-2xl font-bold">{totalOrders}</Text>
-        </div>
-        <div className="bg-background rounded-xl border p-4">
-          <Text variant="sub-text">Pending</Text>
-          <Text className="mt-1 text-2xl font-bold">{pendingOrders}</Text>
-        </div>
-        <div className="bg-background rounded-xl border p-4">
-          <Text variant="sub-text">Paid / Processing</Text>
-          <Text className="mt-1 text-2xl font-bold">{activeOrders}</Text>
-        </div>
-        <div className="bg-background rounded-xl border p-4">
-          <Text variant="sub-text">Finished</Text>
-          <Text className="mt-1 text-2xl font-bold">{finishedOrders}</Text>
-        </div>
-      </div>
+      <Separator />
 
-      {latestOrder ? (
-        <>
-          <Separator />
+      <CardFooter>
+        {latestOrder ? (
           <Flex className="w-full" alignItems="center" justifyBetween="space-between" wrap="wrap">
             <Flex direction="col" gap="sm">
               <Text variant="sub-text">Latest Order</Text>
-              <Text className="font-medium">{latestOrder.productTitle}</Text>
+              <Text>{latestOrder.productTitle}</Text>
               <Text variant="sub-text">
                 {formatShopPrice(latestOrder.amount, latestOrder.currency)} ·{" "}
                 {DATE_FORMATTER.format(new Date(latestOrder.createdAt))}
@@ -91,14 +118,11 @@ async function UserOrdersSummaryCard() {
 
             <StatusBadge kind="order" status={latestOrder.status} />
           </Flex>
-        </>
-      ) : (
-        <>
-          <Separator />
+        ) : (
           <Text variant="sub-text">You have not placed any orders yet.</Text>
-        </>
-      )}
-    </div>
+        )}
+      </CardFooter>
+    </Card>
   );
 }
 

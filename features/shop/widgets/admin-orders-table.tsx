@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
 import { toast } from "@/shared/ui/toast";
+import { Card } from "@/shared/ui/card";
 import { createLogger } from "@/services/logging/logging";
 import ConfirmDialog from "@/features/admin/widgets/confirm-dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
@@ -105,7 +106,7 @@ function AdminOrdersTable({ orders, currentUserId }: AdminOrdersTableProps) {
         </Text>
       </Flex>
 
-      <div className="bg-card w-full rounded-2xl border">
+      <Card className="w-full py-0">
         <Table>
           <TableHeader>
             <TableRow>
@@ -192,7 +193,7 @@ function AdminOrdersTable({ orders, currentUserId }: AdminOrdersTableProps) {
             )}
           </TableBody>
         </Table>
-      </div>
+      </Card>
 
       <ConfirmDialog
         open={pendingStatusChange !== null}

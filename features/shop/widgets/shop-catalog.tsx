@@ -1,20 +1,19 @@
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
-import { getSession } from "@/features/user/functions/user.session.function";
+import Grid from "@/shared/ui/grid";
 import ProductCard from "./product-card";
 import { getActiveProducts } from "../functions/shop.get-products.function";
+import { getSession } from "@/features/user/functions/user.session.function";
 
 async function ShopCatalog() {
   const [productsResult, sessionResult] = await Promise.all([getActiveProducts(), getSession()]);
 
   if (!productsResult.success) {
     return (
-      <div className="bg-card rounded-2xl border p-6">
-        <Flex direction="col" gap="sm">
-          <Text variant="title">Unable to load products</Text>
-          <Text variant="sub-text">{productsResult.message}</Text>
-        </Flex>
-      </div>
+      <Flex direction="col" gap="sm">
+        <Text variant="title">Unable to load products</Text>
+        <Text>{productsResult.message}</Text>
+      </Flex>
     );
   }
 
@@ -23,26 +22,24 @@ async function ShopCatalog() {
 
   if (products.length === 0) {
     return (
-      <div className="bg-card rounded-2xl border p-8 text-center">
-        <Flex direction="col" alignItems="center" gap="sm">
-          <Text variant="title">No products available</Text>
-          <Text variant="sub-text">Check back later or add products from the admin dashboard.</Text>
-        </Flex>
-      </div>
+      <Flex direction="col" alignItems="center">
+        <Text variant="title">No products available</Text>
+        <Text>Check back later or add products from the admin dashboard.</Text>
+      </Flex>
     );
   }
 
   return (
-    <div className="gap-space-md mobile:grid-cols-2 grid w-full grid-cols-1">
+    <Grid cols={{ base: 1, mobile: 2 }}>
       {products.map((item) => (
         <ProductCard
           key={item.id}
           product={item}
-          isAuthenticated={Boolean(currentUser)}
           userId={currentUser?.id}
+          isAuthenticated={Boolean(currentUser)}
         />
       ))}
-    </div>
+    </Grid>
   );
 }
 

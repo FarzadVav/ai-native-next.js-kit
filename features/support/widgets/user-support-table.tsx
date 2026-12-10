@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
+import { Card } from "@/shared/ui/card";
 import { Button } from "@/shared/ui/button";
 import LinkButton from "@/shared/ui/link-button";
 import { Separator } from "@/shared/ui/separator";
@@ -46,7 +47,7 @@ function UserSupportTable({ tickets }: UserSupportTableProps) {
         <LinkButton href="/user/support/new">New Ticket</LinkButton>
       </Flex>
 
-      <div className="bg-card w-full rounded-2xl border">
+      <Card className="w-full py-0">
         <Table>
           <TableHeader>
             <TableRow>
@@ -99,7 +100,7 @@ function UserSupportTable({ tickets }: UserSupportTableProps) {
             )}
           </TableBody>
         </Table>
-      </div>
+      </Card>
 
       <Dialog
         open={selectedTicket !== null}

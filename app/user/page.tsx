@@ -2,6 +2,7 @@ import { Suspense } from "react";
 
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
+import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import Container from "@/shared/ui/container";
 import PageWrapper from "@/shared/ui/page-wrapper";
 import AuthGuard from "@/features/user/providers/auth-guard";
@@ -25,31 +26,39 @@ function UserPage() {
                 <Text variant="sub-text">Signed in as {session.phoneNumber}</Text>
               </Flex>
 
-              <div className="bg-card rounded-2xl border p-6">
-                <Flex direction="col" gap="sm">
-                  <Text variant="title">Account Details</Text>
-                  <Flex className="w-full pt-2" gap="lg" wrap="wrap">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Account Details</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Flex className="w-full" gap="lg" wrap="wrap">
                     <Flex direction="col" gap="sm">
                       <Text variant="sub-text">Name</Text>
-                      <Text className="text-sm font-medium">{session.name}</Text>
+                      <Text>{session.name}</Text>
                     </Flex>
                     <Flex direction="col" gap="sm">
                       <Text variant="sub-text">Phone Number</Text>
-                      <Text className="text-sm font-medium">{session.phoneNumber ?? "—"}</Text>
+                      <Text>{session.phoneNumber ?? "—"}</Text>
                     </Flex>
                     <Flex direction="col" gap="sm">
                       <Text variant="sub-text">Role</Text>
-                      <Text className="text-sm font-medium capitalize">{session.role}</Text>
+                      <Text>
+                        {session.role
+                          ? session.role.charAt(0).toUpperCase() + session.role.slice(1)
+                          : "—"}
+                      </Text>
                     </Flex>
                   </Flex>
-                </Flex>
-              </div>
+                </CardContent>
+              </Card>
 
               <Suspense
                 fallback={
-                  <div className="bg-card rounded-2xl border p-6">
-                    <Text variant="sub-text">Loading orders summary...</Text>
-                  </div>
+                  <Card>
+                    <CardContent>
+                      <Text variant="sub-text">Loading orders summary...</Text>
+                    </CardContent>
+                  </Card>
                 }
               >
                 <UserOrdersSummaryCard />
@@ -57,9 +66,11 @@ function UserPage() {
 
               <Suspense
                 fallback={
-                  <div className="bg-card rounded-2xl border p-6">
-                    <Text variant="sub-text">Loading support summary...</Text>
-                  </div>
+                  <Card>
+                    <CardContent>
+                      <Text variant="sub-text">Loading support summary...</Text>
+                    </CardContent>
+                  </Card>
                 }
               >
                 <UserSupportSummaryCard />

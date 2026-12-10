@@ -5,9 +5,10 @@ import { cva, type VariantProps } from "class-variance-authority";
 const containerVariants = cva("", {
   variants: {
     width: {
-      mobile: "mobile:w-[40rem]",
-      tablet: "tablet:w-[64rem]",
-      desktop: "desktop:w-[96rem]",
+      auto: "max-w-full",
+      mobile: "mobile:max-w-[40rem]",
+      tablet: "tablet:max-w-[64rem]",
+      desktop: "desktop:max-w-[96rem]",
     },
     withPadding: {
       true: "px-space-md",
@@ -20,6 +21,7 @@ const containerVariants = cva("", {
     },
   },
   defaultVariants: {
+    width: "auto",
     withPadding: false,
     withSpacing: false,
   },
@@ -27,7 +29,7 @@ const containerVariants = cva("", {
 
 type ContainerProps = ComponentProps<"div"> & VariantProps<typeof containerVariants>;
 
-function Container({ className, width, withPadding, withSpacing, ...props }: ContainerProps) {
+function Container({ className, width, withPadding, withSpacing, ...p }: ContainerProps) {
   return (
     <div
       className={cn(
@@ -36,10 +38,10 @@ function Container({ className, width, withPadding, withSpacing, ...props }: Con
           withPadding,
           withSpacing,
         }),
-        width && "mx-auto",
+        width !== "auto" && "mx-auto",
         className,
       )}
-      {...props}
+      {...p}
     />
   );
 }

@@ -3,19 +3,19 @@
 import { useState } from "react";
 
 import Text from "@/shared/ui/text";
-import Flex from "@/shared/ui/flex";
 import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
+import type { ProductDTO } from "../shop.types";
+import { formatShopPrice } from "../shop.helpers";
 import { createLogger } from "@/services/logging/logging";
 import LoginButton from "@/features/user/widgets/login-button";
-import { formatShopPrice } from "../shop.helpers";
 import { buyProduct } from "../functions/shop.buy-product.function";
-import type { ProductDTO } from "../shop.types";
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/shared/ui/card";
 
 type ProductCardProps = {
+  userId?: string;
   product: ProductDTO;
   isAuthenticated: boolean;
-  userId?: string;
 };
 
 function ProductCard({ product, isAuthenticated, userId }: ProductCardProps) {
@@ -68,18 +68,16 @@ function ProductCard({ product, isAuthenticated, userId }: ProductCardProps) {
   };
 
   return (
-    <div className="bg-card gap-space-lg flex flex-col justify-between rounded-2xl border p-6">
-      <Flex direction="col" gap="sm">
-        <Text variant="title">{product.title}</Text>
-        <Text variant="sub-text" className="text-sm leading-relaxed">
+    <Card className="justify-between">
+      <CardHeader>
+        <CardTitle>{product.title}</CardTitle>
+        <CardDescription className="leading-relaxed">
           {product.description || "Simple digital package with direct checkout."}
-        </Text>
-      </Flex>
+        </CardDescription>
+      </CardHeader>
 
-      <Flex className="w-full pt-2" alignItems="center" justifyBetween="space-between" wrap="wrap">
-        <Text className="text-lg font-semibold">
-          {formatShopPrice(product.price, product.currency)}
-        </Text>
+      <CardFooter className="gap-space-md flex-wrap justify-between">
+        <Text variant="title">{formatShopPrice(product.price, product.currency)}</Text>
 
         {isAuthenticated ? (
           <Button type="button" disabled={loading} onClick={handleBuyNow}>
@@ -88,8 +86,8 @@ function ProductCard({ product, isAuthenticated, userId }: ProductCardProps) {
         ) : (
           <LoginButton>Sign in to Buy</LoginButton>
         )}
-      </Flex>
-    </div>
+      </CardFooter>
+    </Card>
   );
 }
 
