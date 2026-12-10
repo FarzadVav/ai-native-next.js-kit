@@ -8,4 +8,4 @@
 
 ### Code Review
 
-- Loggeer
+- Logger
