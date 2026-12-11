@@ -3,7 +3,7 @@ import Flex from "@/shared/ui/flex";
 import LinkButton from "@/shared/ui/link-button";
 import { createLogger } from "@/services/logging/logging";
 import ProductForm from "../forms/product-form";
-import { getAdminProductById } from "../functions/shop.admin-get-product.function";
+import { getAdminProductById } from "@/features/admin/functions/admin.get-product.function";
 
 type AdminProductEditorProps = {
   currentUserId: string;
@@ -35,7 +35,7 @@ async function AdminProductEditor({ currentUserId, editId }: AdminProductEditorP
 
     log.info("Admin edit product page rendered", { productId: result.data.id });
     return (
-      <Flex direction="col" gap="lg" className="w-full">
+      <Flex direction="col" gap="lg" alignItems="stretch">
         <Flex direction="col" gap="sm">
           <Text variant="heading" render="h1">
             Edit Product
@@ -43,21 +43,19 @@ async function AdminProductEditor({ currentUserId, editId }: AdminProductEditorP
           <Text variant="sub-text">Update details for {result.data.title}</Text>
         </Flex>
 
-        <div className="w-full">
-          <ProductForm
-            key={result.data.id}
-            mode="edit"
-            initialProduct={result.data}
-            currentUserId={currentUserId}
-          />
-        </div>
+        <ProductForm
+          key={result.data.id}
+          mode="edit"
+          initialProduct={result.data}
+          currentUserId={currentUserId}
+        />
       </Flex>
     );
   }
 
   log.info("Admin create product page rendered");
   return (
-    <Flex direction="col" gap="lg" className="w-full">
+    <Flex direction="col" gap="lg" alignItems="stretch">
       <Flex direction="col" gap="sm">
         <Text variant="heading" render="h1">
           Add Product
@@ -65,9 +63,7 @@ async function AdminProductEditor({ currentUserId, editId }: AdminProductEditorP
         <Text variant="sub-text">Create a new simple product for direct purchase</Text>
       </Flex>
 
-      <div className="w-full">
-        <ProductForm key="new" mode="create" currentUserId={currentUserId} />
-      </div>
+      <ProductForm key="new" mode="create" currentUserId={currentUserId} />
     </Flex>
   );
 }

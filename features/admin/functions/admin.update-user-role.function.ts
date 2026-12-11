@@ -2,11 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 
-import { adminRepository } from "../admin.repository";
+import { userRepository } from "@/features/user/user.repository";
 import { createLogger } from "@/services/logging/logging";
 import { getAdminActionErrorMessage } from "../admin.helpers";
 import type { ServerFunctionResult } from "@/shared/lib/types";
-import type { AdminUserDTO, AdminUserRole } from "../admin.types";
+import type { AdminUserDTO, AdminUserRole } from "@/features/user/user.types";
 
 export async function updateUserRole(
   userId: string,
@@ -15,7 +15,7 @@ export async function updateUserRole(
   const log = createLogger("admin", "admin");
 
   try {
-    const updated = await adminRepository.updateUserRole(userId, role);
+    const updated = await userRepository.adminUpdateUserRole(userId, role);
     revalidatePath("/admin");
     revalidatePath("/admin/users");
 

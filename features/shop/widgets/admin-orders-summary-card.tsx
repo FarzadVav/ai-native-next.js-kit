@@ -4,7 +4,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/shared/ui/card";
 import LinkButton from "@/shared/ui/link-button";
 import { Separator } from "@/shared/ui/separator";
 import { formatShopPrice } from "../shop.helpers";
-import { getAdminOrdersSummary } from "../functions/shop.admin-get-orders-summary.function";
+import { getAdminOrdersSummary } from "@/features/admin/functions/admin.get-orders-summary.function";
 
 async function AdminOrdersSummaryCard() {
   const result = await getAdminOrdersSummary();
@@ -40,7 +40,7 @@ async function AdminOrdersSummaryCard() {
   return (
     <Card className="justify-between">
       <CardHeader>
-        <Flex direction="col" gap="sm" className="w-full">
+        <Flex direction="col" gap="sm">
           <Text variant="sub-text">Orders</Text>
           <Text variant="heading" render="h2">
             {totalOrders}
@@ -55,20 +55,20 @@ async function AdminOrdersSummaryCard() {
       <Separator />
 
       <CardContent>
-        <Flex direction="col" gap="sm" className="w-full">
-          <Flex className="w-full" alignItems="center" justifyBetween="space-between">
+        <Flex direction="col" gap="sm" alignItems="stretch">
+          <Flex alignItems="center" justifyBetween="space-between">
             <Text variant="sub-text">Pending</Text>
             <Text>{pendingOrders}</Text>
           </Flex>
-          <Flex className="w-full" alignItems="center" justifyBetween="space-between">
+          <Flex alignItems="center" justifyBetween="space-between">
             <Text variant="sub-text">Paid / Processing</Text>
             <Text>{paidOrProcessingOrders}</Text>
           </Flex>
-          <Flex className="w-full" alignItems="center" justifyBetween="space-between">
+          <Flex alignItems="center" justifyBetween="space-between">
             <Text variant="sub-text">Finished</Text>
             <Text>{finishedOrders}</Text>
           </Flex>
-          <Flex className="w-full" alignItems="center" justifyBetween="space-between">
+          <Flex alignItems="center" justifyBetween="space-between">
             <Text variant="sub-text">Failed / Cancelled / Refunded</Text>
             <Text>{issueOrders}</Text>
           </Flex>

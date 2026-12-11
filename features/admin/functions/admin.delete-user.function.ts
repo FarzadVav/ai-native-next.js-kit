@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
-import { adminRepository } from "../admin.repository";
+import { userRepository } from "@/features/user/user.repository";
 import { createLogger } from "@/services/logging/logging";
 import { getAdminActionErrorMessage } from "../admin.helpers";
 import type { ServerFunctionResult } from "@/shared/lib/types";
@@ -11,7 +11,7 @@ export async function deleteUser(userId: string): Promise<ServerFunctionResult> 
   const log = createLogger("admin", "admin");
 
   try {
-    await adminRepository.deleteUser(userId);
+    await userRepository.adminDeleteUser(userId);
     revalidatePath("/admin");
     revalidatePath("/admin/users");
 

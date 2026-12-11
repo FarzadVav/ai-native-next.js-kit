@@ -7,13 +7,14 @@ import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
 import { toast } from "@/shared/ui/toast";
 import { Card } from "@/shared/ui/card";
+import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import LinkButton from "@/shared/ui/link-button";
 import { createLogger } from "@/services/logging/logging";
 import ConfirmDialog from "@/features/admin/widgets/confirm-dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { formatShopPrice } from "../shop.helpers";
-import { deleteProduct } from "../functions/shop.admin-delete-product.function";
+import { deleteProduct } from "@/features/admin/functions/admin.delete-product.function";
 import type { ProductDTO } from "../shop.types";
 
 const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
@@ -80,8 +81,8 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
   };
 
   return (
-    <Flex direction="col" gap="md" className="w-full">
-      <Flex className="w-full" alignItems="center" justifyBetween="space-between" wrap="wrap">
+    <Flex direction="col" gap="md" alignItems="stretch">
+      <Flex alignItems="center" justifyBetween="space-between" wrap="wrap">
         <Flex direction="col" gap="sm">
           <Text variant="title">Products</Text>
           <Text variant="sub-text">
@@ -115,7 +116,7 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
                 <TableRow key={item.id}>
                   <TableCell className="font-medium">
                     <Flex direction="col" gap="none">
-                      <span>{item.title}</span>
+                      <Text>{item.title}</Text>
                       {item.description ? (
                         <Text variant="sub-text">
                           {item.description.length > 50
@@ -127,15 +128,16 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
                   </TableCell>
                   <TableCell>{formatShopPrice(item.price, item.currency)}</TableCell>
                   <TableCell>
-                    <span
+                    <Badge
+                      variant="outline"
                       className={
                         item.isActive
-                          ? "inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-400"
-                          : "bg-muted text-muted-foreground border-border inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium"
+                          ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-400"
+                          : "bg-muted text-muted-foreground border-border"
                       }
                     >
                       {item.isActive ? "Active" : "Inactive"}
-                    </span>
+                    </Badge>
                   </TableCell>
                   <TableCell className="text-muted-foreground">
                     {DATE_FORMATTER.format(new Date(item.createdAt))}

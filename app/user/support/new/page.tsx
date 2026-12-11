@@ -14,9 +14,9 @@ function UserNewSupportTicketPage() {
         createLogger("support", session).info("User new support ticket page rendered");
 
         return (
-          <PageWrapper className="h-auto min-h-dvh">
+          <PageWrapper withHeaderHeight>
             <Container withPadding withSpacing="y" width="mobile">
-              <Flex direction="col" gap="lg" className="w-full">
+              <Flex direction="col" gap="lg" alignItems="stretch">
                 <Flex direction="col" gap="sm">
                   <Text variant="heading" render="h1">
                     New Support Ticket
@@ -24,7 +24,7 @@ function UserNewSupportTicketPage() {
                   <Text variant="sub-text">Send your question or issue to our support team</Text>
                 </Flex>
 
-                <Card className="w-full">
+                <Card>
                   <CardContent>
                     <SupportTicketForm currentUserId={session.id} />
                   </CardContent>

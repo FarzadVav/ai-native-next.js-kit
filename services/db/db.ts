@@ -86,9 +86,35 @@ const globalForDb = globalThis as typeof globalThis & {
   pgPool?: Pool;
 };
 
+function normalizeDatabaseUrl(rawUrl: string | undefined): string | undefined {
+  if (!rawUrl) {
+    return rawUrl;
+  }
+
+  try {
+    const parsed = new URL(rawUrl);
+    const sslMode = parsed.searchParams.get("sslmode");
+    const useLibpqCompat = parsed.searchParams.get("uselibpqcompat");
+
+    // pg-connection-string treats prefer/require/verify-ca as verify-full and emits a
+    // deprecation warning unless sslmode=verify-full or uselibpqcompat=true is set.
+    if (
+      useLibpqCompat !== "true" &&
+      (sslMode === "prefer" || sslMode === "require" || sslMode === "verify-ca")
+    ) {
+      parsed.searchParams.set("sslmode", "verify-full");
+      return parsed.toString();
+    }
+  } catch {
+    // Preserve non-URL connection strings (e.g., unix socket paths).
+  }
+
+  return rawUrl;
+}
+
 function createPool() {
   const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
+    connectionString: normalizeDatabaseUrl(process.env.DATABASE_URL),
   });
 
   pool.on("error", (error) => {

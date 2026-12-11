@@ -24,7 +24,7 @@ function AdminNewProductPage({ searchParams }: AdminNewProductPageProps) {
   return (
     <AuthGuard redirect="/" allowedRoles={["admin"]}>
       {(session) => (
-        <PageWrapper className="h-auto min-h-dvh">
+        <PageWrapper withHeaderHeight>
           <Container withPadding withSpacing="y" width="mobile">
             <AdminNewProductContent currentUserId={session.id} searchParams={searchParams} />
           </Container>

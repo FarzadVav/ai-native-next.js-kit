@@ -35,7 +35,7 @@ function AdminSupportTable({ tickets, currentUserId }: AdminSupportTableProps) {
   const [selectedTicket, setSelectedTicket] = useState<AdminSupportTicketDTO | null>(null);
 
   return (
-    <Flex direction="col" gap="md" className="w-full">
+    <Flex direction="col" gap="md" alignItems="stretch">
       <Flex direction="col" gap="sm">
         <Text variant="title">Tickets</Text>
         <Text variant="sub-text">
@@ -67,18 +67,14 @@ function AdminSupportTable({ tickets, currentUserId }: AdminSupportTableProps) {
                 <TableRow key={ticket.id}>
                   <TableCell className="font-medium">
                     <Flex direction="col" gap="none">
-                      <span>{ticket.title}</span>
-                      <span className="text-muted-foreground font-mono text-xs">
-                        {ticket.id.slice(0, 8)}
-                      </span>
+                      <Text>{ticket.title}</Text>
+                      <Text variant="sub-text">{ticket.id.slice(0, 8)}</Text>
                     </Flex>
                   </TableCell>
                   <TableCell>
                     <Flex direction="col" gap="none">
-                      <span>{ticket.user.name}</span>
-                      <span className="text-muted-foreground text-xs">
-                        {ticket.user.phoneNumber ?? ticket.user.email}
-                      </span>
+                      <Text>{ticket.user.name}</Text>
+                      <Text variant="sub-text">{ticket.user.phoneNumber ?? ticket.user.email}</Text>
                     </Flex>
                   </TableCell>
                   <TableCell>
@@ -130,12 +126,10 @@ function AdminSupportTable({ tickets, currentUserId }: AdminSupportTableProps) {
                 </DialogDescription>
               </DialogHeader>
 
-              <Flex direction="col" gap="md" className="w-full">
-                <Flex direction="col" gap="sm" className="w-full">
+              <Flex direction="col" gap="md" alignItems="stretch">
+                <Flex direction="col" gap="sm">
                   <Text variant="sub-text">Description</Text>
-                  <div className="bg-muted/40 rounded-xl border p-3 text-sm whitespace-pre-wrap">
-                    {selectedTicket.description}
-                  </div>
+                  <Text>{selectedTicket.description}</Text>
                 </Flex>
 
                 <Separator />

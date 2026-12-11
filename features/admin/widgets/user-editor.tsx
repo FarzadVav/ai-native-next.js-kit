@@ -35,7 +35,7 @@ async function UserEditor({ currentUserId, editId }: UserEditorProps) {
 
     log.info("Admin edit user page rendered", { targetUserId: result.data.id });
     return (
-      <Flex direction="col" gap="lg" className="w-full">
+      <Flex direction="col" gap="lg" alignItems="stretch">
         <Flex direction="col" gap="sm">
           <Text variant="heading" render="h1">
             Edit User
@@ -43,21 +43,19 @@ async function UserEditor({ currentUserId, editId }: UserEditorProps) {
           <Text variant="sub-text">Update details for {result.data.name}</Text>
         </Flex>
 
-        <div className="w-full">
-          <UserForm
-            key={result.data.id}
-            mode="edit"
-            initialUser={result.data}
-            currentUserId={currentUserId}
-          />
-        </div>
+        <UserForm
+          key={result.data.id}
+          mode="edit"
+          initialUser={result.data}
+          currentUserId={currentUserId}
+        />
       </Flex>
     );
   }
 
   log.info("Admin create user page rendered");
   return (
-    <Flex direction="col" gap="lg" className="w-full">
+    <Flex direction="col" gap="lg" alignItems="stretch">
       <Flex direction="col" gap="sm">
         <Text variant="heading" render="h1">
           Add User
@@ -65,9 +63,7 @@ async function UserEditor({ currentUserId, editId }: UserEditorProps) {
         <Text variant="sub-text">Create a new user account</Text>
       </Flex>
 
-      <div className="w-full">
-        <UserForm key="new" mode="create" currentUserId={currentUserId} />
-      </div>
+      <UserForm key="new" mode="create" currentUserId={currentUserId} />
     </Flex>
   );
 }

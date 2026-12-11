@@ -1,7 +1,7 @@
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
 import AdminProductsTable from "./admin-products-table";
-import { getAdminProducts } from "../functions/shop.admin-get-products.function";
+import { getAdminProducts } from "@/features/admin/functions/admin.get-products.function";
 
 type AdminProductsSectionProps = {
   currentUserId: string;

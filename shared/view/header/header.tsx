@@ -8,24 +8,44 @@ import LogoutButton from "@/features/user/widgets/logout-button";
 
 function Header() {
   return (
-    <Container className="h-20 border-b" withPadding>
-      <Flex className="h-full" alignItems="center">
-        <LinkButton href="/">Home</LinkButton>
-        <LinkButton href="/shop">Shop</LinkButton>
-        <AuthGuard fallback={<LoginButton className="ms-auto" />}>
+    <header className="py-space-md grid min-h-20 items-center border-b">
+      <Container withPadding>
+        <AuthGuard
+          suspenseFallback={
+            <Flex alignItems="center" justifyBetween="space-between" wrap="wrap">
+              <Flex alignItems="center" wrap="wrap">
+                <LinkButton href="/">Home</LinkButton>
+                <LinkButton href="/shop">Shop</LinkButton>
+              </Flex>
+            </Flex>
+          }
+          fallback={
+            <Flex alignItems="center" justifyBetween="space-between" wrap="wrap">
+              <Flex alignItems="center" wrap="wrap">
+                <LinkButton href="/">Home</LinkButton>
+                <LinkButton href="/shop">Shop</LinkButton>
+              </Flex>
+              <LoginButton />
+            </Flex>
+          }
+        >
           {(session) => (
-            <>
-              <LinkButton href="/user">Profile</LinkButton>
-              {session.role === "admin" ? <LinkButton href="/admin">Admin</LinkButton> : null}
-              <Flex className="ms-auto" alignItems="center">
+            <Flex alignItems="center" justifyBetween="space-between" wrap="wrap">
+              <Flex alignItems="center" wrap="wrap">
+                <LinkButton href="/">Home</LinkButton>
+                <LinkButton href="/shop">Shop</LinkButton>
+                <LinkButton href="/user">Profile</LinkButton>
+                {session.role === "admin" ? <LinkButton href="/admin">Admin</LinkButton> : null}
+              </Flex>
+              <Flex alignItems="center">
                 <Text>{session.phoneNumber}</Text>
                 <LogoutButton />
               </Flex>
-            </>
+            </Flex>
           )}
         </AuthGuard>
-      </Flex>
-    </Container>
+      </Container>
+    </header>
   );
 }
 

@@ -2,8 +2,8 @@
 
 import { unstable_rethrow } from "next/navigation";
 
-import { adminRepository } from "../admin.repository";
-import type { AdminUserDTO } from "../admin.types";
+import { userRepository } from "@/features/user/user.repository";
+import type { AdminUserDTO } from "@/features/user/user.types";
 import { createLogger } from "@/services/logging/logging";
 import { getAdminActionErrorMessage } from "../admin.helpers";
 import type { ServerFunctionResult } from "@/shared/lib/types";
@@ -14,7 +14,7 @@ export async function getUserById(
   const log = createLogger("admin", "admin");
 
   try {
-    const userRecord = await adminRepository.findUserById(userId);
+    const userRecord = await userRepository.adminFindUserById(userId);
 
     log.debug("Fetched admin user by id", { targetUserId: userId, found: Boolean(userRecord) });
     return {

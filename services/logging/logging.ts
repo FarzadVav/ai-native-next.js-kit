@@ -70,10 +70,22 @@ function resolveLogLevel(): LogLevel {
   return DEFAULT_LEVEL;
 }
 
+function getIsoTimestamp(): string {
+  // Use monotonic performance timing instead of Date.now() so telemetry logs
+  // do not trigger Next.js Cache Components / Partial Prerendering sync-IO errors.
+  const nowMs = performance.timeOrigin + performance.now();
+  return new Date(nowMs).toISOString();
+}
+
+function formatLogTimestamp(): string {
+  const iso = getIsoTimestamp();
+  return typeof window === "undefined" ? `,"time":"${iso}"` : iso;
+}
+
 const loggerOptions: LoggerOptions = {
   level: resolveLogLevel(),
   base: undefined,
-  timestamp: pino.stdTimeFunctions.isoTime,
+  timestamp: formatLogTimestamp,
   formatters: {
     level: (label) => ({ level: label }),
   },

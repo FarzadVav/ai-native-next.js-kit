@@ -3,19 +3,19 @@
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 
-import { shopRepository } from "../shop.repository";
 import { createLogger } from "@/services/logging/logging";
-import { getShopActionErrorMessage } from "../shop.helpers";
+import { shopRepository } from "@/features/shop/shop.repository";
+import { getShopActionErrorMessage } from "@/features/shop/shop.helpers";
 import type { ServerFunctionResult } from "@/shared/lib/types";
-import type { ProductDTO, UpdateProductInput } from "../shop.types";
+import type { ProductDTO, UpdateProductInput } from "@/features/shop/shop.types";
 
 export async function updateProduct(
   input: UpdateProductInput,
 ): Promise<ServerFunctionResult<ProductDTO>> {
-  const log = createLogger("shop", "admin");
+  const log = createLogger("admin", "admin");
 
   try {
-    const updated = await shopRepository.updateProduct(input);
+    const updated = await shopRepository.adminUpdateProduct(input);
     revalidatePath("/admin");
     revalidatePath("/admin/products");
     revalidatePath("/shop");

@@ -25,8 +25,8 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
     <html lang="en">
       <body className="h-screen">
         <PageWrapper>
-          <Container className="h-full" withPadding withSpacing="y" width="mobile">
-            <Flex className="h-full" direction={"col"} alignItems="center" justifyBetween="center">
+          <Container withPadding withSpacing="y" width="mobile">
+            <Flex direction="col" alignItems="center" justifyBetween="center">
               <Text variant="heading" render="h1">
                 Application Error
               </Text>

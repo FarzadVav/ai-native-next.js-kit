@@ -1,10 +1,10 @@
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
-import { Card, CardContent, CardFooter, CardHeader } from "@/shared/ui/card";
+import StatusBadge from "./status-badge";
 import LinkButton from "@/shared/ui/link-button";
 import { Separator } from "@/shared/ui/separator";
-import StatusBadge from "./status-badge";
 import { formatShopPrice } from "../shop.helpers";
+import { Card, CardContent, CardFooter, CardHeader } from "@/shared/ui/card";
 import { verifyPaymentCallback } from "../functions/shop.verify-callback.function";
 
 type PaymentCallbackViewProps = {
@@ -24,11 +24,13 @@ async function PaymentCallbackView({ authority, status }: PaymentCallbackViewPro
           </Text>
           <Text variant="sub-text">{result.message}</Text>
         </CardHeader>
-        <CardFooter className="gap-space-md flex-wrap">
-          <LinkButton href="/shop">Back to Shop</LinkButton>
-          <LinkButton href="/user/orders" variant="outline">
-            My Orders
-          </LinkButton>
+        <CardFooter>
+          <Flex gap="md" wrap="wrap">
+            <LinkButton href="/shop">Back to Shop</LinkButton>
+            <LinkButton href="/user/orders" variant="outline">
+              My Orders
+            </LinkButton>
+          </Flex>
         </CardFooter>
       </Card>
     );
@@ -56,43 +58,43 @@ async function PaymentCallbackView({ authority, status }: PaymentCallbackViewPro
       <Separator />
 
       <CardContent>
-        <Flex direction="col" gap="sm" className="w-full text-sm">
-          <Flex className="w-full" justifyBetween="space-between" alignItems="center">
+        <Flex direction="col" gap="sm" alignItems="stretch">
+          <Flex justifyBetween="space-between" alignItems="center">
             <Text variant="sub-text">Order ID</Text>
-            <span className="font-mono text-xs">{order.id}</span>
+            <Text>{order.id}</Text>
           </Flex>
-          <Flex className="w-full" justifyBetween="space-between" alignItems="center">
+          <Flex justifyBetween="space-between" alignItems="center">
             <Text variant="sub-text">Product</Text>
-            <span className="font-medium">{order.productTitle}</span>
+            <Text>{order.productTitle}</Text>
           </Flex>
-          <Flex className="w-full" justifyBetween="space-between" alignItems="center">
+          <Flex justifyBetween="space-between" alignItems="center">
             <Text variant="sub-text">Amount</Text>
-            <span className="font-medium">{formatShopPrice(order.amount, order.currency)}</span>
+            <Text>{formatShopPrice(order.amount, order.currency)}</Text>
           </Flex>
-          <Flex className="w-full" justifyBetween="space-between" alignItems="center">
+          <Flex justifyBetween="space-between" alignItems="center">
             <Text variant="sub-text">Order Status</Text>
             <StatusBadge kind="order" status={order.status} />
           </Flex>
-          <Flex className="w-full" justifyBetween="space-between" alignItems="center">
+          <Flex justifyBetween="space-between" alignItems="center">
             <Text variant="sub-text">Payment Status</Text>
             <StatusBadge kind="payment" status={order.payment.status} />
           </Flex>
           {order.payment.refId ? (
-            <Flex className="w-full" justifyBetween="space-between" alignItems="center">
+            <Flex justifyBetween="space-between" alignItems="center">
               <Text variant="sub-text">Ref ID</Text>
-              <span className="font-mono text-xs">{order.payment.refId}</span>
+              <Text>{order.payment.refId}</Text>
             </Flex>
           ) : null}
           {order.payment.cardPan ? (
-            <Flex className="w-full" justifyBetween="space-between" alignItems="center">
+            <Flex justifyBetween="space-between" alignItems="center">
               <Text variant="sub-text">Card</Text>
-              <span className="font-mono text-xs">{order.payment.cardPan}</span>
+              <Text>{order.payment.cardPan}</Text>
             </Flex>
           ) : null}
           {order.payment.authority ? (
-            <Flex className="w-full" justifyBetween="space-between" alignItems="center">
+            <Flex justifyBetween="space-between" alignItems="center">
               <Text variant="sub-text">Authority</Text>
-              <span className="font-mono text-xs">{order.payment.authority}</span>
+              <Text>{order.payment.authority}</Text>
             </Flex>
           ) : null}
         </Flex>
@@ -100,11 +102,13 @@ async function PaymentCallbackView({ authority, status }: PaymentCallbackViewPro
 
       <Separator />
 
-      <CardFooter className="gap-space-md flex-wrap">
-        <LinkButton href="/user/orders">View My Orders</LinkButton>
-        <LinkButton href="/shop" variant="outline">
-          Back to Shop
-        </LinkButton>
+      <CardFooter>
+        <Flex gap="md" wrap="wrap">
+          <LinkButton href="/user/orders">View My Orders</LinkButton>
+          <LinkButton href="/shop" variant="outline">
+            Back to Shop
+          </LinkButton>
+        </Flex>
       </CardFooter>
     </Card>
   );

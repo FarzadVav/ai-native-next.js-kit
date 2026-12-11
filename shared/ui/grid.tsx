@@ -86,7 +86,7 @@ type GridColumns = keyof (typeof GRID_COLS_CLASS_MAP)["base"];
 type GridBreakpoint = keyof typeof GRID_COLS_CLASS_MAP;
 type ResponsiveGridColumns = Partial<Record<GridBreakpoint, GridColumns>>;
 
-type GridProps = ComponentProps<"div"> &
+type GridProps = Omit<ComponentProps<"div">, "className" | "style"> &
   VariantProps<typeof gridVariants> & {
     cols?: GridColumns | ResponsiveGridColumns;
     alignItems?: CSSProperties["alignItems"];
@@ -104,20 +104,19 @@ function getGridColsClasses(cols: GridColumns | ResponsiveGridColumns): string[]
   });
 }
 
-function Grid({ className, style, cols = 1, gap, alignItems, justifyItems, ...p }: GridProps) {
+function Grid({ cols = 1, gap, alignItems, justifyItems, ...p }: GridProps) {
   const inlineStyle =
     alignItems !== undefined || justifyItems !== undefined
       ? {
-          ...style,
           ...(alignItems !== undefined ? { alignItems } : {}),
           ...(justifyItems !== undefined ? { justifyItems } : {}),
         }
-      : style;
+      : undefined;
 
   return (
     <div
       style={inlineStyle}
-      className={cn(gridVariants({ gap }), getGridColsClasses(cols), className)}
+      className={cn(gridVariants({ gap }), getGridColsClasses(cols))}
       {...p}
     />
   );

@@ -1,7 +1,7 @@
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
 import AdminSupportTable from "./admin-support-table";
-import { getAdminSupportTickets } from "../functions/support.admin-get-tickets.function";
+import { getAdminSupportTickets } from "@/features/admin/functions/admin.get-tickets.function";
 
 type AdminSupportSectionProps = {
   currentUserId: string;

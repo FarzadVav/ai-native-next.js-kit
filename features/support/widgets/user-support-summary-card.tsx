@@ -86,9 +86,9 @@ async function UserSupportSummaryCard() {
 
       <Separator />
 
-      <CardFooter>
+      <CardFooter className="gap-space-md flex-wrap justify-between">
         {latestTicket ? (
-          <Flex className="w-full" alignItems="center" justifyBetween="space-between" wrap="wrap">
+          <>
             <Flex direction="col" gap="sm">
               <Text variant="sub-text">Latest Ticket</Text>
               <Text>{latestTicket.title}</Text>
@@ -98,7 +98,7 @@ async function UserSupportSummaryCard() {
             </Flex>
 
             <SupportStatusBadge status={latestTicket.status} />
-          </Flex>
+          </>
         ) : (
           <Text variant="sub-text">You have not submitted any support tickets yet.</Text>
         )}

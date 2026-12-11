@@ -24,7 +24,7 @@ async function AdminUsersSummaryCard() {
   return (
     <Card className="justify-between">
       <CardHeader>
-        <Flex direction="col" gap="sm" className="w-full">
+        <Flex direction="col" gap="sm">
           <Text variant="sub-text">Users</Text>
           <Text variant="heading" render="h2">
             {totalUsers}
@@ -38,12 +38,12 @@ async function AdminUsersSummaryCard() {
       <Separator />
 
       <CardContent>
-        <Flex direction="col" gap="sm" className="w-full">
-          <Flex className="w-full" alignItems="center" justifyBetween="space-between">
+        <Flex direction="col" gap="sm" alignItems="stretch">
+          <Flex alignItems="center" justifyBetween="space-between">
             <Text variant="sub-text">Admins</Text>
             <Text>{adminCount}</Text>
           </Flex>
-          <Flex className="w-full" alignItems="center" justifyBetween="space-between">
+          <Flex alignItems="center" justifyBetween="space-between">
             <Text variant="sub-text">Standard Users</Text>
             <Text>{regularUserCount}</Text>
           </Flex>

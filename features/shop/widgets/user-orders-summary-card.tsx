@@ -104,9 +104,9 @@ async function UserOrdersSummaryCard() {
 
       <Separator />
 
-      <CardFooter>
+      <CardFooter className="gap-space-md flex-wrap justify-between">
         {latestOrder ? (
-          <Flex className="w-full" alignItems="center" justifyBetween="space-between" wrap="wrap">
+          <>
             <Flex direction="col" gap="sm">
               <Text variant="sub-text">Latest Order</Text>
               <Text>{latestOrder.productTitle}</Text>
@@ -117,7 +117,7 @@ async function UserOrdersSummaryCard() {
             </Flex>
 
             <StatusBadge kind="order" status={latestOrder.status} />
-          </Flex>
+          </>
         ) : (
           <Text variant="sub-text">You have not placed any orders yet.</Text>
         )}

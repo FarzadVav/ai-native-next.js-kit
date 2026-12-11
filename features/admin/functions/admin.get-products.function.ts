@@ -2,17 +2,17 @@
 
 import { unstable_rethrow } from "next/navigation";
 
-import { shopRepository } from "../shop.repository";
 import { createLogger } from "@/services/logging/logging";
-import { getShopActionErrorMessage } from "../shop.helpers";
+import { shopRepository } from "@/features/shop/shop.repository";
+import { getShopActionErrorMessage } from "@/features/shop/shop.helpers";
 import type { ServerFunctionResult } from "@/shared/lib/types";
-import type { ProductDTO } from "../shop.types";
+import type { ProductDTO } from "@/features/shop/shop.types";
 
 export async function getAdminProducts(): Promise<ServerFunctionResult<ProductDTO[]>> {
-  const log = createLogger("shop", "admin");
+  const log = createLogger("admin", "admin");
 
   try {
-    const products = await shopRepository.listAllProducts();
+    const products = await shopRepository.adminListProducts();
     return {
       success: true,
       message: "Products retrieved successfully",

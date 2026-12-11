@@ -3,20 +3,20 @@
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 
-import { shopRepository } from "../shop.repository";
 import { createLogger } from "@/services/logging/logging";
-import { getShopActionErrorMessage } from "../shop.helpers";
+import { shopRepository } from "@/features/shop/shop.repository";
+import { getShopActionErrorMessage } from "@/features/shop/shop.helpers";
 import type { ServerFunctionResult } from "@/shared/lib/types";
-import type { AdminOrderDTO, OrderStatus } from "../shop.types";
+import type { AdminOrderDTO, OrderStatus } from "@/features/shop/shop.types";
 
 export async function updateOrderStatus(
   orderId: string,
   status: OrderStatus,
 ): Promise<ServerFunctionResult<AdminOrderDTO>> {
-  const log = createLogger("shop", "admin");
+  const log = createLogger("admin", "admin");
 
   try {
-    const updated = await shopRepository.updateOrderStatus(orderId, status);
+    const updated = await shopRepository.adminUpdateOrderStatus(orderId, status);
     revalidatePath("/admin");
     revalidatePath("/admin/orders");
     revalidatePath("/user");

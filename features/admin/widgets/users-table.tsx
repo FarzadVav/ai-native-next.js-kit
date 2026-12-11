@@ -12,7 +12,7 @@ import ConfirmDialog from "./confirm-dialog";
 import LinkButton from "@/shared/ui/link-button";
 import { createLogger } from "@/services/logging/logging";
 import { deleteUser } from "../functions/admin.delete-user.function";
-import type { AdminUserDTO, AdminUserRole } from "../admin.types";
+import type { AdminUserDTO, AdminUserRole } from "@/features/user/user.types";
 import { updateUserRole } from "../functions/admin.update-user-role.function";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
@@ -141,8 +141,8 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
   };
 
   return (
-    <Flex direction="col" gap="md" className="w-full">
-      <Flex className="w-full" alignItems="center" justifyBetween="space-between" wrap="wrap">
+    <Flex direction="col" gap="md" alignItems="stretch">
+      <Flex alignItems="center" justifyBetween="space-between" wrap="wrap">
         <Flex direction="col" gap="sm">
           <Text variant="title">Users</Text>
           <Text variant="sub-text">
@@ -180,7 +180,7 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
                   <TableRow key={user.id}>
                     <TableCell className="font-medium">
                       <Flex alignItems="center" gap="sm">
-                        <span>{user.name}</span>
+                        <Text inline>{user.name}</Text>
                         {isSelf && (
                           <Text variant="sub-text" inline>
                             (You)

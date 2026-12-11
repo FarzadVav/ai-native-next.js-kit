@@ -8,10 +8,11 @@ import Flex from "@/shared/ui/flex";
 import Spacer from "@/shared/ui/spacer";
 import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
+import { Textarea } from "@/shared/ui/textarea";
 import { createLogger } from "@/services/logging/logging";
 import { Field, FieldError, FieldLabel } from "@/shared/ui/field";
 import { AnswerSupportTicketFormSchema } from "../support.schemas";
-import { answerSupportTicket } from "../functions/support.admin-answer-ticket.function";
+import { answerSupportTicket } from "@/features/admin/functions/admin.answer-ticket.function";
 import type { AdminSupportTicketDTO } from "../support.types";
 
 type AdminAnswerTicketFormProps = {
@@ -92,7 +93,7 @@ function AdminAnswerTicketForm({
           {(field) => (
             <Field data-invalid={field.errors !== null}>
               <FieldLabel htmlFor="answer">Admin Answer</FieldLabel>
-              <textarea
+              <Textarea
                 id="answer"
                 rows={4}
                 placeholder="Write your response to the user..."
@@ -102,7 +103,6 @@ function AdminAnswerTicketForm({
                 onChange={(event) => field.onChange(event.target.value)}
                 onBlur={field.props.onBlur}
                 name={field.props.name}
-                className="bg-input/50 placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20 w-full min-w-0 rounded-2xl border border-transparent px-3 py-2 text-sm transition-[color,box-shadow] duration-200 outline-none focus-visible:ring-3 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3"
               />
               {field.errors && <FieldError errors={field.errors.map((message) => ({ message }))} />}
             </Field>

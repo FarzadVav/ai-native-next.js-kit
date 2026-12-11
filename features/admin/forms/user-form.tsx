@@ -12,10 +12,10 @@ import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
 import LinkButton from "@/shared/ui/link-button";
 import { createLogger } from "@/services/logging/logging";
-import { AdminUserFormSchema } from "../admin.schemas";
+import { AdminUserFormSchema } from "@/features/user/user.schemas";
 import { createUser } from "../functions/admin.create-user.function";
 import { updateUser } from "../functions/admin.update-user.function";
-import type { AdminUserDTO, AdminUserRole } from "../admin.types";
+import type { AdminUserDTO, AdminUserRole } from "@/features/user/user.types";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/shared/ui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 
@@ -28,9 +28,10 @@ type UserFormProps = {
   mode: "create" | "edit";
   initialUser?: AdminUserDTO;
   currentUserId: string;
+  className?: string;
 };
 
-function UserForm({ mode, initialUser, currentUserId }: UserFormProps) {
+function UserForm({ mode, initialUser, currentUserId, className }: UserFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
@@ -100,7 +101,7 @@ function UserForm({ mode, initialUser, currentUserId }: UserFormProps) {
   };
 
   return (
-    <Form of={form} onSubmit={handleSubmit}>
+    <Form of={form} onSubmit={handleSubmit} className={className}>
       <Flex direction="col" gap="md">
         <FormischField of={form} path={["name"]}>
           {(field) => (

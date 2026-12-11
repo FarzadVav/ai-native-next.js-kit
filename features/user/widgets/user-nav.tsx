@@ -6,6 +6,7 @@ import Flex from "@/shared/ui/flex";
 import LinkButton from "@/shared/ui/link-button";
 
 const USER_NAV_ITEMS = [
+  { href: "/", label: "Home", exact: true },
   { href: "/user", label: "Overview", exact: true },
   { href: "/user/orders", label: "My Orders", exact: false },
   { href: "/user/support", label: "Support", exact: false },

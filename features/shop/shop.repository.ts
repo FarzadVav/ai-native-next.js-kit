@@ -3,9 +3,10 @@ import { and, asc, count, desc, eq, sql } from "drizzle-orm";
 
 import { db } from "@/services/db/db";
 import { user } from "@/features/user/user.table";
-import { createLogger } from "@/services/logging/logging";
+import { createLogger, type AppLogger } from "@/services/logging/logging";
 import { zarinpalService } from "@/services/payment/zarinpal";
 import { userRepository } from "@/features/user/user.repository";
+import type { UserSession } from "@/features/user/user.types";
 import { order, payment, product } from "./shop.table";
 import { getShopActionErrorMessage, resolveAppBaseUrl } from "./shop.helpers";
 import { ProductFormSchema, ShopEntityIdSchema, UpdateOrderStatusSchema } from "./shop.schemas";
@@ -35,6 +36,13 @@ const productSelectColumns = {
   isActive: product.isActive,
   createdAt: product.createdAt,
   updatedAt: product.updatedAt,
+};
+
+const orderUserSelectColumns = {
+  id: user.id,
+  name: user.name,
+  phoneNumber: user.phoneNumber,
+  email: user.email,
 };
 
 function toOrderPaymentDTO(row: typeof payment.$inferSelect): OrderPaymentDTO {
@@ -75,20 +83,22 @@ function toOrderDTO(
 
 export interface IShopRepository {
   listActiveProducts(): Promise<ProductDTO[]>;
-  listAllProducts(): Promise<ProductDTO[]>;
-  getProductsSummary(): Promise<AdminProductsSummaryDTO>;
-  findProductById(productId: string): Promise<ProductDTO | null>;
-  createProduct(input: CreateProductInput): Promise<ProductDTO>;
-  updateProduct(input: UpdateProductInput): Promise<ProductDTO>;
-  deleteProduct(productId: string): Promise<void>;
   createPaymentAndOrder(productId: string): Promise<DirectPurchaseResult>;
   verifyPaymentCallback(input: VerifyPaymentCallbackInput): Promise<VerifyPaymentCallbackResult>;
   recheckOrderPayment(orderId: string): Promise<OrderDTO>;
   listUserOrders(): Promise<OrderDTO[]>;
   getUserOrdersSummary(): Promise<UserOrdersSummaryDTO>;
-  listAllOrders(): Promise<AdminOrderDTO[]>;
-  getAdminOrdersSummary(): Promise<AdminOrdersSummaryDTO>;
-  updateOrderStatus(orderId: string, status: OrderStatus): Promise<AdminOrderDTO>;
+
+  // Admin shop management
+  adminListProducts(): Promise<ProductDTO[]>;
+  adminGetProductsSummary(): Promise<AdminProductsSummaryDTO>;
+  adminFindProductById(productId: string): Promise<ProductDTO | null>;
+  adminCreateProduct(input: CreateProductInput): Promise<ProductDTO>;
+  adminUpdateProduct(input: UpdateProductInput): Promise<ProductDTO>;
+  adminDeleteProduct(productId: string): Promise<void>;
+  adminListOrders(): Promise<AdminOrderDTO[]>;
+  adminGetOrdersSummary(): Promise<AdminOrdersSummaryDTO>;
+  adminUpdateOrderStatus(orderId: string, status: OrderStatus): Promise<AdminOrderDTO>;
 }
 
 export class ShopRepository implements IShopRepository {
@@ -105,9 +115,8 @@ export class ShopRepository implements IShopRepository {
     return records;
   }
 
-  public async listAllProducts(): Promise<ProductDTO[]> {
-    const session = await userRepository.requireRole(["admin"]);
-    const log = createLogger("shop", session.user);
+  public async adminListProducts(): Promise<ProductDTO[]> {
+    const { log } = await this.requireAdminContext();
 
     const records = await db
       .select(productSelectColumns)
@@ -118,9 +127,8 @@ export class ShopRepository implements IShopRepository {
     return records;
   }
 
-  public async getProductsSummary(): Promise<AdminProductsSummaryDTO> {
-    const session = await userRepository.requireRole(["admin"]);
-    const log = createLogger("shop", session.user);
+  public async adminGetProductsSummary(): Promise<AdminProductsSummaryDTO> {
+    const { log } = await this.requireAdminContext();
 
     const [row] = await db
       .select({
@@ -140,9 +148,8 @@ export class ShopRepository implements IShopRepository {
     return summary;
   }
 
-  public async findProductById(productId: string): Promise<ProductDTO | null> {
-    const session = await userRepository.requireRole(["admin"]);
-    const log = createLogger("shop", session.user);
+  public async adminFindProductById(productId: string): Promise<ProductDTO | null> {
+    const { log } = await this.requireAdminContext();
     const parsedId = v.parse(ShopEntityIdSchema, productId);
 
     const [record] = await db
@@ -155,9 +162,8 @@ export class ShopRepository implements IShopRepository {
     return record ?? null;
   }
 
-  public async createProduct(input: CreateProductInput): Promise<ProductDTO> {
-    const session = await userRepository.requireRole(["admin"]);
-    const log = createLogger("shop", session.user);
+  public async adminCreateProduct(input: CreateProductInput): Promise<ProductDTO> {
+    const { log } = await this.requireAdminContext();
     const parsed = v.parse(ProductFormSchema, input);
 
     const [created] = await db
@@ -176,9 +182,8 @@ export class ShopRepository implements IShopRepository {
     return created;
   }
 
-  public async updateProduct(input: UpdateProductInput): Promise<ProductDTO> {
-    const session = await userRepository.requireRole(["admin"]);
-    const log = createLogger("shop", session.user);
+  public async adminUpdateProduct(input: UpdateProductInput): Promise<ProductDTO> {
+    const { log } = await this.requireAdminContext();
 
     const parsedId = v.parse(ShopEntityIdSchema, input.id);
     const parsed = v.parse(ProductFormSchema, {
@@ -210,9 +215,8 @@ export class ShopRepository implements IShopRepository {
     return updated;
   }
 
-  public async deleteProduct(productId: string): Promise<void> {
-    const session = await userRepository.requireRole(["admin"]);
-    const log = createLogger("shop", session.user);
+  public async adminDeleteProduct(productId: string): Promise<void> {
+    const { log } = await this.requireAdminContext();
     const parsedId = v.parse(ShopEntityIdSchema, productId);
 
     const [deleted] = await db
@@ -539,20 +543,14 @@ export class ShopRepository implements IShopRepository {
     return summary;
   }
 
-  public async listAllOrders(): Promise<AdminOrderDTO[]> {
-    const session = await userRepository.requireRole(["admin"]);
-    const log = createLogger("shop", session.user);
+  public async adminListOrders(): Promise<AdminOrderDTO[]> {
+    const { log } = await this.requireAdminContext();
 
     const rows = await db
       .select({
         order,
         payment,
-        user: {
-          id: user.id,
-          name: user.name,
-          phoneNumber: user.phoneNumber,
-          email: user.email,
-        },
+        user: orderUserSelectColumns,
       })
       .from(order)
       .innerJoin(payment, eq(order.paymentId, payment.id))
@@ -566,9 +564,8 @@ export class ShopRepository implements IShopRepository {
     }));
   }
 
-  public async getAdminOrdersSummary(): Promise<AdminOrdersSummaryDTO> {
-    const session = await userRepository.requireRole(["admin"]);
-    const log = createLogger("shop", session.user);
+  public async adminGetOrdersSummary(): Promise<AdminOrdersSummaryDTO> {
+    const { log } = await this.requireAdminContext();
 
     const [countsRow] = await db
       .select({
@@ -611,21 +608,18 @@ export class ShopRepository implements IShopRepository {
     return summary;
   }
 
-  public async updateOrderStatus(orderId: string, status: OrderStatus): Promise<AdminOrderDTO> {
-    const session = await userRepository.requireRole(["admin"]);
-    const log = createLogger("shop", session.user);
+  public async adminUpdateOrderStatus(
+    orderId: string,
+    status: OrderStatus,
+  ): Promise<AdminOrderDTO> {
+    const { log } = await this.requireAdminContext();
     const parsed = v.parse(UpdateOrderStatusSchema, { orderId, status });
 
     const [existing] = await db
       .select({
         order,
         payment,
-        user: {
-          id: user.id,
-          name: user.name,
-          phoneNumber: user.phoneNumber,
-          email: user.email,
-        },
+        user: orderUserSelectColumns,
       })
       .from(order)
       .innerJoin(payment, eq(order.paymentId, payment.id))
@@ -666,6 +660,14 @@ export class ShopRepository implements IShopRepository {
     return {
       ...toOrderDTO(updatedOrder, updatedPayment),
       user: existing.user,
+    };
+  }
+
+  private async requireAdminContext(): Promise<{ session: UserSession; log: AppLogger }> {
+    const session = await userRepository.requireAdmin();
+    return {
+      session,
+      log: createLogger("shop", session.user),
     };
   }
 

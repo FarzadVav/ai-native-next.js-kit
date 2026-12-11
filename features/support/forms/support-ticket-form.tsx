@@ -7,6 +7,7 @@ import { Form, useForm, Field as FormischField, type SubmitHandler } from "@form
 import Flex from "@/shared/ui/flex";
 import Spacer from "@/shared/ui/spacer";
 import { Input } from "@/shared/ui/input";
+import { Textarea } from "@/shared/ui/textarea";
 import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
 import LinkButton from "@/shared/ui/link-button";
@@ -97,7 +98,7 @@ function SupportTicketForm({ currentUserId }: SupportTicketFormProps) {
           {(field) => (
             <Field data-invalid={field.errors !== null}>
               <FieldLabel htmlFor="description">Description</FieldLabel>
-              <textarea
+              <Textarea
                 id="description"
                 rows={5}
                 placeholder="Describe your question or issue in detail..."
@@ -107,7 +108,6 @@ function SupportTicketForm({ currentUserId }: SupportTicketFormProps) {
                 onChange={(event) => field.onChange(event.target.value)}
                 onBlur={field.props.onBlur}
                 name={field.props.name}
-                className="bg-input/50 placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20 w-full min-w-0 rounded-2xl border border-transparent px-3 py-2 text-sm transition-[color,box-shadow] duration-200 outline-none focus-visible:ring-3 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3"
               />
               <FieldDescription>
                 An admin will review your ticket and send a single response.

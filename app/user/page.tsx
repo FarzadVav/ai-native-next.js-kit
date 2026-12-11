@@ -2,11 +2,11 @@ import { Suspense } from "react";
 
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import Container from "@/shared/ui/container";
 import PageWrapper from "@/shared/ui/page-wrapper";
-import AuthGuard from "@/features/user/providers/auth-guard";
 import { createLogger } from "@/services/logging/logging";
+import AuthGuard from "@/features/user/providers/auth-guard";
+import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import UserOrdersSummaryCard from "@/features/shop/widgets/user-orders-summary-card";
 import UserSupportSummaryCard from "@/features/support/widgets/user-support-summary-card";
 
@@ -17,7 +17,7 @@ function UserPage() {
         createLogger("user", session).info("User overview page rendered");
 
         return (
-          <PageWrapper className="h-auto">
+          <PageWrapper withHeaderHeight>
             <Container withPadding withSpacing="y" width="tablet">
               <Flex direction="col" gap="sm">
                 <Text variant="heading" render="h1">
@@ -31,7 +31,7 @@ function UserPage() {
                   <CardTitle>Account Details</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <Flex className="w-full" gap="lg" wrap="wrap">
+                  <Flex gap="lg" wrap="wrap">
                     <Flex direction="col" gap="sm">
                       <Text variant="sub-text">Name</Text>
                       <Text>{session.name}</Text>

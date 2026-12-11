@@ -3,16 +3,16 @@
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 
-import { shopRepository } from "../shop.repository";
 import { createLogger } from "@/services/logging/logging";
-import { getShopActionErrorMessage } from "../shop.helpers";
+import { shopRepository } from "@/features/shop/shop.repository";
+import { getShopActionErrorMessage } from "@/features/shop/shop.helpers";
 import type { ServerFunctionResult } from "@/shared/lib/types";
 
 export async function deleteProduct(productId: string): Promise<ServerFunctionResult<void>> {
-  const log = createLogger("shop", "admin");
+  const log = createLogger("admin", "admin");
 
   try {
-    await shopRepository.deleteProduct(productId);
+    await shopRepository.adminDeleteProduct(productId);
     revalidatePath("/admin");
     revalidatePath("/admin/products");
     revalidatePath("/shop");

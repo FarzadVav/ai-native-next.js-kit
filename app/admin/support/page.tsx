@@ -16,7 +16,7 @@ function AdminSupportPage() {
         createLogger("support", session).info("Admin support page rendered");
 
         return (
-          <PageWrapper className="h-auto">
+          <PageWrapper withHeaderHeight>
             <Container withPadding withSpacing="y" width="tablet">
               <Flex direction="col" gap="sm">
                 <Text variant="heading" render="h1">

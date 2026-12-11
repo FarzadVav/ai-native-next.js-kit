@@ -3,8 +3,9 @@ import { asc, count, desc, eq, sql } from "drizzle-orm";
 
 import { db } from "@/services/db/db";
 import { user } from "@/features/user/user.table";
-import { createLogger } from "@/services/logging/logging";
+import { createLogger, type AppLogger } from "@/services/logging/logging";
 import { userRepository } from "@/features/user/user.repository";
+import type { UserSession } from "@/features/user/user.types";
 import { supportTicket } from "./support.table";
 import { AnswerSupportTicketSchema, CreateSupportTicketSchema } from "./support.schemas";
 import type {
@@ -39,9 +40,11 @@ export interface ISupportRepository {
   createTicket(input: CreateSupportTicketInput): Promise<SupportTicketDTO>;
   listUserTickets(): Promise<SupportTicketDTO[]>;
   getUserTicketsSummary(): Promise<UserSupportSummaryDTO>;
-  listAllTickets(): Promise<AdminSupportTicketDTO[]>;
-  getAdminTicketsSummary(): Promise<AdminSupportSummaryDTO>;
-  answerTicket(input: AnswerSupportTicketInput): Promise<AdminSupportTicketDTO>;
+
+  // Admin support management
+  adminListTickets(): Promise<AdminSupportTicketDTO[]>;
+  adminGetTicketsSummary(): Promise<AdminSupportSummaryDTO>;
+  adminAnswerTicket(input: AnswerSupportTicketInput): Promise<AdminSupportTicketDTO>;
 }
 
 export class SupportRepository implements ISupportRepository {
@@ -110,9 +113,8 @@ export class SupportRepository implements ISupportRepository {
     return summary;
   }
 
-  public async listAllTickets(): Promise<AdminSupportTicketDTO[]> {
-    const session = await userRepository.requireRole(["admin"]);
-    const log = createLogger("support", session.user);
+  public async adminListTickets(): Promise<AdminSupportTicketDTO[]> {
+    const { log } = await this.requireAdminContext();
 
     const rows = await db
       .select({
@@ -130,9 +132,8 @@ export class SupportRepository implements ISupportRepository {
     }));
   }
 
-  public async getAdminTicketsSummary(): Promise<AdminSupportSummaryDTO> {
-    const session = await userRepository.requireRole(["admin"]);
-    const log = createLogger("support", session.user);
+  public async adminGetTicketsSummary(): Promise<AdminSupportSummaryDTO> {
+    const { log } = await this.requireAdminContext();
 
     const [countsRow] = await db
       .select({
@@ -152,9 +153,8 @@ export class SupportRepository implements ISupportRepository {
     return summary;
   }
 
-  public async answerTicket(input: AnswerSupportTicketInput): Promise<AdminSupportTicketDTO> {
-    const session = await userRepository.requireRole(["admin"]);
-    const log = createLogger("support", session.user);
+  public async adminAnswerTicket(input: AnswerSupportTicketInput): Promise<AdminSupportTicketDTO> {
+    const { session, log } = await this.requireAdminContext();
     const parsed = v.parse(AnswerSupportTicketSchema, input);
 
     const [updated] = await db
@@ -191,6 +191,14 @@ export class SupportRepository implements ISupportRepository {
     return {
       ...updated,
       user: ticketUser,
+    };
+  }
+
+  private async requireAdminContext(): Promise<{ session: UserSession; log: AppLogger }> {
+    const session = await userRepository.requireAdmin();
+    return {
+      session,
+      log: createLogger("support", session.user),
     };
   }
 }

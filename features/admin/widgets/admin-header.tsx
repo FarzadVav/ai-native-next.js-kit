@@ -8,35 +8,30 @@ import AdminNav from "./admin-nav";
 
 function AdminHeader() {
   return (
-    <Container className="min-h-20 border-b py-3" withPadding>
-      <Flex
-        className="h-full w-full"
-        alignItems="center"
-        justifyBetween="space-between"
-        wrap="wrap"
-      >
-        <AdminNav />
+    <header className="py-space-md grid min-h-20 items-center border-b">
+      <Container withPadding>
+        <Flex alignItems="center" justifyBetween="space-between" wrap="wrap">
+          <AdminNav />
 
-        <Flex alignItems="center" gap="sm" wrap="wrap">
-          <LinkButton href="/" variant="outline">
-            Home
-          </LinkButton>
-          <LinkButton href="/shop" variant="outline">
-            Shop
-          </LinkButton>
-          <AuthGuard allowedRoles={["admin"]}>
-            {(session) => (
-              <Flex alignItems="center" gap="sm">
-                <div className="hidden sm:block">
+          <Flex alignItems="center" gap="sm" wrap="wrap">
+            <LinkButton href="/" variant="outline">
+              Home
+            </LinkButton>
+            <LinkButton href="/shop" variant="outline">
+              Shop
+            </LinkButton>
+            <AuthGuard allowedRoles={["admin"]}>
+              {(session) => (
+                <Flex alignItems="center" gap="sm">
                   <Text variant="sub-text">{session.phoneNumber}</Text>
-                </div>
-                <LogoutButton />
-              </Flex>
-            )}
-          </AuthGuard>
+                  <LogoutButton />
+                </Flex>
+              )}
+            </AuthGuard>
+          </Flex>
         </Flex>
-      </Flex>
-    </Container>
+      </Container>
+    </header>
   );
 }
 

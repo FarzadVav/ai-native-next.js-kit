@@ -1,5 +1,6 @@
 import { cn } from "cn";
 
+import { Badge } from "@/shared/ui/badge";
 import { ORDER_STATUS_META, PAYMENT_STATUS_META } from "../shop.helpers";
 import type { OrderStatus, PaymentStatus } from "../shop.types";
 
@@ -12,15 +13,9 @@ function StatusBadge(props: StatusBadgeProps) {
     props.kind === "order" ? ORDER_STATUS_META[props.status] : PAYMENT_STATUS_META[props.status];
 
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
-        meta.badgeClassName,
-        props.className,
-      )}
-    >
+    <Badge variant="outline" className={cn(meta.badgeClassName, props.className)}>
       {meta.label}
-    </span>
+    </Badge>
   );
 }
 

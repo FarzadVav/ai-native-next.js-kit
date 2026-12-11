@@ -2,8 +2,8 @@
 
 import { unstable_rethrow } from "next/navigation";
 
-import { adminRepository } from "../admin.repository";
-import type { AdminUserDTO } from "../admin.types";
+import { userRepository } from "@/features/user/user.repository";
+import type { AdminUserDTO } from "@/features/user/user.types";
 import { createLogger } from "@/services/logging/logging";
 import { getAdminActionErrorMessage } from "../admin.helpers";
 import type { ServerFunctionResult } from "@/shared/lib/types";
@@ -12,7 +12,7 @@ export async function getUsers(): Promise<ServerFunctionResult<AdminUserDTO[]>> 
   const log = createLogger("admin", "admin");
 
   try {
-    const users = await adminRepository.listUsers();
+    const users = await userRepository.adminListUsers();
 
     log.debug("Fetched admin users list", { count: users.length });
     return {

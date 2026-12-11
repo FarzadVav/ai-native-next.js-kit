@@ -26,15 +26,13 @@ const flexVariants = cva("flex", {
   },
 });
 
-type FlexProps = Omit<ComponentProps<"div">, "wrap"> &
+type FlexProps = Omit<ComponentProps<"div">, "wrap" | "className" | "style"> &
   VariantProps<typeof flexVariants> & {
     alignItems?: CSSProperties["alignItems"];
     justifyBetween?: CSSProperties["justifyContent"];
   };
 
 function Flex({
-  className,
-  style,
   direction,
   alignItems = "start",
   justifyBetween = "start",
@@ -45,9 +43,8 @@ function Flex({
   return (
     <div
       {...props}
-      className={cn(flexVariants({ direction, wrap, gap }), className)}
+      className={cn(flexVariants({ direction, wrap, gap }))}
       style={{
-        ...style,
         alignItems,
         justifyContent: justifyBetween,
       }}

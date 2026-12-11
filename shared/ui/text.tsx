@@ -18,7 +18,7 @@ const textVariants = cva("", {
   },
 });
 
-type BaseTextProps = HTMLAttributes<HTMLElement>;
+type BaseTextProps = Omit<HTMLAttributes<HTMLElement>, "className" | "style">;
 
 type TextProps =
   | (BaseTextProps & {
@@ -42,24 +42,14 @@ type TextProps =
       inline?: boolean;
     });
 
-function Text({
-  children,
-  className,
-  variant = "text",
-  render,
-  inline = false,
-  ...props
-}: TextProps) {
+function Text({ children, variant = "text", render, inline = false, ...props }: TextProps) {
   const isInline = inline && (variant === "text" || variant === "sub-text");
 
   // Heading levels only change the semantic HTML tag, not the styles.
   const Tag = variant === "heading" ? render! : isInline ? "span" : "p";
 
   return (
-    <Tag
-      {...props}
-      className={cn(textVariants({ variant }), isInline && "inline-block", className)}
-    >
+    <Tag {...props} className={cn(textVariants({ variant }), isInline && "inline-block")}>
       {children}
     </Tag>
   );

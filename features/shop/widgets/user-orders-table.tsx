@@ -68,8 +68,8 @@ function UserOrdersTable({ orders, userId }: UserOrdersTableProps) {
   };
 
   return (
-    <Flex direction="col" gap="md" className="w-full">
-      <Flex className="w-full" alignItems="center" justifyBetween="space-between" wrap="wrap">
+    <Flex direction="col" gap="md" alignItems="stretch">
+      <Flex alignItems="center" justifyBetween="space-between" wrap="wrap">
         <Flex direction="col" gap="sm">
           <Text variant="title">My Orders</Text>
           <Text variant="sub-text">
@@ -109,10 +109,8 @@ function UserOrdersTable({ orders, userId }: UserOrdersTableProps) {
                   <TableRow key={item.id}>
                     <TableCell className="font-medium">
                       <Flex direction="col" gap="none">
-                        <span>{item.productTitle}</span>
-                        <span className="text-muted-foreground font-mono text-xs">
-                          {item.id.slice(0, 8)}
-                        </span>
+                        <Text>{item.productTitle}</Text>
+                        <Text variant="sub-text">{item.id.slice(0, 8)}</Text>
                       </Flex>
                     </TableCell>
                     <TableCell>{formatShopPrice(item.amount, item.currency)}</TableCell>

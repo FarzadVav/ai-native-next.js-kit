@@ -8,7 +8,7 @@ import ShopCatalog from "@/features/shop/widgets/shop-catalog";
 
 function ShopPage() {
   return (
-    <PageWrapper className="h-auto min-h-[calc(100dvh-5rem)]">
+    <PageWrapper withHeaderHeight>
       <Container withPadding withSpacing="y" width="tablet">
         <Flex direction="col" gap="sm">
           <Text variant="heading" render="h1">

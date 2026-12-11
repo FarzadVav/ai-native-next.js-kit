@@ -7,6 +7,7 @@ import { Form, useForm, Field as FormischField, type SubmitHandler } from "@form
 import Flex from "@/shared/ui/flex";
 import Spacer from "@/shared/ui/spacer";
 import { Input } from "@/shared/ui/input";
+import { Textarea } from "@/shared/ui/textarea";
 import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
 import LinkButton from "@/shared/ui/link-button";
@@ -14,8 +15,8 @@ import { createLogger } from "@/services/logging/logging";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/shared/ui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { ProductFormSchema } from "../shop.schemas";
-import { createProduct } from "../functions/shop.admin-create-product.function";
-import { updateProduct } from "../functions/shop.admin-update-product.function";
+import { createProduct } from "@/features/admin/functions/admin.create-product.function";
+import { updateProduct } from "@/features/admin/functions/admin.update-product.function";
 import type { ProductDTO, ShopCurrency } from "../shop.types";
 
 const CURRENCY_ITEMS: Record<ShopCurrency, string> = {
@@ -32,9 +33,10 @@ type ProductFormProps = {
   mode: "create" | "edit";
   initialProduct?: ProductDTO;
   currentUserId: string;
+  className?: string;
 };
 
-function ProductForm({ mode, initialProduct, currentUserId }: ProductFormProps) {
+function ProductForm({ mode, initialProduct, currentUserId, className }: ProductFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
@@ -109,7 +111,7 @@ function ProductForm({ mode, initialProduct, currentUserId }: ProductFormProps) 
   };
 
   return (
-    <Form of={form} onSubmit={handleSubmit}>
+    <Form of={form} onSubmit={handleSubmit} className={className}>
       <Flex direction="col" gap="md">
         <FormischField of={form} path={["title"]}>
           {(field) => (
@@ -133,7 +135,7 @@ function ProductForm({ mode, initialProduct, currentUserId }: ProductFormProps) 
           {(field) => (
             <Field data-invalid={field.errors !== null}>
               <FieldLabel htmlFor="description">Description</FieldLabel>
-              <textarea
+              <Textarea
                 id="description"
                 rows={3}
                 placeholder="Short description of this product..."
@@ -143,7 +145,6 @@ function ProductForm({ mode, initialProduct, currentUserId }: ProductFormProps) 
                 onChange={(event) => field.onChange(event.target.value)}
                 onBlur={field.props.onBlur}
                 name={field.props.name}
-                className="bg-input/50 placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20 w-full min-w-0 rounded-2xl border border-transparent px-3 py-2 text-sm transition-[color,box-shadow] duration-200 outline-none focus-visible:ring-3 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3"
               />
               {field.errors && <FieldError errors={field.errors.map((message) => ({ message }))} />}
             </Field>

@@ -3,7 +3,7 @@ import Flex from "@/shared/ui/flex";
 import { Card, CardContent, CardFooter, CardHeader } from "@/shared/ui/card";
 import LinkButton from "@/shared/ui/link-button";
 import { Separator } from "@/shared/ui/separator";
-import { getAdminProductsSummary } from "../functions/shop.admin-get-products-summary.function";
+import { getAdminProductsSummary } from "@/features/admin/functions/admin.get-products-summary.function";
 
 async function AdminProductsSummaryCard() {
   const result = await getAdminProductsSummary();
@@ -24,7 +24,7 @@ async function AdminProductsSummaryCard() {
   return (
     <Card className="justify-between">
       <CardHeader>
-        <Flex direction="col" gap="sm" className="w-full">
+        <Flex direction="col" gap="sm">
           <Text variant="sub-text">Products</Text>
           <Text variant="heading" render="h2">
             {totalProducts}
@@ -38,12 +38,12 @@ async function AdminProductsSummaryCard() {
       <Separator />
 
       <CardContent>
-        <Flex direction="col" gap="sm" className="w-full">
-          <Flex className="w-full" alignItems="center" justifyBetween="space-between">
+        <Flex direction="col" gap="sm" alignItems="stretch">
+          <Flex alignItems="center" justifyBetween="space-between">
             <Text variant="sub-text">Active</Text>
             <Text>{activeProducts}</Text>
           </Flex>
-          <Flex className="w-full" alignItems="center" justifyBetween="space-between">
+          <Flex alignItems="center" justifyBetween="space-between">
             <Text variant="sub-text">Inactive</Text>
             <Text>{inactiveProducts}</Text>
           </Flex>

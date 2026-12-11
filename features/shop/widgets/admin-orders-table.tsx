@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import StatusBadge from "./status-badge";
 import { formatShopPrice, ORDER_STATUS_LABELS } from "../shop.helpers";
-import { updateOrderStatus } from "../functions/shop.admin-update-order-status.function";
+import { updateOrderStatus } from "@/features/admin/functions/admin.update-order-status.function";
 import type { AdminOrderDTO, OrderStatus } from "../shop.types";
 
 const ORDER_STATUSES: OrderStatus[] = [
@@ -98,7 +98,7 @@ function AdminOrdersTable({ orders, currentUserId }: AdminOrdersTableProps) {
   };
 
   return (
-    <Flex direction="col" gap="md" className="w-full">
+    <Flex direction="col" gap="md" alignItems="stretch">
       <Flex direction="col" gap="sm">
         <Text variant="title">Orders</Text>
         <Text variant="sub-text">
@@ -131,18 +131,14 @@ function AdminOrdersTable({ orders, currentUserId }: AdminOrdersTableProps) {
                 <TableRow key={item.id}>
                   <TableCell className="font-medium">
                     <Flex direction="col" gap="none">
-                      <span>{item.productTitle}</span>
-                      <span className="text-muted-foreground font-mono text-xs">
-                        {item.id.slice(0, 8)}
-                      </span>
+                      <Text>{item.productTitle}</Text>
+                      <Text variant="sub-text">{item.id.slice(0, 8)}</Text>
                     </Flex>
                   </TableCell>
                   <TableCell>
                     <Flex direction="col" gap="none">
-                      <span>{item.user.name}</span>
-                      <span className="text-muted-foreground text-xs">
-                        {item.user.phoneNumber ?? item.user.email}
-                      </span>
+                      <Text>{item.user.name}</Text>
+                      <Text variant="sub-text">{item.user.phoneNumber ?? item.user.email}</Text>
                     </Flex>
                   </TableCell>
                   <TableCell>{formatShopPrice(item.amount, item.currency)}</TableCell>

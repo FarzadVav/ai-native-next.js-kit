@@ -16,7 +16,7 @@ function UserSupportPage() {
         createLogger("support", session).info("User support page rendered");
 
         return (
-          <PageWrapper className="h-auto">
+          <PageWrapper withHeaderHeight>
             <Container withPadding withSpacing="y" width="tablet">
               <Flex direction="col" gap="sm">
                 <Text variant="heading" render="h1">

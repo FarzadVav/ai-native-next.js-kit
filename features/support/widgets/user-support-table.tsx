@@ -35,8 +35,8 @@ function UserSupportTable({ tickets }: UserSupportTableProps) {
   const [selectedTicket, setSelectedTicket] = useState<SupportTicketDTO | null>(null);
 
   return (
-    <Flex direction="col" gap="md" className="w-full">
-      <Flex className="w-full" alignItems="center" justifyBetween="space-between" wrap="wrap">
+    <Flex direction="col" gap="md" alignItems="stretch">
+      <Flex alignItems="center" justifyBetween="space-between" wrap="wrap">
         <Flex direction="col" gap="sm">
           <Text variant="title">My Tickets</Text>
           <Text variant="sub-text">
@@ -70,10 +70,8 @@ function UserSupportTable({ tickets }: UserSupportTableProps) {
                 <TableRow key={ticket.id}>
                   <TableCell className="font-medium">
                     <Flex direction="col" gap="none">
-                      <span>{ticket.title}</span>
-                      <span className="text-muted-foreground font-mono text-xs">
-                        {ticket.id.slice(0, 8)}
-                      </span>
+                      <Text>{ticket.title}</Text>
+                      <Text variant="sub-text">{ticket.id.slice(0, 8)}</Text>
                     </Flex>
                   </TableCell>
                   <TableCell>
@@ -123,18 +121,16 @@ function UserSupportTable({ tickets }: UserSupportTableProps) {
                 </DialogDescription>
               </DialogHeader>
 
-              <Flex direction="col" gap="md" className="w-full">
-                <Flex direction="col" gap="sm" className="w-full">
+              <Flex direction="col" gap="md" alignItems="stretch">
+                <Flex direction="col" gap="sm">
                   <Text variant="sub-text">Description</Text>
-                  <div className="bg-muted/40 rounded-xl border p-3 text-sm whitespace-pre-wrap">
-                    {selectedTicket.description}
-                  </div>
+                  <Text>{selectedTicket.description}</Text>
                 </Flex>
 
                 <Separator />
 
-                <Flex direction="col" gap="sm" className="w-full">
-                  <Flex alignItems="center" justifyBetween="space-between" className="w-full">
+                <Flex direction="col" gap="sm" alignItems="stretch">
+                  <Flex alignItems="center" justifyBetween="space-between">
                     <Text variant="sub-text">Admin Answer</Text>
                     {selectedTicket.answeredAt ? (
                       <Text variant="sub-text">
@@ -144,9 +140,7 @@ function UserSupportTable({ tickets }: UserSupportTableProps) {
                   </Flex>
 
                   {selectedTicket.adminAnswer ? (
-                    <div className="bg-background rounded-xl border p-3 text-sm whitespace-pre-wrap">
-                      {selectedTicket.adminAnswer}
-                    </div>
+                    <Text>{selectedTicket.adminAnswer}</Text>
                   ) : (
                     <Text variant="sub-text">
                       No answer yet. Our support team will respond soon.

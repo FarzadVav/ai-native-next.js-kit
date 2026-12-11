@@ -2,17 +2,17 @@
 
 import { unstable_rethrow } from "next/navigation";
 
-import { adminRepository } from "../admin.repository";
+import { userRepository } from "@/features/user/user.repository";
 import { createLogger } from "@/services/logging/logging";
 import { getAdminActionErrorMessage } from "../admin.helpers";
-import type { AdminUsersSummaryDTO } from "../admin.types";
+import type { AdminUsersSummaryDTO } from "@/features/user/user.types";
 import type { ServerFunctionResult } from "@/shared/lib/types";
 
 export async function getUsersSummary(): Promise<ServerFunctionResult<AdminUsersSummaryDTO>> {
   const log = createLogger("admin", "admin");
 
   try {
-    const summary = await adminRepository.getUsersSummary();
+    const summary = await userRepository.adminGetUsersSummary();
 
     log.debug("Fetched admin users summary", summary);
     return {

@@ -5,7 +5,7 @@ import PageWrapper from "@/shared/ui/page-wrapper";
 
 function HomePage() {
   return (
-    <PageWrapper>
+    <PageWrapper withHeaderHeight>
       <Container withPadding withSpacing="y" width={"mobile"}>
         <Flex direction="col" gap={"md"}>
           <Text variant="heading" render="h1">

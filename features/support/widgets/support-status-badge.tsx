@@ -1,5 +1,6 @@
 import { cn } from "cn";
 
+import { Badge } from "@/shared/ui/badge";
 import { SUPPORT_TICKET_STATUS_META } from "../support.helpers";
 import type { SupportTicketStatus } from "../support.types";
 
@@ -12,15 +13,9 @@ function SupportStatusBadge({ status, className }: SupportStatusBadgeProps) {
   const meta = SUPPORT_TICKET_STATUS_META[status];
 
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
-        meta.badgeClassName,
-        className,
-      )}
-    >
+    <Badge variant="outline" className={cn(meta.badgeClassName, className)}>
       {meta.label}
-    </span>
+    </Badge>
   );
 }
 
