@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Vazirmatn } from "next/font/google";
 import { PropsWithChildren } from "react";
 
 import "./globals.css";
 import { Toaster } from "@/shared/ui/toast";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const vazirmatn = Vazirmatn({ subsets: ["arabic", "latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "AI-Native Next.js Kit",
-  description: "AI-Native Next.js Kit",
+  title: "گت استارز | خرید سریع و مستقیم استارز تلگرام",
+  description:
+    "خرید آنی استارز تلگرام بدون نیاز به رمز عبور و تنها با آیدی تلگرام، با نرخ لحظه‌ای دلار و تحویل خودکار.",
 };
 
 export default function RootLayout({ children }: PropsWithChildren) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="fa" dir="rtl" className={vazirmatn.variable}>
       <body>
         <main>{children}</main>
         <Toaster />

@@ -10,7 +10,7 @@ function PageWrapper({ withHeaderHeight, ...p }: PageWrapperProps) {
     <div
       className={cn(
         "my-space-lg space-y-section",
-        withHeaderHeight ? "h-[calc(100dvh-5rem)]" : "h-dvh",
+        withHeaderHeight ? "min-h-[calc(100dvh-5rem)]" : "min-h-dvh",
       )}
       {...p}
     />

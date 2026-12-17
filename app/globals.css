@@ -57,6 +57,7 @@
 }
 
 :root {
+  --radius: 0.25rem;
   --background: #17212b;
   --foreground: #fafafa;
   --card: #242f3d;
@@ -91,6 +92,7 @@
 }
 
 .dark {
+  --radius: 0.25rem;
   --background: #17212b;
   --foreground: #fafafa;
   --card: #242f3d;
@@ -130,10 +132,10 @@
   }
 
   html {
-    @apply font-sans;
+    @apply scroll-smooth font-sans;
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground overflow-x-clip antialiased;
   }
 }
