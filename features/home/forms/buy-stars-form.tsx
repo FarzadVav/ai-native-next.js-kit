@@ -29,7 +29,6 @@ type BuyStarsFormProps = {
   userId?: string;
   isAuthenticated: boolean;
   hasPendingOrder?: boolean;
-  onPreviewChange?: (starsAmount: number, telegramUsername: string) => void;
 };
 
 const PRICE_FORMATTER = new Intl.NumberFormat("fa-IR");
@@ -40,16 +39,10 @@ function normalizeTelegramUsername(value: string): string {
   return trimmed.startsWith("@") ? trimmed : `@${trimmed}`;
 }
 
-function BuyStarsForm({
-  userId,
-  isAuthenticated,
-  hasPendingOrder = false,
-  onPreviewChange,
-}: BuyStarsFormProps) {
+function BuyStarsForm({ userId, isAuthenticated, hasPendingOrder = false }: BuyStarsFormProps) {
   const [loading, setLoading] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [previewStars, setPreviewStars] = useState(250);
-  const [previewUsername, setPreviewUsername] = useState("");
 
   const form = useForm({
     schema: BuyStarsFormSchema,
@@ -63,15 +56,9 @@ function BuyStarsForm({
   const totalPriceIrt = safeStars * STAR_PRICE_IRT;
   const requiresKyc = totalPriceIrt > AML_THRESHOLD_IRT;
 
-  const updatePreview = (nextStars: number, nextUsername: string) => {
-    setPreviewStars(nextStars);
-    setPreviewUsername(nextUsername);
-    onPreviewChange?.(nextStars, nextUsername);
-  };
-
   const handleSelectPreset = (amount: number) => {
     setInput(form, { path: ["starsAmount"], input: amount });
-    updatePreview(amount, previewUsername);
+    setPreviewStars(amount);
   };
 
   const handleSubmit: SubmitHandler<typeof BuyStarsFormSchema> = async (output) => {
@@ -167,7 +154,7 @@ function BuyStarsForm({
             {(field) => (
               <Field data-invalid={field.errors !== null}>
                 <FieldLabel htmlFor="starsAmount">مقدار استارز مورد نیاز</FieldLabel>
-                <div className="relative">
+                <div dir="ltr" className="relative">
                   <Input
                     id="starsAmount"
                     name={field.props.name}
@@ -175,18 +162,17 @@ function BuyStarsForm({
                     min={50}
                     max={100000}
                     step={1}
-                    dir="ltr"
                     placeholder="250"
                     disabled={loading || hasPendingOrder}
                     value={field.input ?? ""}
                     aria-invalid={field.errors !== null}
-                    className="bg-background/80 border-border h-11 pe-20 text-start font-medium"
+                    className="bg-background/80 border-border h-11 [appearance:textfield] ps-4 pe-20 text-start font-medium [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                     onBlur={field.props.onBlur}
                     onChange={(event) => {
                       const nextValue = event.currentTarget.valueAsNumber;
                       const parsed = Number.isNaN(nextValue) ? 0 : nextValue;
                       field.onChange(parsed);
-                      updatePreview(parsed, previewUsername);
+                      setPreviewStars(parsed);
                     }}
                   />
                   <span className="text-secondary pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-xs font-semibold">
@@ -205,22 +191,19 @@ function BuyStarsForm({
             {(field) => (
               <Field data-invalid={field.errors !== null}>
                 <FieldLabel htmlFor="telegramUsername">آیدی تلگرام مقصد</FieldLabel>
-                <div className="relative">
+                <div dir="ltr" className="relative">
                   <Input
                     id="telegramUsername"
                     type="text"
-                    dir="ltr"
                     placeholder="@username"
                     disabled={loading || hasPendingOrder}
                     value={field.input ?? ""}
                     aria-invalid={field.errors !== null}
-                    className="bg-background/80 border-border h-11 ps-9 text-start"
+                    className="bg-background/80 border-border h-11 ps-9 pe-4 text-start"
                     name={field.props.name}
                     onBlur={field.props.onBlur}
                     onChange={(event) => {
-                      const nextVal = event.currentTarget.value;
-                      field.onChange(nextVal);
-                      updatePreview(previewStars, nextVal);
+                      field.onChange(event.currentTarget.value);
                     }}
                   />
                   <AtSignIcon

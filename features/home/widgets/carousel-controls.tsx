@@ -1,76 +1,82 @@
 "use client";
 
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { useCallback, useSyncExternalStore } from "react";
 
 import Flex from "@/shared/ui/flex";
-import { Button } from "@/shared/ui/button";
+import { CarouselNext, CarouselPrevious, useCarousel } from "@/shared/ui/carousel";
 
-type CarouselControlsProps = {
-  total: number;
-  activeIndex: number;
-  onPrev: () => void;
-  onNext: () => void;
-  onSelect: (index: number) => void;
+type CarouselFooterBarProps = {
   prevLabel: string;
   nextLabel: string;
 };
 
-function CarouselControls({
-  total,
-  activeIndex,
-  onPrev,
-  onNext,
-  onSelect,
-  prevLabel,
-  nextLabel,
-}: CarouselControlsProps) {
+function CarouselFooterBar({ prevLabel, nextLabel }: CarouselFooterBarProps) {
+  const { api } = useCarousel();
+
+  const subscribe = useCallback(
+    (listener: () => void) => {
+      if (!api) return () => {};
+      api.on("reInit", listener);
+      api.on("select", listener);
+      return () => {
+        api.off("reInit", listener);
+        api.off("select", listener);
+      };
+    },
+    [api],
+  );
+
+  const selectedIndex = useSyncExternalStore(
+    subscribe,
+    () => (api ? api.selectedScrollSnap() : 0),
+    () => 0,
+  );
+
+  const snapCount = useSyncExternalStore(
+    subscribe,
+    () => (api ? api.scrollSnapList().length : 0),
+    () => 0,
+  );
+
   return (
     <Flex alignItems="center" justifyBetween="space-between" gap="md" wrap="wrap">
       <Flex alignItems="center" gap="sm">
-        <Button
-          type="button"
-          variant="outline"
+        <CarouselPrevious
           size="icon"
           aria-label={prevLabel}
-          onClick={onPrev}
-          className="rounded-full"
-        >
-          <ChevronRightIcon className="size-4" aria-hidden="true" />
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
+          className="static inset-auto m-0 translate-x-0 rounded-full rtl:translate-x-0"
+        />
+        <CarouselNext
           size="icon"
           aria-label={nextLabel}
-          onClick={onNext}
-          className="rounded-full"
-        >
-          <ChevronLeftIcon className="size-4" aria-hidden="true" />
-        </Button>
+          className="static inset-auto m-0 translate-x-0 rounded-full rtl:translate-x-0"
+        />
       </Flex>
 
-      <div className="flex items-center gap-1.5" role="tablist" aria-label="صفحات اسلایدر">
-        {Array.from({ length: total }).map((_, index) => {
-          const isActive = index === activeIndex;
-          return (
-            <button
-              key={index}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              aria-label={`اسلاید ${index + 1}`}
-              onClick={() => onSelect(index)}
-              className={
-                isActive
-                  ? "bg-primary h-2 w-6 cursor-pointer rounded-full transition-all"
-                  : "bg-border hover:bg-muted-foreground h-2 w-2 cursor-pointer rounded-full transition-all"
-              }
-            />
-          );
-        })}
-      </div>
+      {snapCount > 1 ? (
+        <div className="flex items-center gap-1.5" role="tablist" aria-label="صفحات اسلایدر">
+          {Array.from({ length: snapCount }).map((_, index) => {
+            const isActive = index === selectedIndex;
+            return (
+              <button
+                key={index}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`اسلاید ${index + 1}`}
+                onClick={() => api?.scrollTo(index)}
+                className={
+                  isActive
+                    ? "bg-primary h-2 w-6 cursor-pointer rounded-full transition-all"
+                    : "bg-border hover:bg-muted-foreground h-2 w-2 cursor-pointer rounded-full transition-all"
+                }
+              />
+            );
+          })}
+        </div>
+      ) : null}
     </Flex>
   );
 }
 
-export default CarouselControls;
+export default CarouselFooterBar;

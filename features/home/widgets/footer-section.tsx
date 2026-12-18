@@ -54,14 +54,26 @@ function TrustBadgeIcon({ type }: { type: (typeof TRUST_BADGES)[number]["icon"] 
 
 function FooterSection() {
   return (
-    <footer className="border-border/80 relative overflow-hidden rounded-t-[36px] border-t bg-[#0f1720]">
+    <footer className="relative overflow-hidden rounded-t-[36px] bg-linear-to-b from-[#13202e] via-[#0e1824] to-[#091018]">
       <div
         aria-hidden="true"
-        className="border-primary/50 pointer-events-none absolute start-1/2 -top-24 h-48 w-[85%] max-w-4xl -translate-x-1/2 rounded-[100%] border-2 shadow-[0_0_80px_18px_rgba(50,171,231,0.38)] rtl:translate-x-1/2"
+        className="via-primary/45 pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_at_top,rgba(50,171,231,0.22),transparent_65%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_65%_55%_at_50%_0%,rgba(50,171,231,0.20),rgba(50,171,231,0.06)_48%,transparent_78%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="bg-primary/14 pointer-events-none absolute start-1/4 -top-24 size-72 rounded-full blur-[110px]"
+      />
+      <div
+        aria-hidden="true"
+        className="bg-secondary/10 pointer-events-none absolute end-1/4 top-4 size-56 rounded-full blur-[100px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 [background-image:linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_60%_65%_at_50%_10%,black,transparent)] [background-size:44px_44px] opacity-15"
       />
 
       <Container width="desktop" withPadding>
@@ -141,7 +153,7 @@ function FooterSection() {
               {TRUST_BADGES.map((badge) => (
                 <div
                   key={badge.title}
-                  className="bg-card/80 border-border/80 flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-3 text-center"
+                  className="bg-card/70 border-border/70 flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-3 text-center backdrop-blur-sm"
                 >
                   <TrustBadgeIcon type={badge.icon} />
                   <Text variant="sub-text" inline>

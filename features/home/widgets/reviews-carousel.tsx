@@ -1,15 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import { CheckCircle2Icon, StarIcon } from "lucide-react";
 
 import Flex from "@/shared/ui/flex";
-import Grid from "@/shared/ui/grid";
 import Text from "@/shared/ui/text";
 import Spacer from "@/shared/ui/spacer";
 import { Badge } from "@/shared/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/shared/ui/card";
-import CarouselControls from "./carousel-controls";
+import { Carousel, CarouselContent, CarouselItem } from "@/shared/ui/carousel";
+import CarouselFooterBar from "./carousel-controls";
 import type { ReviewItem } from "../home.data";
 
 type ReviewsCarouselProps = {
@@ -19,34 +18,23 @@ type ReviewsCarouselProps = {
 const NUMBER_FORMATTER = new Intl.NumberFormat("fa-IR");
 
 function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-
   if (reviews.length === 0) {
     return null;
   }
 
-  const visibleSlots = [0, 1, 2].map((offset) => ({
-    offset,
-    review: reviews[(activeIndex + offset) % reviews.length],
-  }));
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + reviews.length) % reviews.length);
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % reviews.length);
-  };
-
   return (
-    <div>
-      <Grid cols={{ base: 1, mobile: 2, tablet: 3 }} gap="md">
-        {visibleSlots.map(({ offset, review }) => {
-          const visibilityClass =
-            offset === 1 ? "hidden mobile:flex" : offset === 2 ? "hidden tablet:flex" : "flex";
-
-          return (
-            <Card key={`${review.id}-${offset}`} className={`${visibilityClass} justify-between`}>
+    <Carousel
+      opts={{
+        align: "start",
+        direction: "rtl",
+        loop: true,
+      }}
+      className="w-full"
+    >
+      <CarouselContent>
+        {reviews.map((review) => (
+          <CarouselItem key={review.id} className="mobile:basis-1/2 tablet:basis-1/3">
+            <Card className="h-full justify-between">
               <CardHeader>
                 <Flex alignItems="center" justifyBetween="space-between" gap="sm">
                   <Flex alignItems="center" gap="sm">
@@ -100,22 +88,14 @@ function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
                 </Text>
               </CardFooter>
             </Card>
-          );
-        })}
-      </Grid>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
 
       <Spacer size="lg" />
 
-      <CarouselControls
-        total={reviews.length}
-        activeIndex={activeIndex}
-        onPrev={handlePrev}
-        onNext={handleNext}
-        onSelect={setActiveIndex}
-        prevLabel="نظر قبلی"
-        nextLabel="نظر بعدی"
-      />
-    </div>
+      <CarouselFooterBar prevLabel="نظر قبلی" nextLabel="نظر بعدی" />
+    </Carousel>
   );
 }
 

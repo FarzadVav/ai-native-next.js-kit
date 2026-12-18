@@ -1,16 +1,15 @@
 "use client";
 
-import { useState } from "react";
 import { ArrowLeftIcon, BookOpenIcon, ClockIcon, SparklesIcon } from "lucide-react";
 
 import Flex from "@/shared/ui/flex";
-import Grid from "@/shared/ui/grid";
 import Text from "@/shared/ui/text";
 import Spacer from "@/shared/ui/spacer";
 import { Badge } from "@/shared/ui/badge";
 import LinkButton from "@/shared/ui/link-button";
+import { Carousel, CarouselContent, CarouselItem } from "@/shared/ui/carousel";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/shared/ui/card";
-import CarouselControls from "./carousel-controls";
+import CarouselFooterBar from "./carousel-controls";
 import type { ArticleItem } from "../home.data";
 
 type ArticlesCarouselProps = {
@@ -18,34 +17,23 @@ type ArticlesCarouselProps = {
 };
 
 function ArticlesCarousel({ articles }: ArticlesCarouselProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-
   if (articles.length === 0) {
     return null;
   }
 
-  const visibleSlots = [0, 1, 2].map((offset) => ({
-    offset,
-    article: articles[(activeIndex + offset) % articles.length],
-  }));
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + articles.length) % articles.length);
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % articles.length);
-  };
-
   return (
-    <div>
-      <Grid cols={{ base: 1, mobile: 2, tablet: 3 }} gap="md">
-        {visibleSlots.map(({ offset, article }) => {
-          const visibilityClass =
-            offset === 1 ? "hidden mobile:flex" : offset === 2 ? "hidden tablet:flex" : "flex";
-
-          return (
-            <Card key={`${article.id}-${offset}`} className={`${visibilityClass} justify-between`}>
+    <Carousel
+      opts={{
+        align: "start",
+        direction: "rtl",
+        loop: true,
+      }}
+      className="w-full"
+    >
+      <CarouselContent>
+        {articles.map((article) => (
+          <CarouselItem key={article.id} className="mobile:basis-1/2 tablet:basis-1/3">
+            <Card className="h-full justify-between">
               <div>
                 <div className="p-space-lg relative flex h-40 w-full flex-col justify-between overflow-hidden bg-linear-to-br from-[#133256] via-[#1c5998] to-[#32abe7]/70">
                   <div
@@ -94,22 +82,14 @@ function ArticlesCarousel({ articles }: ArticlesCarouselProps) {
                 </LinkButton>
               </CardFooter>
             </Card>
-          );
-        })}
-      </Grid>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
 
       <Spacer size="lg" />
 
-      <CarouselControls
-        total={articles.length}
-        activeIndex={activeIndex}
-        onPrev={handlePrev}
-        onNext={handleNext}
-        onSelect={setActiveIndex}
-        prevLabel="مقاله قبلی"
-        nextLabel="مقاله بعدی"
-      />
-    </div>
+      <CarouselFooterBar prevLabel="مقاله قبلی" nextLabel="مقاله بعدی" />
+    </Carousel>
   );
 }
 

@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { SparklesIcon } from "lucide-react";
 
 import Flex from "@/shared/ui/flex";
 import Text from "@/shared/ui/text";
@@ -12,8 +12,15 @@ type BrandLogoProps = {
 function BrandLogo({ href = "/", showSubtext = false }: BrandLogoProps) {
   return (
     <Link href={href} className="group gap-space-md inline-flex items-center outline-none">
-      <div className="bg-primary/15 border-primary/40 text-secondary relative flex size-10 shrink-0 items-center justify-center rounded-2xl border shadow-[0_0_24px_-4px_rgba(50,171,231,0.5)] transition-transform duration-200 group-hover:scale-105">
-        <SparklesIcon className="fill-secondary/80 size-5" aria-hidden="true" />
+      <div className="relative flex size-10 shrink-0 items-center justify-center transition-transform duration-200 group-hover:scale-105">
+        <Image
+          src="/logo.svg"
+          alt="لوگوی گت استارز"
+          width={40}
+          height={40}
+          className="size-10 object-contain drop-shadow-[0_4px_14px_rgba(50,171,231,0.45)]"
+          priority
+        />
       </div>
       <Flex direction="col" gap="none">
         <Text variant="title">گت استارز</Text>
