@@ -4,9 +4,29 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: "Modam";
+  src:
+    url("/fonts/woff2/modam.woff2") format("woff2"),
+    url("/fonts/woff/modam.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Modam";
+  src:
+    url("/fonts/woff2/modam-bold.woff2") format("woff2"),
+    url("/fonts/woff/modam-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: var(--font-sans);
+  --font-heading: "Modam", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Modam", ui-sans-serif, system-ui, sans-serif;
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -138,4 +158,151 @@
   body {
     @apply bg-background text-foreground overflow-x-clip antialiased;
   }
+}
+
+/* Rich text styling for Tiptap editor and public article detail pages */
+.article-prose {
+  color: var(--foreground);
+  line-height: 1.9;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (min-width: 40rem) {
+  .article-prose {
+    line-height: 1.95;
+    font-size: 1rem;
+  }
+}
+
+.article-prose > * + * {
+  margin-top: 1rem;
+}
+
+.article-prose h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 1.75rem;
+}
+
+.article-prose h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 1.5rem;
+}
+
+.article-prose h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .article-prose h1 {
+    font-size: 1.875rem;
+  }
+
+  .article-prose h2 {
+    font-size: 1.5rem;
+  }
+
+  .article-prose h3 {
+    font-size: 1.25rem;
+  }
+}
+
+.article-prose table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.article-prose h4 {
+  font-size: 1.075rem;
+  font-weight: 700;
+  margin-top: 1rem;
+}
+
+.article-prose ul {
+  list-style-type: disc;
+  padding-inline-start: 1.5rem;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+  padding-inline-start: 1.5rem;
+}
+
+.article-prose li + li {
+  margin-top: 0.375rem;
+}
+
+.article-prose blockquote {
+  border-inline-start: 3px solid var(--primary);
+  padding-inline-start: 1rem;
+  padding-block: 0.25rem;
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+  border-radius: 0.5rem;
+}
+
+.article-prose a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.article-prose code {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.9em;
+}
+
+.article-prose pre {
+  background: #0d151e;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+}
+
+.article-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.article-prose hr {
+  border-color: var(--border);
+  margin-block: 1.5rem;
+}
+
+.article-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  margin-block: 1rem;
+}
+
+.article-prose.ProseMirror:focus {
+  outline: none;
+}
+
+.article-prose.ProseMirror p.is-editor-empty:first-child::before {
+  color: var(--muted-foreground);
+  content: attr(data-placeholder);
+  float: inline-start;
+  height: 0;
+  pointer-events: none;
 }

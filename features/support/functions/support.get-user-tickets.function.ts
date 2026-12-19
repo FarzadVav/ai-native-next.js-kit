@@ -15,12 +15,15 @@ export async function getUserSupportTickets(): Promise<ServerFunctionResult<Supp
     const tickets = await supportRepository.listUserTickets();
     return {
       success: true,
-      message: "Support tickets retrieved successfully",
+      message: "تیکت‌های پشتیبانی با موفقیت دریافت شد",
       data: tickets,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getSupportActionErrorMessage(error, "Could not load your support tickets");
+    const message = getSupportActionErrorMessage(
+      error,
+      "امکان بارگذاری تیکت‌های پشتیبانی شما وجود نداشت",
+    );
     log.error("Get user support tickets action failed", error);
     return {
       success: false,

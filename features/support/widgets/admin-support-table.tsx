@@ -1,25 +1,24 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { CreditCardIcon, LockIcon, MessageSquareIcon, ShoppingBagIcon } from "lucide-react";
 
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
 import { Card } from "@/shared/ui/card";
+import { Badge } from "@/shared/ui/badge";
+import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
-import { Separator } from "@/shared/ui/separator";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/ui/dialog";
+import LinkButton from "@/shared/ui/link-button";
+import { createLogger } from "@/services/logging/logging";
+import ConfirmDialog from "@/features/admin/widgets/confirm-dialog";
+import { closeAdminSupportTicket } from "@/features/admin/functions/admin.support-detail.function";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import SupportStatusBadge from "./support-status-badge";
-import AdminAnswerTicketForm from "../forms/admin-answer-ticket-form";
 import type { AdminSupportTicketDTO } from "../support.types";
 
-const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
+const DATE_FORMATTER = new Intl.DateTimeFormat("fa-IR", {
   year: "numeric",
   month: "short",
   day: "numeric",
@@ -32,34 +31,80 @@ type AdminSupportTableProps = {
 };
 
 function AdminSupportTable({ tickets, currentUserId }: AdminSupportTableProps) {
-  const [selectedTicket, setSelectedTicket] = useState<AdminSupportTicketDTO | null>(null);
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+  const [ticketToClose, setTicketToClose] = useState<AdminSupportTicketDTO | null>(null);
+
+  const handleConfirmClose = async () => {
+    if (!ticketToClose) {
+      return;
+    }
+
+    const log = createLogger("support", currentUserId);
+    setLoading(true);
+
+    try {
+      const result = await closeAdminSupportTicket(ticketToClose.id);
+      if (!result.success) {
+        log.warn("Client close ticket failed", {
+          ticketId: ticketToClose.id,
+          reason: result.message,
+        });
+        toast.add({
+          title: "بستن تیکت ناموفق بود",
+          description: result.message,
+          type: "error",
+        });
+        return;
+      }
+
+      log.info("Client closed support ticket", { ticketId: ticketToClose.id });
+      toast.add({
+        title: "تیکت بسته شد",
+        description: result.message,
+        type: "success",
+      });
+      setTicketToClose(null);
+      router.refresh();
+    } catch (error) {
+      log.error("Client close ticket threw an unexpected error", error, {
+        ticketId: ticketToClose.id,
+      });
+      toast.add({
+        title: "خطا",
+        description: "امکان بستن تیکت وجود نداشت.",
+        type: "error",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <Flex direction="col" gap="md" alignItems="stretch">
       <Flex direction="col" gap="sm">
-        <Text variant="title">Tickets</Text>
-        <Text variant="sub-text">
-          {tickets.length} {tickets.length === 1 ? "ticket" : "tickets"} recorded
-        </Text>
+        <Text variant="title">تیکت‌ها</Text>
+        <Text variant="sub-text">{tickets.length} تیکت ثبت‌شده</Text>
       </Flex>
 
       <Card className="w-full py-0">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Ticket</TableHead>
-              <TableHead>User</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Submitted</TableHead>
-              <TableHead>Answered</TableHead>
-              <TableHead className="text-end">Actions</TableHead>
+              <TableHead>تیکت</TableHead>
+              <TableHead>مشتری</TableHead>
+              <TableHead>موارد سنجاق‌شده</TableHead>
+              <TableHead>وضعیت</TableHead>
+              <TableHead>تاریخ ثبت</TableHead>
+              <TableHead>تاریخ پاسخ</TableHead>
+              <TableHead className="text-end">عملیات</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {tickets.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-muted-foreground py-8 text-center">
-                  No support tickets found.
+                <TableCell colSpan={7} className="text-muted-foreground py-8 text-center">
+                  تیکت پشتیبانی یافت نشد.
                 </TableCell>
               </TableRow>
             ) : (
@@ -68,13 +113,38 @@ function AdminSupportTable({ tickets, currentUserId }: AdminSupportTableProps) {
                   <TableCell className="font-medium">
                     <Flex direction="col" gap="none">
                       <Text>{ticket.title}</Text>
-                      <Text variant="sub-text">{ticket.id.slice(0, 8)}</Text>
+                      <Text variant="sub-text" dir="ltr">
+                        #{ticket.id.slice(0, 8)}
+                      </Text>
                     </Flex>
                   </TableCell>
                   <TableCell>
                     <Flex direction="col" gap="none">
                       <Text>{ticket.user.name}</Text>
-                      <Text variant="sub-text">{ticket.user.phoneNumber ?? ticket.user.email}</Text>
+                      <Text variant="sub-text" dir="ltr">
+                        {ticket.user.phoneNumber ?? ticket.user.email}
+                      </Text>
+                    </Flex>
+                  </TableCell>
+                  <TableCell>
+                    <Flex alignItems="center" gap="sm" wrap="wrap">
+                      {ticket.order ? (
+                        <Badge variant="outline">
+                          <ShoppingBagIcon className="size-3" aria-hidden="true" />
+                          سفارش {ticket.order.id.slice(0, 6)}
+                        </Badge>
+                      ) : null}
+                      {ticket.payment ? (
+                        <Badge variant="outline">
+                          <CreditCardIcon className="size-3" aria-hidden="true" />
+                          {ticket.payment.refId ? `پرداخت ${ticket.payment.refId}` : "پرداخت"}
+                        </Badge>
+                      ) : null}
+                      {!ticket.order && !ticket.payment ? (
+                        <Text variant="sub-text" inline>
+                          —
+                        </Text>
+                      ) : null}
                     </Flex>
                   </TableCell>
                   <TableCell>
@@ -87,14 +157,30 @@ function AdminSupportTable({ tickets, currentUserId }: AdminSupportTableProps) {
                     {ticket.answeredAt ? DATE_FORMATTER.format(new Date(ticket.answeredAt)) : "—"}
                   </TableCell>
                   <TableCell className="text-end">
-                    <Button
-                      type="button"
-                      variant={ticket.status === "open" ? "default" : "outline"}
-                      size="sm"
-                      onClick={() => setSelectedTicket(ticket)}
-                    >
-                      {ticket.status === "open" ? "Answer" : "Edit Answer"}
-                    </Button>
+                    <Flex justifyBetween="end" alignItems="center" gap="sm">
+                      <LinkButton
+                        href={`/admin/support/${encodeURIComponent(ticket.id)}`}
+                        variant={ticket.status === "open" ? "default" : "outline"}
+                        size="icon-sm"
+                        aria-label={`باز کردن گفتگوی تیکت ${ticket.title}`}
+                        title="گفتگو و جزئیات تیکت"
+                      >
+                        <MessageSquareIcon className="size-4" aria-hidden="true" />
+                      </LinkButton>
+                      {ticket.status !== "closed" ? (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          disabled={loading}
+                          aria-label={`بستن تیکت ${ticket.title}`}
+                          title="بستن تیکت"
+                          onClick={() => setTicketToClose(ticket)}
+                        >
+                          <LockIcon className="size-4" aria-hidden="true" />
+                        </Button>
+                      ) : null}
+                    </Flex>
                   </TableCell>
                 </TableRow>
               ))
@@ -103,49 +189,21 @@ function AdminSupportTable({ tickets, currentUserId }: AdminSupportTableProps) {
         </Table>
       </Card>
 
-      <Dialog
-        open={selectedTicket !== null}
+      <ConfirmDialog
+        open={ticketToClose !== null}
         onOpenChange={(open) => {
           if (!open) {
-            setSelectedTicket(null);
+            setTicketToClose(null);
           }
         }}
-      >
-        <DialogContent className="sm:max-w-lg">
-          {selectedTicket ? (
-            <>
-              <DialogHeader>
-                <Flex alignItems="center" justifyBetween="space-between" gap="sm" wrap="wrap">
-                  <DialogTitle>{selectedTicket.title}</DialogTitle>
-                  <SupportStatusBadge status={selectedTicket.status} />
-                </Flex>
-                <DialogDescription>
-                  From {selectedTicket.user.name} (
-                  {selectedTicket.user.phoneNumber ?? selectedTicket.user.email}) ·{" "}
-                  {DATE_FORMATTER.format(new Date(selectedTicket.createdAt))}
-                </DialogDescription>
-              </DialogHeader>
-
-              <Flex direction="col" gap="md" alignItems="stretch">
-                <Flex direction="col" gap="sm">
-                  <Text variant="sub-text">Description</Text>
-                  <Text>{selectedTicket.description}</Text>
-                </Flex>
-
-                <Separator />
-
-                <AdminAnswerTicketForm
-                  key={selectedTicket.id}
-                  ticket={selectedTicket}
-                  currentUserId={currentUserId}
-                  onSuccess={() => setSelectedTicket(null)}
-                  onCancel={() => setSelectedTicket(null)}
-                />
-              </Flex>
-            </>
-          ) : null}
-        </DialogContent>
-      </Dialog>
+        title="تیکت بسته شود؟"
+        description={ticketToClose ? `آیا از بستن تیکت «${ticketToClose.title}» مطمئن هستید؟` : ""}
+        confirmLabel="بستن تیکت"
+        pendingLabel="در حال بستن..."
+        confirmVariant="destructive"
+        loading={loading}
+        onConfirm={handleConfirmClose}
+      />
     </Flex>
   );
 }

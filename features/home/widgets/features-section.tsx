@@ -1,11 +1,4 @@
-import {
-  AtSignIcon,
-  GiftIcon,
-  HeadphonesIcon,
-  ShieldCheckIcon,
-  TrendingUpIcon,
-  ZapIcon,
-} from "lucide-react";
+import { Suspense } from "react";
 
 import Flex from "@/shared/ui/flex";
 import Grid from "@/shared/ui/grid";
@@ -13,45 +6,33 @@ import Text from "@/shared/ui/text";
 import Spacer from "@/shared/ui/spacer";
 import { Badge } from "@/shared/ui/badge";
 import Container from "@/shared/ui/container";
+import FeatureIcon from "@/features/settings/widgets/feature-icon";
+import { listPublicFeatures } from "@/features/settings/functions/settings.public.function";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
-import { HOME_FEATURES, HOW_TO_BUY_STEPS, type FeatureItem } from "../home.data";
+import { HOW_TO_BUY_STEPS } from "../home.data";
 
-function FeatureIcon({ icon }: { icon: FeatureItem["icon"] }) {
-  switch (icon) {
-    case "zap":
-      return <ZapIcon className="text-primary size-6" aria-hidden="true" />;
-    case "at-sign":
-      return <AtSignIcon className="text-secondary size-6" aria-hidden="true" />;
-    case "trending-up":
-      return <TrendingUpIcon className="text-primary size-6" aria-hidden="true" />;
-    case "shield-check":
-      return <ShieldCheckIcon className="text-primary size-6" aria-hidden="true" />;
-    case "gift":
-      return <GiftIcon className="text-secondary size-6" aria-hidden="true" />;
-    case "headphones":
-      return <HeadphonesIcon className="text-primary size-6" aria-hidden="true" />;
+async function FeaturesListContent() {
+  const result = await listPublicFeatures();
+  const items = result.success ? (result.data ?? []) : [];
+
+  if (items.length === 0) {
+    return (
+      <Card>
+        <CardContent>
+          <Text variant="sub-text">
+            {result.success ? "هنوز ویژگی برای نمایش ثبت نشده است." : result.message}
+          </Text>
+        </CardContent>
+      </Card>
+    );
   }
-}
 
-function FeaturesSection() {
-  const featuredCards = HOME_FEATURES.filter((item) => item.featured);
-  const standardCards = HOME_FEATURES.filter((item) => !item.featured);
+  const featuredCards = items.filter((item) => item.isFeatured);
+  const standardCards = items.filter((item) => !item.isFeatured);
 
   return (
-    <section id="features" aria-labelledby="features-heading">
-      <Container width="desktop" withPadding>
-        <Flex direction="col" alignItems="center" gap="md">
-          <Badge variant="outline">چرا گت استارز؟</Badge>
-          <Text id="features-heading" variant="heading" render="h2">
-            یک پلتفرم یکپارچه برای خرید استارز
-          </Text>
-          <Text variant="sub-text">
-            سرعت، شفافیت قیمت و امنیت کامل در تمام مراحل خرید و دریافت استارز تلگرام
-          </Text>
-        </Flex>
-
-        <Spacer size="lg" />
-
+    <>
+      {featuredCards.length > 0 ? (
         <Grid cols={{ base: 1, tablet: 2 }} gap="lg">
           {featuredCards.map((item) => (
             <Card
@@ -72,9 +53,11 @@ function FeaturesSection() {
             </Card>
           ))}
         </Grid>
+      ) : null}
 
-        <Spacer size="lg" />
+      {featuredCards.length > 0 && standardCards.length > 0 ? <Spacer size="lg" /> : null}
 
+      {standardCards.length > 0 ? (
         <Grid cols={{ base: 1, mobile: 2, tablet: 4 }} gap="md">
           {standardCards.map((item) => (
             <Card key={item.id} className="border-border/80 justify-between">
@@ -89,13 +72,49 @@ function FeaturesSection() {
             </Card>
           ))}
         </Grid>
+      ) : null}
+    </>
+  );
+}
+
+function FeaturesSection() {
+  return (
+    <section id="features" aria-labelledby="features-heading">
+      <Container width="desktop" withPadding>
+        <div className="text-center">
+          <Flex direction="col" alignItems="center" gap="md">
+            <Badge variant="outline">چرا گت استارز؟</Badge>
+            <Text id="features-heading" variant="heading" render="h2">
+              یک پلتفرم یکپارچه برای خرید استارز
+            </Text>
+            <Text variant="sub-text">
+              سرعت، شفافیت قیمت و امنیت کامل در تمام مراحل خرید و دریافت استارز تلگرام
+            </Text>
+          </Flex>
+        </div>
+
+        <Spacer size="lg" />
+
+        <Suspense
+          fallback={
+            <Card>
+              <CardContent>
+                <Text variant="sub-text">در حال بارگذاری ویژگی‌ها...</Text>
+              </CardContent>
+            </Card>
+          }
+        >
+          <FeaturesListContent />
+        </Suspense>
 
         <Spacer size="element" />
 
-        <Flex direction="col" alignItems="center" gap="sm">
-          <Text variant="title">نحوه شروع و دریافت استارز</Text>
-          <Text variant="sub-text">تنها در سه قدم ساده استارز را به اکانت خود اضافه کنید</Text>
-        </Flex>
+        <div className="text-center">
+          <Flex direction="col" alignItems="center" gap="sm">
+            <Text variant="title">نحوه شروع و دریافت استارز</Text>
+            <Text variant="sub-text">تنها در سه قدم ساده استارز را به اکانت خود اضافه کنید</Text>
+          </Flex>
+        </div>
 
         <Spacer size="lg" />
 

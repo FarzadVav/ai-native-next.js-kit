@@ -5,24 +5,28 @@ import { useRouter } from "next/navigation";
 
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
-import { toast } from "@/shared/ui/toast";
 import { Card } from "@/shared/ui/card";
+import { Badge } from "@/shared/ui/badge";
+import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
 import ConfirmDialog from "./confirm-dialog";
 import LinkButton from "@/shared/ui/link-button";
 import { createLogger } from "@/services/logging/logging";
 import { deleteUser } from "../functions/admin.delete-user.function";
+import { setUserBlocked } from "../functions/admin.customers.function";
 import type { AdminUserDTO, AdminUserRole } from "@/features/user/user.types";
 import { updateUserRole } from "../functions/admin.update-user-role.function";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 
 const ROLE_ITEMS: Record<AdminUserRole, string> = {
-  user: "User",
-  admin: "Admin",
+  user: "کاربر",
+  admin: "مدیر",
 };
 
-const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
+type UserFilter = "all" | "customers" | "blocked";
+
+const DATE_FORMATTER = new Intl.DateTimeFormat("fa-IR", {
   year: "numeric",
   month: "short",
   day: "numeric",
@@ -34,6 +38,11 @@ type PendingRoleChange = {
   nextRole: AdminUserRole;
 };
 
+type PendingBlockChange = {
+  user: AdminUserDTO;
+  nextBlocked: boolean;
+};
+
 type UsersTableProps = {
   users: AdminUserDTO[];
   currentUserId: string;
@@ -42,8 +51,20 @@ type UsersTableProps = {
 function UsersTable({ users, currentUserId }: UsersTableProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [filter, setFilter] = useState<UserFilter>("all");
   const [userToDelete, setUserToDelete] = useState<AdminUserDTO | null>(null);
   const [pendingRoleChange, setPendingRoleChange] = useState<PendingRoleChange | null>(null);
+  const [pendingBlockChange, setPendingBlockChange] = useState<PendingBlockChange | null>(null);
+
+  const filteredUsers = users.filter((item) => {
+    if (filter === "customers") {
+      return item.role === "user";
+    }
+    if (filter === "blocked") {
+      return item.isBlocked;
+    }
+    return true;
+  });
 
   const handleConfirmDelete = async () => {
     if (!userToDelete) {
@@ -62,7 +83,7 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
           reason: result.message,
         });
         toast.add({
-          title: "Delete failed",
+          title: "حذف ناموفق بود",
           description: result.message,
           type: "error",
         });
@@ -71,7 +92,7 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
 
       log.info("Client delete user succeeded", { targetUserId: userToDelete.id });
       toast.add({
-        title: "User deleted",
+        title: "کاربر حذف شد",
         description: result.message,
         type: "success",
       });
@@ -82,8 +103,8 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
         targetUserId: userToDelete.id,
       });
       toast.add({
-        title: "Something went wrong",
-        description: "Could not delete the user. Please try again.",
+        title: "خطا",
+        description: "امکان حذف کاربر وجود نداشت. لطفاً دوباره تلاش کنید.",
         type: "error",
       });
     } finally {
@@ -110,7 +131,7 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
           reason: result.message,
         });
         toast.add({
-          title: "Role update failed",
+          title: "تغییر نقش ناموفق بود",
           description: result.message,
           type: "error",
         });
@@ -119,7 +140,7 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
 
       log.info("Client update user role succeeded", { targetUserId: user.id, nextRole });
       toast.add({
-        title: "Role updated",
+        title: "نقش کاربر به‌روزرسانی شد",
         description: result.message,
         type: "success",
       });
@@ -131,8 +152,60 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
         nextRole,
       });
       toast.add({
-        title: "Something went wrong",
-        description: "Could not update the user role. Please try again.",
+        title: "خطا",
+        description: "امکان تغییر نقش کاربر وجود نداشت. لطفاً دوباره تلاش کنید.",
+        type: "error",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleConfirmBlockChange = async () => {
+    if (!pendingBlockChange) {
+      return;
+    }
+
+    const { user, nextBlocked } = pendingBlockChange;
+    const log = createLogger("admin", currentUserId);
+    setLoading(true);
+
+    try {
+      const result = await setUserBlocked(user.id, nextBlocked);
+
+      if (!result.success) {
+        log.warn("Client update user block status failed", {
+          targetUserId: user.id,
+          nextBlocked,
+          reason: result.message,
+        });
+        toast.add({
+          title: "تغییر وضعیت ناموفق بود",
+          description: result.message,
+          type: "error",
+        });
+        return;
+      }
+
+      log.info("Client update user block status succeeded", {
+        targetUserId: user.id,
+        nextBlocked,
+      });
+      toast.add({
+        title: nextBlocked ? "حساب مسدود شد" : "مسدودیت برطرف شد",
+        description: result.message,
+        type: "success",
+      });
+      setPendingBlockChange(null);
+      router.refresh();
+    } catch (error) {
+      log.error("Client update user block status threw an unexpected error", error, {
+        targetUserId: user.id,
+        nextBlocked,
+      });
+      toast.add({
+        title: "خطا",
+        description: "امکان تغییر وضعیت مسدودیت وجود نداشت. لطفاً دوباره تلاش کنید.",
         type: "error",
       });
     } finally {
@@ -142,54 +215,97 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
 
   return (
     <Flex direction="col" gap="md" alignItems="stretch">
-      <Flex alignItems="center" justifyBetween="space-between" wrap="wrap">
+      <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="md">
         <Flex direction="col" gap="sm">
-          <Text variant="title">Users</Text>
-          <Text variant="sub-text">
-            {users.length} {users.length === 1 ? "user" : "users"} registered
-          </Text>
+          <Text variant="title">کاربران و مشتریان</Text>
+          <Text variant="sub-text">{filteredUsers.length} کاربر در این نما</Text>
         </Flex>
 
-        <LinkButton href="/admin/users/new">Add User</LinkButton>
+        <Flex alignItems="center" gap="sm" wrap="wrap">
+          <Button
+            type="button"
+            size="sm"
+            variant={filter === "all" ? "default" : "outline"}
+            onClick={() => setFilter("all")}
+          >
+            همه ({users.length})
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant={filter === "customers" ? "default" : "outline"}
+            onClick={() => setFilter("customers")}
+          >
+            مشتریان ({users.filter((item) => item.role === "user").length})
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant={filter === "blocked" ? "default" : "outline"}
+            onClick={() => setFilter("blocked")}
+          >
+            مسدودشده‌ها ({users.filter((item) => item.isBlocked).length})
+          </Button>
+          <LinkButton href="/admin/users/new">افزودن کاربر</LinkButton>
+        </Flex>
       </Flex>
 
       <Card className="w-full py-0">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Phone</TableHead>
-              <TableHead>Email</TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead>Created</TableHead>
-              <TableHead className="text-end">Actions</TableHead>
+              <TableHead>نام و کدملی</TableHead>
+              <TableHead>شماره تماس</TableHead>
+              <TableHead>وضعیت</TableHead>
+              <TableHead>نقش</TableHead>
+              <TableHead>تاریخ عضویت</TableHead>
+              <TableHead className="text-end">عملیات</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {users.length === 0 ? (
+            {filteredUsers.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={6} className="text-muted-foreground py-8 text-center">
-                  No users found.
+                  کاربری یافت نشد.
                 </TableCell>
               </TableRow>
             ) : (
-              users.map((user) => {
+              filteredUsers.map((user) => {
                 const isSelf = user.id === currentUserId;
+                const fullName = [user.firstName, user.lastName].filter(Boolean).join(" ").trim();
 
                 return (
                   <TableRow key={user.id}>
                     <TableCell className="font-medium">
-                      <Flex alignItems="center" gap="sm">
-                        <Text inline>{user.name}</Text>
-                        {isSelf && (
-                          <Text variant="sub-text" inline>
-                            (You)
-                          </Text>
-                        )}
+                      <Flex direction="col" gap="none">
+                        <Flex alignItems="center" gap="sm">
+                          <Text inline>{fullName || user.name}</Text>
+                          {isSelf && (
+                            <Text variant="sub-text" inline>
+                              (شما)
+                            </Text>
+                          )}
+                        </Flex>
+                        <Text variant="sub-text">
+                          {user.nationalCode ? `کدملی: ${user.nationalCode}` : user.email}
+                        </Text>
                       </Flex>
                     </TableCell>
-                    <TableCell>{user.phoneNumber ?? "—"}</TableCell>
-                    <TableCell className="text-muted-foreground">{user.email}</TableCell>
+                    <TableCell dir="ltr" className="text-end">
+                      {user.phoneNumber ?? "—"}
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        variant="outline"
+                        className={
+                          user.isBlocked
+                            ? "bg-destructive/15 text-destructive border-destructive/30"
+                            : "border-emerald-500/30 bg-emerald-500/15 text-emerald-400"
+                        }
+                      >
+                        {user.isBlocked ? "مسدود" : "فعال"}
+                      </Badge>
+                    </TableCell>
                     <TableCell>
                       <Select
                         items={ROLE_ITEMS}
@@ -204,13 +320,13 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
                         <SelectTrigger
                           size="sm"
                           className="min-w-28"
-                          aria-label={`Role for ${user.name}`}
+                          aria-label={`نقش کاربری برای ${user.name}`}
                         >
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="user">User</SelectItem>
-                          <SelectItem value="admin">Admin</SelectItem>
+                          <SelectItem value="user">کاربر</SelectItem>
+                          <SelectItem value="admin">مدیر</SelectItem>
                         </SelectContent>
                       </Select>
                     </TableCell>
@@ -218,13 +334,24 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
                       {DATE_FORMATTER.format(new Date(user.createdAt))}
                     </TableCell>
                     <TableCell className="text-end">
-                      <Flex justifyBetween="end" alignItems="center" gap="sm">
+                      <Flex justifyBetween="end" alignItems="center" gap="sm" wrap="wrap">
+                        <Button
+                          type="button"
+                          variant={user.isBlocked ? "secondary" : "ghost"}
+                          size="sm"
+                          disabled={loading || isSelf || (user.role === "admin" && !user.isBlocked)}
+                          onClick={() =>
+                            setPendingBlockChange({ user, nextBlocked: !user.isBlocked })
+                          }
+                        >
+                          {user.isBlocked ? "رفع مسدودیت" : "مسدودسازی"}
+                        </Button>
                         <LinkButton
                           href={`/admin/users/new?editId=${encodeURIComponent(user.id)}`}
                           variant="outline"
                           size="sm"
                         >
-                          Edit
+                          ویرایش
                         </LinkButton>
                         <Button
                           type="button"
@@ -233,7 +360,7 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
                           disabled={loading || isSelf}
                           onClick={() => setUserToDelete(user)}
                         >
-                          Delete
+                          حذف
                         </Button>
                       </Flex>
                     </TableCell>
@@ -252,14 +379,14 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
             setUserToDelete(null);
           }
         }}
-        title="Delete user?"
+        title="کاربر حذف شود؟"
         description={
           userToDelete
-            ? `Are you sure you want to delete ${userToDelete.name} (${userToDelete.phoneNumber ?? userToDelete.email})? This action cannot be undone.`
+            ? `آیا از حذف ${userToDelete.name} (${userToDelete.phoneNumber ?? userToDelete.email}) مطمئن هستید؟ این عملیات قابل بازگشت نیست.`
             : ""
         }
-        confirmLabel="Delete"
-        pendingLabel="Deleting..."
+        confirmLabel="حذف"
+        pendingLabel="در حال حذف..."
         confirmVariant="destructive"
         loading={loading}
         onConfirm={handleConfirmDelete}
@@ -272,16 +399,38 @@ function UsersTable({ users, currentUserId }: UsersTableProps) {
             setPendingRoleChange(null);
           }
         }}
-        title="Change user role?"
+        title="نقش کاربر تغییر کند؟"
         description={
           pendingRoleChange
-            ? `Change ${pendingRoleChange.user.name}'s role from ${ROLE_ITEMS[pendingRoleChange.user.role]} to ${ROLE_ITEMS[pendingRoleChange.nextRole]}?`
+            ? `آیا نقش ${pendingRoleChange.user.name} از ${ROLE_ITEMS[pendingRoleChange.user.role]} به ${ROLE_ITEMS[pendingRoleChange.nextRole]} تغییر کند؟`
             : ""
         }
-        confirmLabel="Confirm"
-        pendingLabel="Updating..."
+        confirmLabel="تایید"
+        pendingLabel="در حال به‌روزرسانی..."
         loading={loading}
         onConfirm={handleConfirmRoleChange}
+      />
+
+      <ConfirmDialog
+        open={pendingBlockChange !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setPendingBlockChange(null);
+          }
+        }}
+        title={pendingBlockChange?.nextBlocked ? "حساب مشتری مسدود شود؟" : "مسدودیت برطرف شود؟"}
+        description={
+          pendingBlockChange
+            ? pendingBlockChange.nextBlocked
+              ? `با مسدود کردن ${pendingBlockChange.user.name}، تمام نشست‌های فعال او لغو شده و هیچ اقدامی در وب‌سایت نمی‌تواند انجام دهد.`
+              : `آیا مسدودیت حساب ${pendingBlockChange.user.name} برطرف شود؟`
+            : ""
+        }
+        confirmLabel={pendingBlockChange?.nextBlocked ? "مسدود کردن" : "رفع مسدودیت"}
+        pendingLabel="در حال اعمال..."
+        confirmVariant={pendingBlockChange?.nextBlocked ? "destructive" : "default"}
+        loading={loading}
+        onConfirm={handleConfirmBlockChange}
       />
     </Flex>
   );

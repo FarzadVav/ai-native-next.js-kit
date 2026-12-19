@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
 
 import { userRepository } from "@/features/user/user.repository";
 import { createLogger } from "@/services/logging/logging";
@@ -17,15 +18,17 @@ export async function createUser(
     const created = await userRepository.adminCreateUser(input);
     revalidatePath("/admin");
     revalidatePath("/admin/users");
+    revalidatePath("/admin/settings");
 
     log.info("Create user action completed", { targetUserId: created.id });
     return {
       success: true,
-      message: `User ${created.name} created successfully`,
+      message: `کاربر ${created.name} با موفقیت ایجاد شد`,
       data: created,
     };
   } catch (error) {
-    const message = getAdminActionErrorMessage(error, "Could not create user");
+    unstable_rethrow(error);
+    const message = getAdminActionErrorMessage(error, "امکان ایجاد کاربر وجود نداشت");
     log.error("Create user action failed", error);
     return {
       success: false,

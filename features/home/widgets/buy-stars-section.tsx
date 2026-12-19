@@ -1,22 +1,32 @@
 import { Suspense } from "react";
 
 import Container from "@/shared/ui/container";
-import BuyStarsWorkspace from "./buy-stars-workspace";
+import BuyStarsWorkspace, { type ActiveOrderSummary } from "./buy-stars-workspace";
+import { STAR_PRICE_IRT } from "../home.data";
 import { getSession } from "@/features/user/functions/user.session.function";
-import { getUserOrders } from "@/features/shop/functions/shop.get-user-orders.function";
+import { getStarsQuote } from "@/features/shop/functions/shop.get-stars-quote.function";
+import { getActiveQueueOrder } from "@/features/shop/functions/shop.get-active-order.function";
 
 async function BuyStarsDynamicContent() {
-  const sessionResult = await getSession();
+  const [sessionResult, quoteResult] = await Promise.all([getSession(), getStarsQuote(250)]);
   const currentUser = sessionResult.success ? sessionResult.data : null;
+  const initialQuote = quoteResult.success && quoteResult.data ? quoteResult.data : null;
 
-  let hasPendingOrder = false;
+  let activeOrder: ActiveOrderSummary | null = null;
 
-  if (currentUser) {
-    const ordersResult = await getUserOrders();
-    if (ordersResult.success && ordersResult.data) {
-      hasPendingOrder = ordersResult.data.some(
-        (item) => item.status === "pending" || item.status === "processing",
-      );
+  if (currentUser && !currentUser.isBlocked) {
+    const activeResult = await getActiveQueueOrder();
+    if (activeResult.success && activeResult.data) {
+      const item = activeResult.data;
+      activeOrder = {
+        id: item.id,
+        productTitle: item.productTitle,
+        amount: item.amount,
+        currency: item.currency,
+        status: item.status,
+        paymentStatus: item.payment.status,
+        paymentUrl: item.payment.paymentUrl,
+      };
     }
   }
 
@@ -24,7 +34,10 @@ async function BuyStarsDynamicContent() {
     <BuyStarsWorkspace
       userId={currentUser?.id}
       isAuthenticated={Boolean(currentUser)}
-      hasPendingOrder={hasPendingOrder}
+      isBlocked={Boolean(currentUser?.isBlocked)}
+      activeOrder={activeOrder}
+      initialUnitPriceIrt={initialQuote?.unitPriceIrt ?? STAR_PRICE_IRT}
+      initialUsdRateIrt={initialQuote?.usdRateIrt}
     />
   );
 }
@@ -34,7 +47,7 @@ function BuyStarsSection() {
     <section
       id="buy-stars"
       aria-label="خرید استارز تلگرام"
-      className="relative flex min-h-[calc(100dvh-5rem)] w-full items-center overflow-hidden bg-linear-to-br from-[#0e2238] via-[#15487c] to-[#2388c7] py-16"
+      className="mobile:py-16 mobile:min-h-[calc(100dvh-5rem)] relative flex min-h-[calc(100dvh-4rem)] w-full items-center overflow-hidden bg-linear-to-br from-[#0e2238] via-[#15487c] to-[#2388c7] py-10"
     >
       <div
         aria-hidden="true"
@@ -47,7 +60,11 @@ function BuyStarsSection() {
 
       <div className="relative z-10 w-full">
         <Container width="desktop" withPadding>
-          <Suspense fallback={<BuyStarsWorkspace isAuthenticated={false} />}>
+          <Suspense
+            fallback={
+              <BuyStarsWorkspace isAuthenticated={false} initialUnitPriceIrt={STAR_PRICE_IRT} />
+            }
+          >
             <BuyStarsDynamicContent />
           </Suspense>
         </Container>

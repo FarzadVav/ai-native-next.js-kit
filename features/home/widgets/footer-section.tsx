@@ -54,7 +54,7 @@ function TrustBadgeIcon({ type }: { type: (typeof TRUST_BADGES)[number]["icon"] 
 
 function FooterSection() {
   return (
-    <footer className="relative overflow-hidden rounded-t-[36px] bg-linear-to-b from-[#13202e] via-[#0e1824] to-[#091018]">
+    <footer className="mobile:rounded-t-[36px] relative overflow-hidden rounded-t-[24px] bg-linear-to-b from-[#13202e] via-[#0e1824] to-[#091018]">
       <div
         aria-hidden="true"
         className="via-primary/45 pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent to-transparent"
@@ -77,7 +77,7 @@ function FooterSection() {
       />
 
       <Container width="desktop" withPadding>
-        <div className="tablet:py-20 relative z-10 py-16 text-center">
+        <div className="tablet:py-20 relative z-10 py-12 text-center">
           <Flex direction="col" alignItems="center" gap="lg">
             <Text variant="heading" render="h2">
               سفارش استارز تلگرام خود را همین حالا ثبت کنید
@@ -153,7 +153,7 @@ function FooterSection() {
               {TRUST_BADGES.map((badge) => (
                 <div
                   key={badge.title}
-                  className="bg-card/70 border-border/70 flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-3 text-center backdrop-blur-sm"
+                  className="bg-card/70 border-border/70 mobile:p-3 flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border p-2 text-center backdrop-blur-sm"
                 >
                   <TrustBadgeIcon type={badge.icon} />
                   <Text variant="sub-text" inline>
@@ -170,7 +170,7 @@ function FooterSection() {
 
         <Separator />
 
-        <div className="py-space-lg">
+        <div className="py-space-lg mobile:text-start text-center">
           <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
             <Text variant="sub-text" inline>
               © ۱۴۰۵ گت استارز (GetStars). تمامی حقوق برای فروشگاه استارز تلگرام محفوظ است.

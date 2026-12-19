@@ -19,12 +19,12 @@ export async function getUserById(
     log.debug("Fetched admin user by id", { targetUserId: userId, found: Boolean(userRecord) });
     return {
       success: true,
-      message: userRecord ? "User retrieved successfully" : "User not found",
+      message: userRecord ? "کاربر با موفقیت دریافت شد" : "کاربر یافت نشد",
       data: userRecord,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getAdminActionErrorMessage(error, "Could not retrieve user");
+    const message = getAdminActionErrorMessage(error, "امکان دریافت اطلاعات کاربر وجود نداشت");
     log.error("Failed to fetch admin user by id", error, { targetUserId: userId });
     return {
       success: false,

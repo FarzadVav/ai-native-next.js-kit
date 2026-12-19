@@ -5,7 +5,7 @@ import { unstable_rethrow } from "next/navigation";
 
 import { shopRepository } from "../shop.repository";
 import { createLogger } from "@/services/logging/logging";
-import { getShopActionErrorMessage } from "../shop.helpers";
+import { getShopActionErrorMessage, ORDER_STATUS_FA_LABELS } from "../shop.helpers";
 import type { ServerFunctionResult } from "@/shared/lib/types";
 import type { OrderDTO } from "../shop.types";
 
@@ -16,6 +16,7 @@ export async function recheckOrderPayment(
 
   try {
     const updatedOrder = await shopRepository.recheckOrderPayment(orderId);
+    revalidatePath("/");
     revalidatePath("/user");
     revalidatePath("/user/orders");
     revalidatePath("/admin");
@@ -23,12 +24,12 @@ export async function recheckOrderPayment(
 
     return {
       success: true,
-      message: `Order status is ${updatedOrder.status}`,
+      message: `وضعیت سفارش «${ORDER_STATUS_FA_LABELS[updatedOrder.status]}» است`,
       data: updatedOrder,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getShopActionErrorMessage(error, "Could not check payment status");
+    const message = getShopActionErrorMessage(error, "امکان بررسی وضعیت پرداخت وجود نداشت");
     log.error("Recheck order payment action failed", error, { orderId });
     return {
       success: false,

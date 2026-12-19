@@ -17,12 +17,12 @@ export async function getUsers(): Promise<ServerFunctionResult<AdminUserDTO[]>> 
     log.debug("Fetched admin users list", { count: users.length });
     return {
       success: true,
-      message: "Users retrieved successfully",
+      message: "لیست کاربران با موفقیت دریافت شد",
       data: users,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getAdminActionErrorMessage(error, "Could not retrieve users");
+    const message = getAdminActionErrorMessage(error, "امکان دریافت لیست کاربران وجود نداشت");
     log.error("Failed to fetch admin users list", error);
     return {
       success: false,

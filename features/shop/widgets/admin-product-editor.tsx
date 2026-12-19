@@ -21,13 +21,13 @@ async function AdminProductEditor({ currentUserId, editId }: AdminProductEditorP
       return (
         <Flex direction="col" gap="md">
           <Text variant="heading" render="h1">
-            Product Not Found
+            محصول یافت نشد
           </Text>
           <Text variant="sub-text">
-            {result.success ? "The requested product could not be found." : result.message}
+            {result.success ? "محصول موردنظر پیدا نشد." : result.message}
           </Text>
           <LinkButton href="/admin/products" variant="outline">
-            Back to Products
+            بازگشت به لیست محصولات
           </LinkButton>
         </Flex>
       );
@@ -38,9 +38,9 @@ async function AdminProductEditor({ currentUserId, editId }: AdminProductEditorP
       <Flex direction="col" gap="lg" alignItems="stretch">
         <Flex direction="col" gap="sm">
           <Text variant="heading" render="h1">
-            Edit Product
+            ویرایش محصول
           </Text>
-          <Text variant="sub-text">Update details for {result.data.title}</Text>
+          <Text variant="sub-text">ویرایش اطلاعات {result.data.title}</Text>
         </Flex>
 
         <ProductForm
@@ -58,9 +58,9 @@ async function AdminProductEditor({ currentUserId, editId }: AdminProductEditorP
     <Flex direction="col" gap="lg" alignItems="stretch">
       <Flex direction="col" gap="sm">
         <Text variant="heading" render="h1">
-          Add Product
+          افزودن محصول
         </Text>
-        <Text variant="sub-text">Create a new simple product for direct purchase</Text>
+        <Text variant="sub-text">ایجاد محصول جدید برای خرید مستقیم</Text>
       </Flex>
 
       <ProductForm key="new" mode="create" currentUserId={currentUserId} />

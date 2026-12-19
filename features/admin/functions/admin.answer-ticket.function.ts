@@ -27,12 +27,12 @@ export async function answerSupportTicket(
     log.info("Admin answer support ticket action completed", { ticketId: updated.id });
     return {
       success: true,
-      message: `Answer sent for "${updated.title}"`,
+      message: `پاسخ برای «${updated.title}» ارسال شد`,
       data: updated,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getSupportActionErrorMessage(error, "Could not send answer");
+    const message = getSupportActionErrorMessage(error, "امکان ارسال پاسخ وجود نداشت");
     log.error("Admin answer support ticket action failed", error);
     return {
       success: false,

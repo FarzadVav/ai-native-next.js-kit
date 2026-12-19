@@ -1,9 +1,11 @@
 import * as v from "valibot";
 
 import { ZarinpalError } from "@/services/payment/zarinpal";
+import { StarsPricingError } from "@/services/pricing/stars-pricing";
+import { TelegramMtprotoError } from "@/services/telegram/mtproto";
 import type { OrderStatus, PaymentStatus, ShopCurrency } from "./shop.types";
 
-const PRICE_FORMATTER = new Intl.NumberFormat("en-US");
+const PRICE_FORMATTER = new Intl.NumberFormat("fa-IR");
 
 export type StatusDisplayMeta = {
   label: string;
@@ -12,54 +14,54 @@ export type StatusDisplayMeta = {
 
 export const ORDER_STATUS_META: Record<OrderStatus, StatusDisplayMeta> = {
   pending: {
-    label: "Pending",
+    label: "در انتظار پرداخت",
     badgeClassName: "bg-secondary/15 text-secondary border-secondary/30",
   },
   paid: {
-    label: "Paid",
+    label: "در صف انجام",
     badgeClassName: "bg-primary/15 text-primary border-primary/30",
   },
   processing: {
-    label: "Processing",
+    label: "در حال انجام",
     badgeClassName: "bg-primary/15 text-primary border-primary/30",
   },
   finished: {
-    label: "Finished",
+    label: "تکمیل‌شده",
     badgeClassName: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
   },
   failed: {
-    label: "Failed",
+    label: "پرداخت ناموفق",
     badgeClassName: "bg-destructive/15 text-destructive border-destructive/30",
   },
   cancelled: {
-    label: "Cancelled",
+    label: "لغو شده",
     badgeClassName: "bg-muted text-muted-foreground border-border",
   },
   refunded: {
-    label: "Refunded",
+    label: "بازگشت وجه",
     badgeClassName: "bg-amber-500/15 text-amber-400 border-amber-500/30",
   },
 };
 
 export const PAYMENT_STATUS_META: Record<PaymentStatus, StatusDisplayMeta> = {
   pending: {
-    label: "Pending",
+    label: "در انتظار پرداخت",
     badgeClassName: "bg-secondary/15 text-secondary border-secondary/30",
   },
   paid: {
-    label: "Paid",
+    label: "پرداخت موفق",
     badgeClassName: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
   },
   failed: {
-    label: "Failed",
+    label: "ناموفق",
     badgeClassName: "bg-destructive/15 text-destructive border-destructive/30",
   },
   cancelled: {
-    label: "Cancelled",
+    label: "لغو شده",
     badgeClassName: "bg-muted text-muted-foreground border-border",
   },
   reversed: {
-    label: "Reversed",
+    label: "برگشت‌خورده",
     badgeClassName: "bg-amber-500/15 text-amber-400 border-amber-500/30",
   },
 };
@@ -82,8 +84,34 @@ export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
   reversed: PAYMENT_STATUS_META.reversed.label,
 };
 
+export const ACTIVE_QUEUE_ORDER_STATUSES: OrderStatus[] = ["pending", "paid", "processing"];
+
+export const ORDER_STATUS_FA_LABELS: Record<OrderStatus, string> = {
+  pending: "در انتظار پرداخت",
+  paid: "در صف انجام (پرداخت شده)",
+  processing: "در حال انجام",
+  finished: "تکمیل‌شده",
+  failed: "پرداخت ناموفق",
+  cancelled: "لغو شده",
+  refunded: "بازگشت وجه",
+};
+
+export const PAYMENT_STATUS_FA_LABELS: Record<PaymentStatus, string> = {
+  pending: "در انتظار پرداخت",
+  paid: "پرداخت موفق",
+  failed: "ناموفق",
+  cancelled: "لغو شده",
+  reversed: "برگشت‌خورده",
+};
+
+const FA_NUMBER_FORMATTER = new Intl.NumberFormat("fa-IR");
+
+export function formatIrtPrice(amount: number): string {
+  return `${FA_NUMBER_FORMATTER.format(amount)} تومان`;
+}
+
 export function formatShopPrice(amount: number, currency: ShopCurrency): string {
-  const unit = currency === "IRT" ? "Toman" : "IRR";
+  const unit = currency === "IRT" ? "تومان" : "ریال";
   return `${PRICE_FORMATTER.format(amount)} ${unit}`;
 }
 
@@ -99,6 +127,14 @@ export function getShopActionErrorMessage(error: unknown, fallback: string): str
   }
 
   if (error instanceof ZarinpalError) {
+    return error.message;
+  }
+
+  if (error instanceof TelegramMtprotoError) {
+    return error.message;
+  }
+
+  if (error instanceof StarsPricingError) {
     return error.message;
   }
 

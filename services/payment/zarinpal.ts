@@ -444,7 +444,7 @@ export class ZarinpalService implements IZarinpalService {
   private getMerchantId(): string {
     const merchantId = (this.configuredMerchantId ?? process.env.ZARINPAL_MERCHANT_ID)?.trim();
     if (!merchantId) {
-      throw new ZarinpalError("ZARINPAL_MERCHANT_ID environment variable is not configured", {
+      throw new ZarinpalError("شناسه پذیرنده زرین‌پال (ZARINPAL_MERCHANT_ID) پیکربندی نشده است.", {
         statusCode: 500,
       });
     }
@@ -472,7 +472,9 @@ export class ZarinpalService implements IZarinpalService {
       });
     } catch (error) {
       paymentLog.error("Zarinpal network request failed", error, { path });
-      throw new ZarinpalError("Failed to connect to Zarinpal service", { statusCode: 502 });
+      throw new ZarinpalError("برقراری ارتباط با درگاه پرداخت زرین‌پال ناموفق بود.", {
+        statusCode: 502,
+      });
     }
 
     const rawText = await response.text();
@@ -495,9 +497,9 @@ export class ZarinpalService implements IZarinpalService {
     if (!response.ok || !data || !acceptedCodes.includes(data.code)) {
       const errorCode = errorInfo?.code ?? data?.code;
       const errorMessage =
-        errorInfo?.message ?? data?.message ?? (rawText || response.statusText || "Unknown error");
+        errorInfo?.message ?? data?.message ?? (rawText || response.statusText || "خطای ناشناخته");
 
-      const error = new ZarinpalError(`Zarinpal API request failed: ${errorMessage}`, {
+      const error = new ZarinpalError(`خطا در درخواست به زرین‌پال: ${errorMessage}`, {
         statusCode: response.status,
         errorCode,
         validations: errorInfo?.validations,

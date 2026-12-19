@@ -29,11 +29,11 @@ export default function AppError({ error, reset }: AppErrorProps) {
       <Container withPadding withSpacing="y" width="mobile">
         <Flex direction="col" gap="md">
           <Text variant="heading" render="h1">
-            Something went wrong
+            مشکلی پیش آمد
           </Text>
-          <Text variant="sub-text">An unexpected error occurred while rendering this page.</Text>
+          <Text variant="sub-text">هنگام بارگذاری این صفحه خطای غیرمنتظره‌ای رخ داد.</Text>
           <Button type="button" onClick={reset}>
-            Try again
+            تلاش مجدد
           </Button>
         </Flex>
       </Container>

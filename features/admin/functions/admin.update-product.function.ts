@@ -23,12 +23,12 @@ export async function updateProduct(
     log.info("Admin update product action completed", { productId: updated.id });
     return {
       success: true,
-      message: `Product "${updated.title}" updated successfully`,
+      message: `محصول «${updated.title}» با موفقیت به‌روزرسانی شد`,
       data: updated,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getShopActionErrorMessage(error, "Could not update product");
+    const message = getShopActionErrorMessage(error, "امکان به‌روزرسانی محصول وجود نداشت");
     log.error("Admin update product action failed", error, { productId: input.id });
     return {
       success: false,

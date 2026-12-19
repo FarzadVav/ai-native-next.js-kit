@@ -21,13 +21,13 @@ async function UserEditor({ currentUserId, editId }: UserEditorProps) {
       return (
         <Flex direction="col" gap="md">
           <Text variant="heading" render="h1">
-            User Not Found
+            کاربر یافت نشد
           </Text>
           <Text variant="sub-text">
-            {result.success ? "The requested user could not be found." : result.message}
+            {result.success ? "کاربر موردنظر پیدا نشد." : result.message}
           </Text>
           <LinkButton href="/admin/users" variant="outline">
-            Back to Users
+            بازگشت به لیست کاربران
           </LinkButton>
         </Flex>
       );
@@ -38,9 +38,9 @@ async function UserEditor({ currentUserId, editId }: UserEditorProps) {
       <Flex direction="col" gap="lg" alignItems="stretch">
         <Flex direction="col" gap="sm">
           <Text variant="heading" render="h1">
-            Edit User
+            ویرایش کاربر
           </Text>
-          <Text variant="sub-text">Update details for {result.data.name}</Text>
+          <Text variant="sub-text">ویرایش اطلاعات {result.data.name}</Text>
         </Flex>
 
         <UserForm
@@ -58,9 +58,9 @@ async function UserEditor({ currentUserId, editId }: UserEditorProps) {
     <Flex direction="col" gap="lg" alignItems="stretch">
       <Flex direction="col" gap="sm">
         <Text variant="heading" render="h1">
-          Add User
+          افزودن کاربر
         </Text>
-        <Text variant="sub-text">Create a new user account</Text>
+        <Text variant="sub-text">ایجاد حساب کاربری جدید</Text>
       </Flex>
 
       <UserForm key="new" mode="create" currentUserId={currentUserId} />

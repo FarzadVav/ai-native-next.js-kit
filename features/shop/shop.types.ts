@@ -1,3 +1,7 @@
+import type { StarsQuoteResult } from "@/services/pricing/stars-pricing";
+import type { TelegramAccountProfile } from "@/services/telegram/mtproto";
+import type { UserKycDTO } from "@/features/user/user.types";
+
 export type ShopCurrency = "IRR" | "IRT";
 
 export type PaymentStatus = "pending" | "paid" | "failed" | "cancelled" | "reversed";
@@ -40,9 +44,40 @@ export type OrderDTO = {
   amount: number;
   currency: ShopCurrency;
   status: OrderStatus;
+  starsAmount: number | null;
+  telegramUsername: string | null;
+  telegramUserId: string | null;
+  telegramDisplayName: string | null;
+  usdRateIrt: number | null;
+  unitPriceIrt: number | null;
+  buyerFirstName: string | null;
+  buyerLastName: string | null;
+  buyerNationalCode: string | null;
   createdAt: Date;
   updatedAt: Date;
   payment: OrderPaymentDTO;
+};
+
+export type StarsQuoteDTO = StarsQuoteResult;
+export type TelegramAccountDTO = TelegramAccountProfile;
+
+export type PrepareStarsPurchaseInput = {
+  starsAmount: number;
+  telegramUsername: string;
+};
+
+export type PrepareStarsPurchaseResult = {
+  quote: StarsQuoteDTO;
+  telegramAccount: TelegramAccountDTO;
+  existingKyc: UserKycDTO;
+};
+
+export type ConfirmStarsPurchaseInput = {
+  starsAmount: number;
+  telegramUsername: string;
+  firstName?: string;
+  lastName?: string;
+  nationalCode?: string;
 };
 
 export type AdminOrderDTO = OrderDTO & {

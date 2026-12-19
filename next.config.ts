@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
-  serverExternalPackages: ["pino"],
+  serverExternalPackages: ["pino", "teleproto"],
 };
 
 export default nextConfig;

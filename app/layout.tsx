@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { Vazirmatn } from "next/font/google";
 import { PropsWithChildren } from "react";
 
 import "./globals.css";
 import { Toaster } from "@/shared/ui/toast";
-
-const vazirmatn = Vazirmatn({ subsets: ["arabic", "latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "گت استارز | خرید سریع و مستقیم استارز تلگرام",
@@ -15,7 +12,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: PropsWithChildren) {
   return (
-    <html lang="fa" dir="rtl" className={vazirmatn.variable}>
+    <html lang="fa" dir="rtl">
+      <head>
+        <link rel="icon" href="/logo.svg" />
+      </head>
       <body>
         <main>{children}</main>
         <Toaster />

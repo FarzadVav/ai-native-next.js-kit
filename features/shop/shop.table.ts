@@ -101,6 +101,15 @@ export const order = pgTable(
     amount: integer("amount").notNull(),
     currency: shopCurrencyEnum("currency").notNull().default("IRT"),
     status: orderStatusEnum("status").notNull().default("pending"),
+    starsAmount: integer("stars_amount"),
+    telegramUsername: varchar("telegram_username", { length: 64 }),
+    telegramUserId: text("telegram_user_id"),
+    telegramDisplayName: varchar("telegram_display_name", { length: 255 }),
+    usdRateIrt: integer("usd_rate_irt"),
+    unitPriceIrt: integer("unit_price_irt"),
+    buyerFirstName: varchar("buyer_first_name", { length: 120 }),
+    buyerLastName: varchar("buyer_last_name", { length: 120 }),
+    buyerNationalCode: varchar("buyer_national_code", { length: 10 }),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at")
       .defaultNow()

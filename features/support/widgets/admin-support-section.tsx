@@ -13,7 +13,7 @@ async function AdminSupportSection({ currentUserId }: AdminSupportSectionProps) 
   if (!result.success) {
     return (
       <Flex direction="col" gap="sm">
-        <Text variant="title">Support Tickets</Text>
+        <Text variant="title">تیکت‌های پشتیبانی</Text>
         <Text variant="sub-text">{result.message}</Text>
       </Flex>
     );

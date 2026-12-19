@@ -6,11 +6,13 @@ import Flex from "@/shared/ui/flex";
 import LinkButton from "@/shared/ui/link-button";
 
 const ADMIN_NAV_ITEMS = [
-  { href: "/admin", label: "Overview", exact: true },
-  { href: "/admin/products", label: "Products", exact: false },
-  { href: "/admin/orders", label: "Orders", exact: false },
-  { href: "/admin/users", label: "Users", exact: false },
-  { href: "/admin/support", label: "Support", exact: false },
+  { href: "/admin", label: "نمای کلی", exact: true },
+  { href: "/admin/users", label: "مشتریان و کاربران", exact: false },
+  { href: "/admin/orders", label: "سفارش‌ها", exact: false },
+  { href: "/admin/support", label: "پشتیبانی", exact: false },
+  { href: "/admin/reviews", label: "نظرات", exact: false },
+  { href: "/admin/articles", label: "مقالات", exact: false },
+  { href: "/admin/settings", label: "تنظیمات", exact: false },
 ] as const;
 
 function AdminNav() {

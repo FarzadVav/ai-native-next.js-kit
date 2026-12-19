@@ -20,11 +20,11 @@ export async function deleteProduct(productId: string): Promise<ServerFunctionRe
     log.info("Admin delete product action completed", { productId });
     return {
       success: true,
-      message: "Product deleted successfully",
+      message: "محصول با موفقیت حذف شد",
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getShopActionErrorMessage(error, "Could not delete product");
+    const message = getShopActionErrorMessage(error, "امکان حذف محصول وجود نداشت");
     log.error("Admin delete product action failed", error, { productId });
     return {
       success: false,

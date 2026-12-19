@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
 import { Card, CardContent } from "@/shared/ui/card";
@@ -5,9 +7,13 @@ import Container from "@/shared/ui/container";
 import PageWrapper from "@/shared/ui/page-wrapper";
 import AuthGuard from "@/features/user/providers/auth-guard";
 import { createLogger } from "@/services/logging/logging";
-import SupportTicketForm from "@/features/support/forms/support-ticket-form";
+import NewSupportTicketSection from "@/features/support/widgets/new-support-ticket-section";
 
-function UserNewSupportTicketPage() {
+type UserNewSupportTicketPageProps = {
+  searchParams: Promise<{ orderId?: string | string[]; paymentId?: string | string[] }>;
+};
+
+function UserNewSupportTicketPage({ searchParams }: UserNewSupportTicketPageProps) {
   return (
     <AuthGuard redirect="/">
       {(session) => {
@@ -19,14 +25,24 @@ function UserNewSupportTicketPage() {
               <Flex direction="col" gap="lg" alignItems="stretch">
                 <Flex direction="col" gap="sm">
                   <Text variant="heading" render="h1">
-                    New Support Ticket
+                    ثبت تیکت جدید
                   </Text>
-                  <Text variant="sub-text">Send your question or issue to our support team</Text>
+                  <Text variant="sub-text">
+                    سوال یا مشکل خود را برای تیم پشتیبانی ارسال کنید و در صورت نیاز سفارش یا پرداخت
+                    مرتبط را سنجاق نمایید
+                  </Text>
                 </Flex>
 
                 <Card>
                   <CardContent>
-                    <SupportTicketForm currentUserId={session.id} />
+                    <Suspense
+                      fallback={<Text variant="sub-text">در حال بارگذاری فرم تیکت...</Text>}
+                    >
+                      <NewSupportTicketSection
+                        currentUserId={session.id}
+                        searchParams={searchParams}
+                      />
+                    </Suspense>
                   </CardContent>
                 </Card>
               </Flex>

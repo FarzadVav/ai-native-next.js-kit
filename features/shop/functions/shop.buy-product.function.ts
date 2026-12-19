@@ -16,6 +16,7 @@ export async function buyProduct(
 
   try {
     const result = await shopRepository.createPaymentAndOrder(productId);
+    revalidatePath("/");
     revalidatePath("/user");
     revalidatePath("/user/orders");
     revalidatePath("/admin");
@@ -28,12 +29,12 @@ export async function buyProduct(
 
     return {
       success: true,
-      message: "Redirecting to payment gateway...",
+      message: "در حال انتقال به درگاه پرداخت...",
       data: result,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getShopActionErrorMessage(error, "Could not start payment");
+    const message = getShopActionErrorMessage(error, "امکان شروع فرآیند پرداخت وجود نداشت");
     log.error("Direct purchase action failed", error, { productId });
     return {
       success: false,

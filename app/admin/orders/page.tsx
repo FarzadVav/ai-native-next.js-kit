@@ -20,18 +20,16 @@ function AdminOrdersPage() {
             <Container withPadding withSpacing="y" width="tablet">
               <Flex direction="col" gap="sm">
                 <Text variant="heading" render="h1">
-                  Orders Management
+                  مدیریت سفارش‌ها
                 </Text>
-                <Text variant="sub-text">
-                  Track customer purchases, payments, and order statuses
-                </Text>
+                <Text variant="sub-text">پیگیری خریدهای مشتریان، پرداخت‌ها و وضعیت سفارش‌ها</Text>
               </Flex>
 
               <Suspense
                 fallback={
                   <Card>
                     <CardContent>
-                      <Text variant="sub-text">Loading orders...</Text>
+                      <Text variant="sub-text">در حال بارگذاری سفارش‌ها...</Text>
                     </CardContent>
                   </Card>
                 }

@@ -8,14 +8,20 @@ import Spacer from "@/shared/ui/spacer";
 import { Badge } from "@/shared/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/shared/ui/card";
 import { Carousel, CarouselContent, CarouselItem } from "@/shared/ui/carousel";
+import type { PublicReviewDTO } from "@/features/reviews/reviews.types";
 import CarouselFooterBar from "./carousel-controls";
-import type { ReviewItem } from "../home.data";
 
 type ReviewsCarouselProps = {
-  reviews: ReviewItem[];
+  reviews: PublicReviewDTO[];
 };
 
 const NUMBER_FORMATTER = new Intl.NumberFormat("fa-IR");
+const DATE_FORMATTER = new Intl.DateTimeFormat("fa-IR", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
 
 function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
   if (reviews.length === 0) {
@@ -27,7 +33,7 @@ function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
       opts={{
         align: "start",
         direction: "rtl",
-        loop: true,
+        loop: reviews.length > 3,
       }}
       className="w-full"
     >
@@ -37,26 +43,34 @@ function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
             <Card className="h-full justify-between">
               <CardHeader>
                 <Flex alignItems="center" justifyBetween="space-between" gap="sm">
-                  <Flex alignItems="center" gap="sm">
+                  <div className="gap-space-sm flex min-w-0 items-center">
                     <div className="bg-primary/15 border-primary/30 text-primary flex size-10 shrink-0 items-center justify-center rounded-full border text-sm font-bold">
                       {review.authorName.charAt(0)}
                     </div>
-                    <Flex direction="col" gap="none">
-                      <Flex alignItems="center" gap="sm">
-                        <Text variant="title">{review.authorName}</Text>
-                        <CheckCircle2Icon
-                          className="text-primary size-4 shrink-0"
-                          aria-hidden="true"
-                        />
+                    <div className="min-w-0">
+                      <Flex direction="col" gap="none">
+                        <Flex alignItems="center" gap="sm" wrap="wrap">
+                          <Text variant="title">{review.authorName}</Text>
+                          <CheckCircle2Icon
+                            className="text-primary size-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                        </Flex>
+                        {review.telegramHandle ? (
+                          <Text variant="sub-text" dir="ltr" inline>
+                            {review.telegramHandle}
+                          </Text>
+                        ) : (
+                          <Text variant="sub-text" inline>
+                            خریدار تاییدشده
+                          </Text>
+                        )}
                       </Flex>
-                      <Text variant="sub-text" dir="ltr" inline>
-                        {review.telegramHandle}
-                      </Text>
-                    </Flex>
-                  </Flex>
+                    </div>
+                  </div>
                 </Flex>
 
-                <Flex alignItems="center" gap="sm">
+                <Flex alignItems="center" gap="sm" wrap="wrap">
                   <div
                     className="flex items-center gap-0.5"
                     aria-label={`امتیاز ${review.rating} از ۵`}
@@ -69,9 +83,11 @@ function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
                       />
                     ))}
                   </div>
-                  <Badge variant="outline">
-                    خریدار {NUMBER_FORMATTER.format(review.purchasedStars)} استارز
-                  </Badge>
+                  {review.purchasedStars ? (
+                    <Badge variant="outline">
+                      خریدار {NUMBER_FORMATTER.format(review.purchasedStars)} استارز
+                    </Badge>
+                  ) : null}
                 </Flex>
               </CardHeader>
 
@@ -79,12 +95,12 @@ function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
                 <Text>{review.comment}</Text>
               </CardContent>
 
-              <CardFooter className="pt-space-md justify-between border-t">
+              <CardFooter className="pt-space-md gap-space-sm flex-wrap justify-between border-t">
                 <Text variant="sub-text" inline>
                   خرید تاییدشده گت استارز
                 </Text>
                 <Text variant="sub-text" inline>
-                  {review.dateLabel}
+                  {DATE_FORMATTER.format(new Date(review.createdAt))}
                 </Text>
               </CardFooter>
             </Card>

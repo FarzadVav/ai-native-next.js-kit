@@ -191,7 +191,7 @@ function CarouselPrevious({
       className={cn(
         "absolute touch-manipulation rounded-2xl",
         orientation === "horizontal"
-          ? "inset-y-0 -start-12 my-auto"
+          ? "tablet:-start-12 inset-y-0 start-2 my-auto"
           : "start-1/2 -top-12 -translate-x-1/2 rotate-90 rtl:translate-x-1/2",
         className,
       )}
@@ -221,7 +221,7 @@ function CarouselNext({
       className={cn(
         "absolute touch-manipulation rounded-2xl",
         orientation === "horizontal"
-          ? "inset-y-0 -end-12 my-auto"
+          ? "tablet:-end-12 inset-y-0 end-2 my-auto"
           : "start-1/2 -bottom-12 -translate-x-1/2 rotate-90 rtl:translate-x-1/2",
         className,
       )}

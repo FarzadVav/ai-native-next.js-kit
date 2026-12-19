@@ -20,16 +20,16 @@ function AdminSupportPage() {
             <Container withPadding withSpacing="y" width="tablet">
               <Flex direction="col" gap="sm">
                 <Text variant="heading" render="h1">
-                  Support Tickets
+                  تیکت‌های پشتیبانی
                 </Text>
-                <Text variant="sub-text">Review user support tickets and send answers</Text>
+                <Text variant="sub-text">بررسی تیکت‌های کاربران و ارسال پاسخ</Text>
               </Flex>
 
               <Suspense
                 fallback={
                   <Card>
                     <CardContent>
-                      <Text variant="sub-text">Loading support tickets...</Text>
+                      <Text variant="sub-text">در حال بارگذاری تیکت‌های پشتیبانی...</Text>
                     </CardContent>
                   </Card>
                 }

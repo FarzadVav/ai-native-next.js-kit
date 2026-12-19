@@ -20,18 +20,16 @@ function UserSupportPage() {
             <Container withPadding withSpacing="y" width="tablet">
               <Flex direction="col" gap="sm">
                 <Text variant="heading" render="h1">
-                  Support
+                  پشتیبانی
                 </Text>
-                <Text variant="sub-text">
-                  Submit a support ticket and view answers from our team
-                </Text>
+                <Text variant="sub-text">ثبت تیکت پشتیبانی و مشاهده پاسخ‌های تیم ما</Text>
               </Flex>
 
               <Suspense
                 fallback={
                   <Card>
                     <CardContent>
-                      <Text variant="sub-text">Loading support tickets...</Text>
+                      <Text variant="sub-text">در حال بارگذاری تیکت‌های پشتیبانی...</Text>
                     </CardContent>
                   </Card>
                 }

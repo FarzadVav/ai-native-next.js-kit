@@ -9,7 +9,7 @@ async function UserSupportSection() {
   if (!result.success) {
     return (
       <Flex direction="col" gap="sm">
-        <Text variant="title">My Tickets</Text>
+        <Text variant="title">تیکت‌های من</Text>
         <Text variant="sub-text">{result.message}</Text>
       </Flex>
     );

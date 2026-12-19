@@ -6,10 +6,11 @@ import Flex from "@/shared/ui/flex";
 import LinkButton from "@/shared/ui/link-button";
 
 const USER_NAV_ITEMS = [
-  { href: "/", label: "Home", exact: true },
-  { href: "/user", label: "Overview", exact: true },
-  { href: "/user/orders", label: "My Orders", exact: false },
-  { href: "/user/support", label: "Support", exact: false },
+  { href: "/", label: "صفحه اصلی", exact: true },
+  { href: "/user", label: "مشخصات", exact: true },
+  { href: "/user/orders", label: "سفارش‌ها", exact: false },
+  { href: "/user/payments", label: "پرداخت‌ها", exact: false },
+  { href: "/user/support", label: "پشتیبانی", exact: false },
 ] as const;
 
 function UserNav() {

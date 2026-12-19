@@ -23,7 +23,7 @@ export async function verifyPaymentCallback(
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getShopActionErrorMessage(error, "Could not verify payment");
+    const message = getShopActionErrorMessage(error, "امکان تایید پرداخت وجود نداشت");
     log.error("Verify payment callback action failed", error);
     return {
       success: false,

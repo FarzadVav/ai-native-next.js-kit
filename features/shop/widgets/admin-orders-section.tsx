@@ -13,7 +13,7 @@ async function AdminOrdersSection({ currentUserId }: AdminOrdersSectionProps) {
   if (!result.success) {
     return (
       <Flex direction="col" gap="sm">
-        <Text variant="title">Orders</Text>
+        <Text variant="title">سفارش‌ها</Text>
         <Text variant="sub-text">{result.message}</Text>
       </Flex>
     );

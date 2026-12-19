@@ -24,12 +24,12 @@ export async function createSupportTicket(
     log.info("Create support ticket action completed", { ticketId: created.id });
     return {
       success: true,
-      message: "Support ticket submitted successfully",
+      message: "تیکت پشتیبانی با موفقیت ثبت شد",
       data: created,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getSupportActionErrorMessage(error, "Could not submit support ticket");
+    const message = getSupportActionErrorMessage(error, "امکان ثبت تیکت پشتیبانی وجود نداشت");
     log.error("Create support ticket action failed", error);
     return {
       success: false,

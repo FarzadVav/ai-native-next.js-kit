@@ -29,6 +29,22 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.user.id,
       to: r.payment.userId,
     }),
+    supportTickets: r.many.supportTicket({
+      from: r.user.id,
+      to: r.supportTicket.userId,
+    }),
+    supportMessages: r.many.supportTicketMessage({
+      from: r.user.id,
+      to: r.supportTicketMessage.senderId,
+    }),
+    articles: r.many.article({
+      from: r.user.id,
+      to: r.article.authorId,
+    }),
+    reviews: r.many.review({
+      from: r.user.id,
+      to: r.review.userId,
+    }),
   },
   session: {
     user: r.one.user({
@@ -65,6 +81,10 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.payment.id,
       to: r.order.paymentId,
     }),
+    supportTickets: r.many.supportTicket({
+      from: r.payment.id,
+      to: r.supportTicket.paymentId,
+    }),
   },
   order: {
     user: r.one.user({
@@ -78,6 +98,50 @@ export const relations = defineRelations(schema, (r) => ({
     payment: r.one.payment({
       from: r.order.paymentId,
       to: r.payment.id,
+    }),
+    supportTickets: r.many.supportTicket({
+      from: r.order.id,
+      to: r.supportTicket.orderId,
+    }),
+  },
+  supportTicket: {
+    user: r.one.user({
+      from: r.supportTicket.userId,
+      to: r.user.id,
+    }),
+    order: r.one.order({
+      from: r.supportTicket.orderId,
+      to: r.order.id,
+    }),
+    payment: r.one.payment({
+      from: r.supportTicket.paymentId,
+      to: r.payment.id,
+    }),
+    messages: r.many.supportTicketMessage({
+      from: r.supportTicket.id,
+      to: r.supportTicketMessage.ticketId,
+    }),
+  },
+  supportTicketMessage: {
+    ticket: r.one.supportTicket({
+      from: r.supportTicketMessage.ticketId,
+      to: r.supportTicket.id,
+    }),
+    sender: r.one.user({
+      from: r.supportTicketMessage.senderId,
+      to: r.user.id,
+    }),
+  },
+  article: {
+    author: r.one.user({
+      from: r.article.authorId,
+      to: r.user.id,
+    }),
+  },
+  review: {
+    user: r.one.user({
+      from: r.review.userId,
+      to: r.user.id,
     }),
   },
 }));

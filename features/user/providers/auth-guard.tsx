@@ -35,6 +35,11 @@ async function AuthGuardContent({
 
   if (session.success && session.data) {
     const authLog = createLogger("auth", session.data);
+    if (session.data.isBlocked) {
+      authLog.warn("AuthGuard blocked suspended user");
+      return handleFailedSession();
+    }
+
     const roleCondition = allowedRoles && !allowedRoles.includes(session.data.role);
 
     if (roleCondition) {

@@ -20,16 +20,16 @@ function UserOrdersPage() {
             <Container withPadding withSpacing="y" width="tablet">
               <Flex direction="col" gap="sm">
                 <Text variant="heading" render="h1">
-                  My Orders
+                  سفارش‌های من
                 </Text>
-                <Text variant="sub-text">Review your purchases and payment status</Text>
+                <Text variant="sub-text">بررسی خریدها و وضعیت پرداخت‌های شما</Text>
               </Flex>
 
               <Suspense
                 fallback={
                   <Card>
                     <CardContent>
-                      <Text variant="sub-text">Loading orders...</Text>
+                      <Text variant="sub-text">در حال بارگذاری سفارش‌ها...</Text>
                     </CardContent>
                   </Card>
                 }

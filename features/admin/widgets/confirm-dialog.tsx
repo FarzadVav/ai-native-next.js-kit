@@ -53,7 +53,7 @@ function ConfirmDialog({
           <DialogClose
             render={
               <Button type="button" variant="outline" disabled={loading}>
-                Cancel
+                انصراف
               </Button>
             }
           />

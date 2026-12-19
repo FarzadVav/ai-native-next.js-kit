@@ -12,9 +12,9 @@ function ShopPage() {
       <Container withPadding withSpacing="y" width="tablet">
         <Flex direction="col" gap="sm">
           <Text variant="heading" render="h1">
-            Shop
+            فروشگاه
           </Text>
-          <Text>Choose a product to pay directly and create your order instantly.</Text>
+          <Text>برای پرداخت مستقیم و ثبت آنی سفارش، یکی از محصولات را انتخاب کنید.</Text>
         </Flex>
 
         <Suspense>

@@ -12,7 +12,7 @@ async function AdminProductsSummaryCard() {
     return (
       <Card className="justify-between">
         <CardHeader>
-          <Text variant="title">Products</Text>
+          <Text variant="title">محصولات</Text>
           <Text variant="sub-text">{result.message}</Text>
         </CardHeader>
       </Card>
@@ -25,13 +25,11 @@ async function AdminProductsSummaryCard() {
     <Card className="justify-between">
       <CardHeader>
         <Flex direction="col" gap="sm">
-          <Text variant="sub-text">Products</Text>
+          <Text variant="sub-text">محصولات</Text>
           <Text variant="heading" render="h2">
             {totalProducts}
           </Text>
-          <Text variant="sub-text">
-            {totalProducts === 1 ? "Product in catalog" : "Products in catalog"}
-          </Text>
+          <Text variant="sub-text">محصول ثبت‌شده در فروشگاه</Text>
         </Flex>
       </CardHeader>
 
@@ -40,11 +38,11 @@ async function AdminProductsSummaryCard() {
       <CardContent>
         <Flex direction="col" gap="sm" alignItems="stretch">
           <Flex alignItems="center" justifyBetween="space-between">
-            <Text variant="sub-text">Active</Text>
+            <Text variant="sub-text">فعال</Text>
             <Text>{activeProducts}</Text>
           </Flex>
           <Flex alignItems="center" justifyBetween="space-between">
-            <Text variant="sub-text">Inactive</Text>
+            <Text variant="sub-text">غیرفعال</Text>
             <Text>{inactiveProducts}</Text>
           </Flex>
         </Flex>
@@ -52,10 +50,10 @@ async function AdminProductsSummaryCard() {
 
       <CardFooter className="gap-space-md flex-wrap justify-between">
         <LinkButton href="/admin/products" variant="outline">
-          Manage Products
+          مدیریت محصولات
         </LinkButton>
         <LinkButton href="/admin/products/new" size="sm">
-          Add Product
+          افزودن محصول
         </LinkButton>
       </CardFooter>
     </Card>

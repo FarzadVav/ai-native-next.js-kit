@@ -34,7 +34,7 @@ function ProductCard({ product, isAuthenticated, userId }: ProductCardProps) {
           reason: result.message,
         });
         toast.add({
-          title: "Payment failed",
+          title: "پرداخت ناموفق بود",
           description: result.message,
           type: "error",
         });
@@ -48,8 +48,8 @@ function ProductCard({ product, isAuthenticated, userId }: ProductCardProps) {
       });
 
       toast.add({
-        title: "Redirecting to ZarinPal",
-        description: "Opening payment gateway...",
+        title: "در حال انتقال به زرین‌پال",
+        description: "در حال باز کردن درگاه پرداخت...",
         type: "info",
       });
 
@@ -59,8 +59,8 @@ function ProductCard({ product, isAuthenticated, userId }: ProductCardProps) {
         productId: product.id,
       });
       toast.add({
-        title: "Something went wrong",
-        description: "Could not start the payment. Please try again.",
+        title: "خطا",
+        description: "امکان شروع پرداخت وجود نداشت. لطفاً دوباره تلاش کنید.",
         type: "error",
       });
       setLoading(false);
@@ -72,7 +72,7 @@ function ProductCard({ product, isAuthenticated, userId }: ProductCardProps) {
       <CardHeader>
         <CardTitle>{product.title}</CardTitle>
         <CardDescription className="leading-relaxed">
-          {product.description || "Simple digital package with direct checkout."}
+          {product.description || "بسته دیجیتال ساده با پرداخت مستقیم."}
         </CardDescription>
       </CardHeader>
 
@@ -81,10 +81,10 @@ function ProductCard({ product, isAuthenticated, userId }: ProductCardProps) {
 
         {isAuthenticated ? (
           <Button type="button" disabled={loading} onClick={handleBuyNow}>
-            {loading ? "Redirecting..." : "Buy Now"}
+            {loading ? "در حال انتقال..." : "خرید"}
           </Button>
         ) : (
-          <LoginButton>Sign in to Buy</LoginButton>
+          <LoginButton>ورود برای خرید</LoginButton>
         )}
       </CardFooter>
     </Card>

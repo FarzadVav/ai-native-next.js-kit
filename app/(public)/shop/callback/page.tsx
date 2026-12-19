@@ -42,23 +42,23 @@ function ShopCallbackPage({ searchParams }: ShopCallbackPageProps) {
           suspenseFallback={
             <Card>
               <CardContent>
-                <Text variant="sub-text">Verifying your payment...</Text>
+                <Text variant="sub-text">در حال استعلام و تایید نتیجه پرداخت...</Text>
               </CardContent>
             </Card>
           }
           fallback={
             <Card>
               <CardHeader>
-                <CardTitle>Sign in required</CardTitle>
+                <CardTitle>ورود به حساب کاربری</CardTitle>
                 <CardDescription>
-                  Sign in with your account to verify this payment and view your order.
+                  برای تایید نهایی تراکنش و مشاهده وضعیت سفارش استارز، وارد حساب کاربری خود شوید.
                 </CardDescription>
               </CardHeader>
               <CardFooter>
                 <Flex gap="md" wrap="wrap">
-                  <LoginButton>Sign In</LoginButton>
-                  <LinkButton href="/shop" variant="outline">
-                    Back to Shop
+                  <LoginButton>ورود به حساب</LoginButton>
+                  <LinkButton href="/" variant="outline">
+                    بازگشت به صفحه اصلی
                   </LinkButton>
                 </Flex>
               </CardFooter>

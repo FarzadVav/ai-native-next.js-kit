@@ -17,12 +17,15 @@ export async function getAdminSupportTickets(): Promise<
     const tickets = await supportRepository.adminListTickets();
     return {
       success: true,
-      message: "Support tickets retrieved successfully",
+      message: "تیکت‌های پشتیبانی با موفقیت دریافت شد",
       data: tickets,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getSupportActionErrorMessage(error, "Could not load support tickets");
+    const message = getSupportActionErrorMessage(
+      error,
+      "امکان بارگذاری تیکت‌های پشتیبانی وجود نداشت",
+    );
     log.error("Admin get support tickets action failed", error);
     return {
       success: false,

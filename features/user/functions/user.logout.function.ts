@@ -15,7 +15,7 @@ export async function logout(): Promise<ServerFunctionResult> {
     log.info("Logout action completed");
     return {
       success: true,
-      message: "You have been logged out successfully",
+      message: "با موفقیت از حساب کاربری خارج شدید",
     };
   } catch (error) {
     if (error instanceof APIError) {
@@ -29,7 +29,7 @@ export async function logout(): Promise<ServerFunctionResult> {
     log.error("Logout failed with unexpected error", error);
     return {
       success: false,
-      message: "Could not log out, Please try again",
+      message: "امکان خروج از حساب وجود نداشت. لطفاً دوباره تلاش کنید",
     };
   }
 }

@@ -14,6 +14,7 @@ function InputOTP({
 }) {
   return (
     <OTPInput
+      dir="ltr"
       data-slot="input-otp"
       containerClassName={cn(
         "cn-input-otp flex items-center has-disabled:opacity-50",
@@ -29,6 +30,7 @@ function InputOTP({
 function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
+      dir="ltr"
       data-slot="input-otp-group"
       className={cn(
         "has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40 flex items-center rounded-2xl has-aria-invalid:ring-3",
@@ -51,6 +53,7 @@ function InputOTPSlot({
 
   return (
     <div
+      dir="ltr"
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(
@@ -61,8 +64,11 @@ function InputOTPSlot({
     >
       {char}
       {hasFakeCaret && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="animate-caret-blink bg-foreground h-4 w-px duration-1000" />
+        <div
+          dir="ltr"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        >
+          <div dir="ltr" className="animate-caret-blink bg-foreground h-4 w-px duration-1000" />
         </div>
       )}
     </div>
@@ -72,6 +78,7 @@ function InputOTPSlot({
 function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
   return (
     <div
+      dir="ltr"
       data-slot="input-otp-separator"
       className="flex items-center [&_svg:not([class*='size-'])]:size-4"
       role="separator"

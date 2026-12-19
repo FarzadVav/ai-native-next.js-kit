@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { unstable_rethrow } from "next/navigation";
 
 import { userRepository } from "@/features/user/user.repository";
 import { createLogger } from "@/services/logging/logging";
@@ -18,15 +19,17 @@ export async function updateUser(
     revalidatePath("/admin");
     revalidatePath("/admin/users");
     revalidatePath("/admin/users/new");
+    revalidatePath("/admin/settings");
 
     log.info("Update user action completed", { targetUserId: updated.id });
     return {
       success: true,
-      message: `User ${updated.name} updated successfully`,
+      message: `اطلاعات کاربر ${updated.name} با موفقیت به‌روزرسانی شد`,
       data: updated,
     };
   } catch (error) {
-    const message = getAdminActionErrorMessage(error, "Could not update user");
+    unstable_rethrow(error);
+    const message = getAdminActionErrorMessage(error, "امکان به‌روزرسانی کاربر وجود نداشت");
     log.error("Update user action failed", error, { targetUserId: input.id });
     return {
       success: false,

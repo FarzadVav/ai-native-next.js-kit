@@ -15,12 +15,12 @@ export async function getUserOrders(): Promise<ServerFunctionResult<OrderDTO[]>>
     const orders = await shopRepository.listUserOrders();
     return {
       success: true,
-      message: "Orders retrieved successfully",
+      message: "سفارش‌ها با موفقیت دریافت شد",
       data: orders,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getShopActionErrorMessage(error, "Could not load your orders");
+    const message = getShopActionErrorMessage(error, "امکان بارگذاری سفارش‌های شما وجود نداشت");
     log.error("Get user orders action failed", error);
     return {
       success: false,

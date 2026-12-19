@@ -13,7 +13,7 @@ async function UsersSection({ currentUserId }: UsersSectionProps) {
   if (!result.success) {
     return (
       <Flex direction="col" gap="sm">
-        <Text variant="title">Users</Text>
+        <Text variant="title">کاربران</Text>
         <Text variant="sub-text">{result.message}</Text>
       </Flex>
     );

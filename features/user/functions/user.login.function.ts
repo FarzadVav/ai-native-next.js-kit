@@ -16,14 +16,14 @@ export async function login(phoneNumber: string, code: string): Promise<ServerFu
       log.warn("Login failed: verification status was false");
       return {
         success: false,
-        message: `Failed to log in with ${phoneNumber}`,
+        message: `ورود با شماره ${phoneNumber} ناموفق بود`,
       };
     }
 
     log.info("User logged in successfully");
     return {
       success: true,
-      message: `Successfully logged in with ${phoneNumber}`,
+      message: `با شماره ${phoneNumber} با موفقیت وارد شدید`,
     };
   } catch (error) {
     if (error instanceof APIError) {
@@ -37,7 +37,7 @@ export async function login(phoneNumber: string, code: string): Promise<ServerFu
     log.error("Login failed with unexpected error", error);
     return {
       success: false,
-      message: "Could not verify the code",
+      message: "امکان تایید کد وجود نداشت",
     };
   }
 }

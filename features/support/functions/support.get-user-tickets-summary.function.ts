@@ -17,12 +17,12 @@ export async function getUserSupportSummary(): Promise<
     const summary = await supportRepository.getUserTicketsSummary();
     return {
       success: true,
-      message: "Support summary retrieved successfully",
+      message: "خلاصه پشتیبانی با موفقیت دریافت شد",
       data: summary,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getSupportActionErrorMessage(error, "Could not load support summary");
+    const message = getSupportActionErrorMessage(error, "امکان بارگذاری خلاصه پشتیبانی وجود نداشت");
     log.error("Get user support summary action failed", error);
     return {
       success: false,

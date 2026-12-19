@@ -15,12 +15,12 @@ export async function getActiveProducts(): Promise<ServerFunctionResult<ProductD
     const products = await shopRepository.listActiveProducts();
     return {
       success: true,
-      message: "Products retrieved successfully",
+      message: "محصولات با موفقیت دریافت شد",
       data: products,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getShopActionErrorMessage(error, "Could not load products");
+    const message = getShopActionErrorMessage(error, "امکان بارگذاری محصولات وجود نداشت");
     log.error("Get active products action failed", error);
     return {
       success: false,

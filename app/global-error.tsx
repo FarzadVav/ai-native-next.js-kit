@@ -22,16 +22,16 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
   }, [error]);
 
   return (
-    <html lang="en">
-      <body className="h-screen">
+    <html lang="fa" dir="rtl">
+      <body className="min-h-dvh">
         <PageWrapper>
           <Container withPadding withSpacing="y" width="mobile">
             <Flex direction="col" alignItems="center" justifyBetween="center">
               <Text variant="heading" render="h1">
-                Application Error
+                خطای برنامه
               </Text>
-              <Text>An unexpected error occurred. Please try again.</Text>
-              <Button onClick={reset}>Reload</Button>
+              <Text>خطای غیرمنتظره‌ای رخ داد. لطفاً دوباره تلاش کنید.</Text>
+              <Button onClick={reset}>بارگذاری مجدد</Button>
             </Flex>
           </Container>
         </PageWrapper>

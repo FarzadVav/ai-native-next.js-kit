@@ -29,7 +29,7 @@ function LogoutForm({ onSuccess }: LogoutFormProps) {
       if (!result.success) {
         log.warn("Client logout failed", { reason: result.message });
         toast.add({
-          title: "Logout failed",
+          title: "خروج ناموفق بود",
           description: result.message,
           type: "error",
         });
@@ -38,7 +38,7 @@ function LogoutForm({ onSuccess }: LogoutFormProps) {
 
       log.info("Client logout succeeded");
       toast.add({
-        title: "Logged out",
+        title: "خروج موفق",
         description: result.message,
         type: "success",
       });
@@ -49,8 +49,8 @@ function LogoutForm({ onSuccess }: LogoutFormProps) {
     } catch (error) {
       log.error("Client logout threw an unexpected error", error);
       toast.add({
-        title: "Something went wrong",
-        description: "Could not log out. Please try again.",
+        title: "خطا",
+        description: "امکان خروج از حساب کاربری وجود نداشت. لطفاً دوباره تلاش کنید.",
         type: "error",
       });
     } finally {
@@ -63,13 +63,13 @@ function LogoutForm({ onSuccess }: LogoutFormProps) {
       <DialogClose
         render={
           <Button type="button" variant="outline" disabled={loading}>
-            No
+            انصراف
           </Button>
         }
       />
 
       <Button type="button" onClick={handleLogout} disabled={loading} variant="destructive">
-        {loading ? "Logging out..." : "Yes"}
+        {loading ? "در حال خروج..." : "بله، خارج شو"}
       </Button>
     </DialogFooter>
   );

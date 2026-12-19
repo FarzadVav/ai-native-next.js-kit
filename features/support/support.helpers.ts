@@ -9,12 +9,16 @@ export type SupportStatusDisplayMeta = {
 
 export const SUPPORT_TICKET_STATUS_META: Record<SupportTicketStatus, SupportStatusDisplayMeta> = {
   open: {
-    label: "Open",
+    label: "باز",
     badgeClassName: "bg-secondary/15 text-secondary border-secondary/30",
   },
   answered: {
-    label: "Answered",
+    label: "پاسخ‌داده‌شده",
     badgeClassName: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+  },
+  closed: {
+    label: "بسته‌شده",
+    badgeClassName: "bg-muted text-muted-foreground border-border",
   },
 };
 

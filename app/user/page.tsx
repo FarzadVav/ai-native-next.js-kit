@@ -6,7 +6,8 @@ import Container from "@/shared/ui/container";
 import PageWrapper from "@/shared/ui/page-wrapper";
 import { createLogger } from "@/services/logging/logging";
 import AuthGuard from "@/features/user/providers/auth-guard";
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
+import UserProfileForm from "@/features/user/forms/user-profile-form";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import UserOrdersSummaryCard from "@/features/shop/widgets/user-orders-summary-card";
 import UserSupportSummaryCard from "@/features/support/widgets/user-support-summary-card";
 
@@ -15,40 +16,36 @@ function UserPage() {
     <AuthGuard redirect="/">
       {(session) => {
         createLogger("user", session).info("User overview page rendered");
+        const displayName =
+          [session.firstName, session.lastName].filter(Boolean).join(" ").trim() || session.name;
 
         return (
           <PageWrapper withHeaderHeight>
             <Container withPadding withSpacing="y" width="tablet">
               <Flex direction="col" gap="sm">
                 <Text variant="heading" render="h1">
-                  Hello, {session.name}
+                  سلام، {displayName}
                 </Text>
-                <Text variant="sub-text">Signed in as {session.phoneNumber}</Text>
+                <Text variant="sub-text">واردشده با شماره {session.phoneNumber}</Text>
               </Flex>
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Account Details</CardTitle>
+                  <CardTitle>مشخصات حساب کاربری</CardTitle>
+                  <CardDescription>
+                    می‌توانید نام، نام خانوادگی و کد ملی خود را ویرایش کنید؛ شماره تماس قابل تغییر
+                    نیست.
+                  </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Flex gap="lg" wrap="wrap">
-                    <Flex direction="col" gap="sm">
-                      <Text variant="sub-text">Name</Text>
-                      <Text>{session.name}</Text>
-                    </Flex>
-                    <Flex direction="col" gap="sm">
-                      <Text variant="sub-text">Phone Number</Text>
-                      <Text>{session.phoneNumber ?? "—"}</Text>
-                    </Flex>
-                    <Flex direction="col" gap="sm">
-                      <Text variant="sub-text">Role</Text>
-                      <Text>
-                        {session.role
-                          ? session.role.charAt(0).toUpperCase() + session.role.slice(1)
-                          : "—"}
-                      </Text>
-                    </Flex>
-                  </Flex>
+                  <UserProfileForm
+                    key={`${session.firstName ?? ""}-${session.lastName ?? ""}-${session.nationalCode ?? ""}`}
+                    currentUserId={session.id}
+                    phoneNumber={session.phoneNumber ?? null}
+                    initialFirstName={session.firstName ?? null}
+                    initialLastName={session.lastName ?? null}
+                    initialNationalCode={session.nationalCode ?? null}
+                  />
                 </CardContent>
               </Card>
 
@@ -56,7 +53,7 @@ function UserPage() {
                 fallback={
                   <Card>
                     <CardContent>
-                      <Text variant="sub-text">Loading orders summary...</Text>
+                      <Text variant="sub-text">در حال بارگذاری خلاصه سفارش‌ها...</Text>
                     </CardContent>
                   </Card>
                 }
@@ -68,7 +65,7 @@ function UserPage() {
                 fallback={
                   <Card>
                     <CardContent>
-                      <Text variant="sub-text">Loading support summary...</Text>
+                      <Text variant="sub-text">در حال بارگذاری خلاصه پشتیبانی...</Text>
                     </CardContent>
                   </Card>
                 }

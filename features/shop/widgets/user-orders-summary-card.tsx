@@ -16,7 +16,7 @@ import StatusBadge from "./status-badge";
 import { formatShopPrice } from "../shop.helpers";
 import { getUserOrdersSummary } from "../functions/shop.get-user-orders-summary.function";
 
-const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
+const DATE_FORMATTER = new Intl.DateTimeFormat("fa-IR", {
   year: "numeric",
   month: "short",
   day: "numeric",
@@ -30,7 +30,7 @@ async function UserOrdersSummaryCard() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>My Orders</CardTitle>
+          <CardTitle>سفارش‌های من</CardTitle>
           <CardDescription>{result.message}</CardDescription>
         </CardHeader>
       </Card>
@@ -51,16 +51,19 @@ async function UserOrdersSummaryCard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Orders Summary</CardTitle>
+        <CardTitle>خلاصه سفارش‌ها</CardTitle>
         <CardDescription>
-          Total spent: {spentParts.length > 0 ? spentParts.join(" + ") : formatShopPrice(0, "IRT")}
+          مجموع خرید: {spentParts.length > 0 ? spentParts.join(" + ") : formatShopPrice(0, "IRT")}
         </CardDescription>
         <CardAction>
           <Flex alignItems="center" gap="sm" wrap="wrap">
             <LinkButton href="/user/orders" variant="outline">
-              View My Orders
+              مشاهده سفارش‌ها
             </LinkButton>
-            <LinkButton href="/shop">Browse Shop</LinkButton>
+            <LinkButton href="/user/payments" variant="outline">
+              مشاهده پرداخت‌ها
+            </LinkButton>
+            <LinkButton href="/#buy-stars">خرید استارز</LinkButton>
           </Flex>
         </CardAction>
       </CardHeader>
@@ -70,7 +73,7 @@ async function UserOrdersSummaryCard() {
           <Card size="sm" className="bg-background">
             <CardContent>
               <Flex direction="col" gap="sm">
-                <Text variant="sub-text">Total Orders</Text>
+                <Text variant="sub-text">کل سفارش‌ها</Text>
                 <Text variant="title">{totalOrders}</Text>
               </Flex>
             </CardContent>
@@ -78,7 +81,7 @@ async function UserOrdersSummaryCard() {
           <Card size="sm" className="bg-background">
             <CardContent>
               <Flex direction="col" gap="sm">
-                <Text variant="sub-text">Pending</Text>
+                <Text variant="sub-text">در انتظار پرداخت</Text>
                 <Text variant="title">{pendingOrders}</Text>
               </Flex>
             </CardContent>
@@ -86,7 +89,7 @@ async function UserOrdersSummaryCard() {
           <Card size="sm" className="bg-background">
             <CardContent>
               <Flex direction="col" gap="sm">
-                <Text variant="sub-text">Paid / Processing</Text>
+                <Text variant="sub-text">پرداخت شده / در حال انجام</Text>
                 <Text variant="title">{activeOrders}</Text>
               </Flex>
             </CardContent>
@@ -94,7 +97,7 @@ async function UserOrdersSummaryCard() {
           <Card size="sm" className="bg-background">
             <CardContent>
               <Flex direction="col" gap="sm">
-                <Text variant="sub-text">Finished</Text>
+                <Text variant="sub-text">تکمیل‌شده</Text>
                 <Text variant="title">{finishedOrders}</Text>
               </Flex>
             </CardContent>
@@ -108,7 +111,7 @@ async function UserOrdersSummaryCard() {
         {latestOrder ? (
           <>
             <Flex direction="col" gap="sm">
-              <Text variant="sub-text">Latest Order</Text>
+              <Text variant="sub-text">آخرین سفارش</Text>
               <Text>{latestOrder.productTitle}</Text>
               <Text variant="sub-text">
                 {formatShopPrice(latestOrder.amount, latestOrder.currency)} ·{" "}
@@ -119,7 +122,7 @@ async function UserOrdersSummaryCard() {
             <StatusBadge kind="order" status={latestOrder.status} />
           </>
         ) : (
-          <Text variant="sub-text">You have not placed any orders yet.</Text>
+          <Text variant="sub-text">هنوز هیچ سفارشی ثبت نکرده‌اید.</Text>
         )}
       </CardFooter>
     </Card>

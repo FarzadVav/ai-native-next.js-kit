@@ -13,7 +13,7 @@ async function AdminOrdersSummaryCard() {
     return (
       <Card className="justify-between">
         <CardHeader>
-          <Text variant="title">Orders</Text>
+          <Text variant="title">سفارش‌ها</Text>
           <Text variant="sub-text">{result.message}</Text>
         </CardHeader>
       </Card>
@@ -41,13 +41,12 @@ async function AdminOrdersSummaryCard() {
     <Card className="justify-between">
       <CardHeader>
         <Flex direction="col" gap="sm">
-          <Text variant="sub-text">Orders</Text>
+          <Text variant="sub-text">سفارش‌ها</Text>
           <Text variant="heading" render="h2">
             {totalOrders}
           </Text>
           <Text variant="sub-text">
-            Revenue:{" "}
-            {revenueParts.length > 0 ? revenueParts.join(" + ") : formatShopPrice(0, "IRT")}
+            درآمد: {revenueParts.length > 0 ? revenueParts.join(" + ") : formatShopPrice(0, "IRT")}
           </Text>
         </Flex>
       </CardHeader>
@@ -56,20 +55,20 @@ async function AdminOrdersSummaryCard() {
 
       <CardContent>
         <Flex direction="col" gap="sm" alignItems="stretch">
-          <Flex alignItems="center" justifyBetween="space-between">
-            <Text variant="sub-text">Pending</Text>
+          <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
+            <Text variant="sub-text">در انتظار پرداخت</Text>
             <Text>{pendingOrders}</Text>
           </Flex>
-          <Flex alignItems="center" justifyBetween="space-between">
-            <Text variant="sub-text">Paid / Processing</Text>
+          <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
+            <Text variant="sub-text">پرداخت شده / در حال انجام</Text>
             <Text>{paidOrProcessingOrders}</Text>
           </Flex>
-          <Flex alignItems="center" justifyBetween="space-between">
-            <Text variant="sub-text">Finished</Text>
+          <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
+            <Text variant="sub-text">تکمیل‌شده</Text>
             <Text>{finishedOrders}</Text>
           </Flex>
-          <Flex alignItems="center" justifyBetween="space-between">
-            <Text variant="sub-text">Failed / Cancelled / Refunded</Text>
+          <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
+            <Text variant="sub-text">ناموفق / لغو / بازگشت وجه</Text>
             <Text>{issueOrders}</Text>
           </Flex>
         </Flex>
@@ -77,7 +76,7 @@ async function AdminOrdersSummaryCard() {
 
       <CardFooter className="gap-space-md flex-wrap justify-between">
         <LinkButton href="/admin/orders" variant="outline">
-          Manage Orders
+          مدیریت سفارش‌ها
         </LinkButton>
       </CardFooter>
     </Card>

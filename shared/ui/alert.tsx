@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const alertVariants = cva(
-  "relative flex w-full items-start gap-space-md rounded-wrapper border p-space-lg text-sm leading-relaxed",
+  "relative flex w-full items-start gap-space-md rounded-wrapper border p-4 text-sm leading-relaxed mobile:p-space-lg [&>*:not(svg)]:min-w-0 [&>*:not(svg)]:flex-1",
   {
     variants: {
       variant: {
@@ -43,7 +43,7 @@ function AlertDescription({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-description"
-      className={cn("text-muted-foreground text-sm leading-relaxed", className)}
+      className={cn("text-muted-foreground min-w-0 text-sm leading-relaxed break-words", className)}
       {...props}
     />
   );

@@ -17,12 +17,12 @@ export async function getAdminOrdersSummary(): Promise<
     const summary = await shopRepository.adminGetOrdersSummary();
     return {
       success: true,
-      message: "Orders summary retrieved successfully",
+      message: "خلاصه سفارش‌ها با موفقیت دریافت شد",
       data: summary,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getShopActionErrorMessage(error, "Could not load orders summary");
+    const message = getShopActionErrorMessage(error, "امکان بارگذاری خلاصه سفارش‌ها وجود نداشت");
     log.error("Admin get orders summary action failed", error);
     return {
       success: false,

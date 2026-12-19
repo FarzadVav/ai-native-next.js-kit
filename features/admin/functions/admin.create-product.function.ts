@@ -23,12 +23,12 @@ export async function createProduct(
     log.info("Admin create product action completed", { productId: created.id });
     return {
       success: true,
-      message: `Product "${created.title}" created successfully`,
+      message: `محصول «${created.title}» با موفقیت ایجاد شد`,
       data: created,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getShopActionErrorMessage(error, "Could not create product");
+    const message = getShopActionErrorMessage(error, "امکان ایجاد محصول وجود نداشت");
     log.error("Admin create product action failed", error);
     return {
       success: false,

@@ -11,7 +11,7 @@ async function ShopCatalog() {
   if (!productsResult.success) {
     return (
       <Flex direction="col" gap="sm">
-        <Text variant="title">Unable to load products</Text>
+        <Text variant="title">خطا در بارگذاری محصولات</Text>
         <Text>{productsResult.message}</Text>
       </Flex>
     );
@@ -23,8 +23,8 @@ async function ShopCatalog() {
   if (products.length === 0) {
     return (
       <Flex direction="col" alignItems="center">
-        <Text variant="title">No products available</Text>
-        <Text>Check back later or add products from the admin dashboard.</Text>
+        <Text variant="title">محصولی موجود نیست</Text>
+        <Text>بعداً دوباره سر بزنید یا از پنل مدیریت محصول اضافه کنید.</Text>
       </Flex>
     );
   }

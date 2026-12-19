@@ -16,7 +16,7 @@ export const getSession = async (): Promise<ServerFunctionResult<UserDTO | null>
     return {
       data: session,
       success: true,
-      message: "Session retrieved successfully",
+      message: "نشست کاربری با موفقیت دریافت شد",
     };
   } catch (error) {
     unstable_rethrow(error);
@@ -33,7 +33,7 @@ export const getSession = async (): Promise<ServerFunctionResult<UserDTO | null>
     log.error("Session retrieval failed with unexpected error", error);
     return {
       success: false,
-      message: "Could not retrieve the session",
+      message: "امکان دریافت نشست کاربری وجود نداشت",
     };
   }
 };

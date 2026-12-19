@@ -11,7 +11,7 @@ export function getAdminActionErrorMessage(error: unknown, fallback: string): st
   if (typeof error === "object" && error !== null) {
     const code = "code" in error ? (error as { code?: unknown }).code : undefined;
     if (code === "23505") {
-      return "A user with this phone number or email already exists.";
+      return "کاربری با این شماره موبایل یا ایمیل قبلاً ثبت شده است.";
     }
   }
 

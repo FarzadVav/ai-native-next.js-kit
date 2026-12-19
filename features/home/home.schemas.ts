@@ -1,21 +1,10 @@
 import * as v from "valibot";
 
-export const BuyStarsFormSchema = v.object({
-  starsAmount: v.pipe(
-    v.number("مقدار استارز باید عدد معتبر باشد."),
-    v.integer("مقدار استارز باید عدد صحیح باشد."),
-    v.minValue(50, "حداقل مقدار خرید ۵۰ استارز است."),
-    v.maxValue(100000, "حداکثر مقدار خرید در هر سفارش ۱۰۰,۰۰۰ استارز است."),
-  ),
-  telegramUsername: v.pipe(
-    v.string("آیدی تلگرام الزامی است."),
-    v.trim(),
-    v.regex(
-      /^@?[a-zA-Z][a-zA-Z0-9_]{4,31}$/,
-      "آیدی تلگرام معتبر نیست (حداقل ۵ کاراکتر انگلیسی، مثلاً @getstars).",
-    ),
-  ),
-});
+import { StarsPurchaseInputSchema } from "@/features/shop/shop.schemas";
+import { UserKycSchema } from "@/features/user/user.schemas";
+
+export const BuyStarsFormSchema = StarsPurchaseInputSchema;
+export const BuyStarsKycFormSchema = UserKycSchema;
 
 export const ReviewFormSchema = v.object({
   comment: v.pipe(

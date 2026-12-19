@@ -17,12 +17,12 @@ export async function getAdminProductById(
     const found = await shopRepository.adminFindProductById(productId);
     return {
       success: true,
-      message: found ? "Product retrieved successfully" : "Product not found",
+      message: found ? "محصول با موفقیت دریافت شد" : "محصول یافت نشد",
       data: found,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getShopActionErrorMessage(error, "Could not load product");
+    const message = getShopActionErrorMessage(error, "امکان بارگذاری محصول وجود نداشت");
     log.error("Admin get product action failed", error, { productId });
     return {
       success: false,

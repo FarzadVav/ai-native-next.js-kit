@@ -9,8 +9,10 @@ function PageWrapper({ withHeaderHeight, ...p }: PageWrapperProps) {
   return (
     <div
       className={cn(
-        "my-space-lg space-y-section",
-        withHeaderHeight ? "min-h-[calc(100dvh-5rem)]" : "min-h-dvh",
+        "my-space-lg mobile:space-y-28 tablet:space-y-section space-y-20",
+        withHeaderHeight
+          ? "mobile:min-h-[calc(100dvh-5rem)] min-h-[calc(100dvh-4rem)]"
+          : "min-h-dvh",
       )}
       {...p}
     />

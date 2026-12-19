@@ -12,26 +12,24 @@ async function AdminUsersSummaryCard() {
     return (
       <Card className="justify-between">
         <CardHeader>
-          <Text variant="title">Users</Text>
+          <Text variant="title">کاربران</Text>
           <Text variant="sub-text">{result.message}</Text>
         </CardHeader>
       </Card>
     );
   }
 
-  const { totalUsers, adminCount, regularUserCount } = result.data;
+  const { totalUsers, adminCount, regularUserCount, blockedUserCount } = result.data;
 
   return (
     <Card className="justify-between">
       <CardHeader>
         <Flex direction="col" gap="sm">
-          <Text variant="sub-text">Users</Text>
+          <Text variant="sub-text">کاربران و مشتریان</Text>
           <Text variant="heading" render="h2">
             {totalUsers}
           </Text>
-          <Text variant="sub-text">
-            {totalUsers === 1 ? "Registered account" : "Registered accounts"}
-          </Text>
+          <Text variant="sub-text">حساب کاربری ثبت‌شده</Text>
         </Flex>
       </CardHeader>
 
@@ -40,22 +38,26 @@ async function AdminUsersSummaryCard() {
       <CardContent>
         <Flex direction="col" gap="sm" alignItems="stretch">
           <Flex alignItems="center" justifyBetween="space-between">
-            <Text variant="sub-text">Admins</Text>
+            <Text variant="sub-text">مدیران</Text>
             <Text>{adminCount}</Text>
           </Flex>
           <Flex alignItems="center" justifyBetween="space-between">
-            <Text variant="sub-text">Standard Users</Text>
+            <Text variant="sub-text">مشتریان</Text>
             <Text>{regularUserCount}</Text>
+          </Flex>
+          <Flex alignItems="center" justifyBetween="space-between">
+            <Text variant="sub-text">مسدودشده</Text>
+            <Text>{blockedUserCount}</Text>
           </Flex>
         </Flex>
       </CardContent>
 
       <CardFooter className="gap-space-md flex-wrap justify-between">
         <LinkButton href="/admin/users" variant="outline">
-          Manage Users
+          مدیریت کاربران
         </LinkButton>
         <LinkButton href="/admin/users/new" size="sm">
-          Add User
+          افزودن کاربر
         </LinkButton>
       </CardFooter>
     </Card>

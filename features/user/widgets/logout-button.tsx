@@ -21,14 +21,14 @@ function LogoutButton({ children, variant, ...p }: ButtonProps) {
       <DialogTrigger
         render={
           <Button variant={variant || "destructive"} {...p}>
-            {children || "Logout"}
+            {children || "خروج"}
           </Button>
         }
       />
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Do you want to logout?</DialogTitle>
-          <DialogDescription>Your data will be saved and secure</DialogDescription>
+          <DialogTitle>آیا می‌خواهید از حساب خارج شوید؟</DialogTitle>
+          <DialogDescription>اطلاعات شما به صورت امن ذخیره خواهد ماند</DialogDescription>
         </DialogHeader>
 
         <LogoutForm onSuccess={() => setOpen(false)} />

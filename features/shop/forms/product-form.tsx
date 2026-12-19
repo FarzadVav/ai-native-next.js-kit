@@ -20,13 +20,13 @@ import { updateProduct } from "@/features/admin/functions/admin.update-product.f
 import type { ProductDTO, ShopCurrency } from "../shop.types";
 
 const CURRENCY_ITEMS: Record<ShopCurrency, string> = {
-  IRT: "IRT (Toman)",
-  IRR: "IRR (Rial)",
+  IRT: "تومان (IRT)",
+  IRR: "ریال (IRR)",
 };
 
 const AVAILABILITY_ITEMS: Record<"active" | "inactive", string> = {
-  active: "Active (Visible in shop)",
-  inactive: "Inactive (Hidden)",
+  active: "فعال (نمایش در فروشگاه)",
+  inactive: "غیرفعال (مخفی)",
 };
 
 type ProductFormProps = {
@@ -79,7 +79,7 @@ function ProductForm({ mode, initialProduct, currentUserId, className }: Product
       if (!result.success) {
         log.warn("Admin product form submission failed", { mode, reason: result.message });
         toast.add({
-          title: isEdit ? "Update failed" : "Creation failed",
+          title: isEdit ? "ویرایش ناموفق بود" : "ایجاد ناموفق بود",
           description: result.message,
           type: "error",
         });
@@ -91,7 +91,7 @@ function ProductForm({ mode, initialProduct, currentUserId, className }: Product
         productId: result.data?.id,
       });
       toast.add({
-        title: isEdit ? "Product updated" : "Product created",
+        title: isEdit ? "محصول ویرایش شد" : "محصول ایجاد شد",
         description: result.message,
         type: "success",
       });
@@ -101,8 +101,8 @@ function ProductForm({ mode, initialProduct, currentUserId, className }: Product
     } catch (error) {
       log.error("Admin product form threw an unexpected error", error, { mode });
       toast.add({
-        title: "Something went wrong",
-        description: isEdit ? "Could not update the product." : "Could not create the product.",
+        title: "خطا",
+        description: isEdit ? "امکان ویرایش محصول وجود نداشت." : "امکان ایجاد محصول وجود نداشت.",
         type: "error",
       });
     } finally {
@@ -116,11 +116,11 @@ function ProductForm({ mode, initialProduct, currentUserId, className }: Product
         <FormischField of={form} path={["title"]}>
           {(field) => (
             <Field data-invalid={field.errors !== null}>
-              <FieldLabel htmlFor="title">Title</FieldLabel>
+              <FieldLabel htmlFor="title">عنوان</FieldLabel>
               <Input
                 id="title"
                 type="text"
-                placeholder="Starter Pack"
+                placeholder="بسته پایه"
                 disabled={loading}
                 value={field.input ?? ""}
                 aria-invalid={field.errors !== null}
@@ -134,11 +134,11 @@ function ProductForm({ mode, initialProduct, currentUserId, className }: Product
         <FormischField of={form} path={["description"]}>
           {(field) => (
             <Field data-invalid={field.errors !== null}>
-              <FieldLabel htmlFor="description">Description</FieldLabel>
+              <FieldLabel htmlFor="description">توضیحات</FieldLabel>
               <Textarea
                 id="description"
                 rows={3}
-                placeholder="Short description of this product..."
+                placeholder="توضیح کوتاه درباره این محصول..."
                 disabled={loading}
                 value={field.input ?? ""}
                 aria-invalid={field.errors !== null}
@@ -154,7 +154,7 @@ function ProductForm({ mode, initialProduct, currentUserId, className }: Product
         <FormischField of={form} path={["price"]}>
           {(field) => (
             <Field data-invalid={field.errors !== null}>
-              <FieldLabel htmlFor="price">Price</FieldLabel>
+              <FieldLabel htmlFor="price">قیمت</FieldLabel>
               <Input
                 id="price"
                 type="number"
@@ -171,7 +171,7 @@ function ProductForm({ mode, initialProduct, currentUserId, className }: Product
                 }}
               />
               <FieldDescription>
-                Minimum 1,000 IRT or 10,000 IRR for ZarinPal payments.
+                حداقل مبلغ برای پرداخت زرین‌پال ۱,۰۰۰ تومان یا ۱۰,۰۰۰ ریال است.
               </FieldDescription>
               {field.errors && <FieldError errors={field.errors.map((message) => ({ message }))} />}
             </Field>
@@ -181,7 +181,7 @@ function ProductForm({ mode, initialProduct, currentUserId, className }: Product
         <FormischField of={form} path={["currency"]}>
           {(field) => (
             <Field data-invalid={field.errors !== null}>
-              <FieldLabel htmlFor="currency">Currency</FieldLabel>
+              <FieldLabel htmlFor="currency">واحد پول</FieldLabel>
               <Select
                 items={CURRENCY_ITEMS}
                 value={field.input ?? "IRT"}
@@ -197,11 +197,11 @@ function ProductForm({ mode, initialProduct, currentUserId, className }: Product
                   className="w-full"
                   aria-invalid={field.errors !== null}
                 >
-                  <SelectValue placeholder="Select currency" />
+                  <SelectValue placeholder="انتخاب واحد پول" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="IRT">IRT (Toman)</SelectItem>
-                  <SelectItem value="IRR">IRR (Rial)</SelectItem>
+                  <SelectItem value="IRT">تومان (IRT)</SelectItem>
+                  <SelectItem value="IRR">ریال (IRR)</SelectItem>
                 </SelectContent>
               </Select>
               {field.errors && <FieldError errors={field.errors.map((message) => ({ message }))} />}
@@ -212,7 +212,7 @@ function ProductForm({ mode, initialProduct, currentUserId, className }: Product
         <FormischField of={form} path={["isActive"]}>
           {(field) => (
             <Field data-invalid={field.errors !== null}>
-              <FieldLabel htmlFor="isActive">Availability</FieldLabel>
+              <FieldLabel htmlFor="isActive">وضعیت نمایش</FieldLabel>
               <Select
                 items={AVAILABILITY_ITEMS}
                 value={field.input ? "active" : "inactive"}
@@ -228,11 +228,11 @@ function ProductForm({ mode, initialProduct, currentUserId, className }: Product
                   className="w-full"
                   aria-invalid={field.errors !== null}
                 >
-                  <SelectValue placeholder="Select availability" />
+                  <SelectValue placeholder="انتخاب وضعیت نمایش" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="active">Active (Visible in shop)</SelectItem>
-                  <SelectItem value="inactive">Inactive (Hidden)</SelectItem>
+                  <SelectItem value="active">فعال (نمایش در فروشگاه)</SelectItem>
+                  <SelectItem value="inactive">غیرفعال (مخفی)</SelectItem>
                 </SelectContent>
               </Select>
               {field.errors && <FieldError errors={field.errors.map((message) => ({ message }))} />}
@@ -243,19 +243,19 @@ function ProductForm({ mode, initialProduct, currentUserId, className }: Product
 
       <Spacer />
 
-      <Flex alignItems="center" justifyBetween="end">
+      <Flex alignItems="center" justifyBetween="end" wrap="wrap" gap="sm">
         <LinkButton href="/admin/products" variant="outline">
-          Cancel
+          انصراف
         </LinkButton>
 
         <Button type="submit" disabled={loading}>
           {loading
             ? isEdit
-              ? "Saving..."
-              : "Creating..."
+              ? "در حال ذخیره..."
+              : "در حال ایجاد..."
             : isEdit
-              ? "Save Changes"
-              : "Create Product"}
+              ? "ذخیره تغییرات"
+              : "ایجاد محصول"}
         </Button>
       </Flex>
     </Form>

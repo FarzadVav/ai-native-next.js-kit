@@ -11,6 +11,20 @@ import { SmsIrError, smsIrService } from "../sms/sms-ir";
 import { account, session, user, verification } from "../db/schema";
 
 const authSystemLogger = createLogger("auth", "system");
+const devOtpStore = new Map<string, string>();
+
+/**
+ * Reads and removes the last generated OTP for a phone number in development mode only.
+ */
+export function consumeDevOtpCode(phoneNumber: string): string | undefined {
+  if (process.env.NODE_ENV !== "development") {
+    return undefined;
+  }
+
+  const code = devOtpStore.get(phoneNumber);
+  devOtpStore.delete(phoneNumber);
+  return code;
+}
 
 const options = {
   database: drizzleAdapter(db, {
@@ -41,6 +55,27 @@ const options = {
         defaultValue: "user",
         input: false,
       },
+      firstName: {
+        type: "string",
+        required: false,
+        input: false,
+      },
+      lastName: {
+        type: "string",
+        required: false,
+        input: false,
+      },
+      nationalCode: {
+        type: "string",
+        required: false,
+        input: false,
+      },
+      isBlocked: {
+        type: "boolean",
+        required: false,
+        defaultValue: false,
+        input: false,
+      },
     },
   },
 
@@ -55,6 +90,10 @@ const options = {
           process.env.NODE_ENV !== "production" ? { otpPreview: code } : undefined,
         );
 
+        if (process.env.NODE_ENV === "development") {
+          devOtpStore.set(phoneNumber, code);
+        }
+
         try {
           const result = await smsIrService.sendVerificationCode(phoneNumber, code);
           otpLogger.info("Verification OTP SMS sent", {
@@ -62,6 +101,7 @@ const options = {
             cost: result.cost,
           });
         } catch (error) {
+          devOtpStore.delete(phoneNumber);
           otpLogger.error("Failed to send verification OTP SMS", error);
 
           if (
@@ -69,12 +109,12 @@ const options = {
             (error.statusCode === 400 || error.apiStatus === 104)
           ) {
             throw new APIError("BAD_REQUEST", {
-              message: "Invalid phone number for SMS verification.",
+              message: "شماره موبایل برای ارسال پیامک تایید معتبر نیست.",
             });
           }
 
           throw new APIError("INTERNAL_SERVER_ERROR", {
-            message: "Could not send the verification code. Please try again later.",
+            message: "امکان ارسال کد تایید وجود نداشت. لطفاً دقایقی دیگر دوباره تلاش کنید.",
           });
         }
       },
@@ -99,6 +139,10 @@ export const auth = betterAuth({
           image: user.image,
           phoneNumber: user.phoneNumber,
           phoneNumberVerified: user.phoneNumberVerified,
+          firstName: user.firstName ?? null,
+          lastName: user.lastName ?? null,
+          nationalCode: user.nationalCode ?? null,
+          isBlocked: Boolean(user.isBlocked),
           role: user.role,
           createdAt: user.createdAt,
           updatedAt: user.updatedAt,

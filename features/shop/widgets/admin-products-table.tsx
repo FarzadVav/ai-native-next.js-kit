@@ -17,7 +17,7 @@ import { formatShopPrice } from "../shop.helpers";
 import { deleteProduct } from "@/features/admin/functions/admin.delete-product.function";
 import type { ProductDTO } from "../shop.types";
 
-const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
+const DATE_FORMATTER = new Intl.DateTimeFormat("fa-IR", {
   year: "numeric",
   month: "short",
   day: "numeric",
@@ -51,7 +51,7 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
           reason: result.message,
         });
         toast.add({
-          title: "Delete failed",
+          title: "حذف ناموفق بود",
           description: result.message,
           type: "error",
         });
@@ -60,7 +60,7 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
 
       log.info("Client delete product succeeded", { productId: productToDelete.id });
       toast.add({
-        title: "Product deleted",
+        title: "محصول حذف شد",
         description: result.message,
         type: "success",
       });
@@ -71,8 +71,8 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
         productId: productToDelete.id,
       });
       toast.add({
-        title: "Something went wrong",
-        description: "Could not delete the product. Please try again.",
+        title: "خطا",
+        description: "امکان حذف محصول وجود نداشت. لطفاً دوباره تلاش کنید.",
         type: "error",
       });
     } finally {
@@ -82,33 +82,31 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
 
   return (
     <Flex direction="col" gap="md" alignItems="stretch">
-      <Flex alignItems="center" justifyBetween="space-between" wrap="wrap">
+      <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="md">
         <Flex direction="col" gap="sm">
-          <Text variant="title">Products</Text>
-          <Text variant="sub-text">
-            {products.length} {products.length === 1 ? "product" : "products"} configured
-          </Text>
+          <Text variant="title">محصولات</Text>
+          <Text variant="sub-text">{products.length} محصول ثبت‌شده</Text>
         </Flex>
 
-        <LinkButton href="/admin/products/new">Add Product</LinkButton>
+        <LinkButton href="/admin/products/new">افزودن محصول</LinkButton>
       </Flex>
 
       <Card className="w-full py-0">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Title</TableHead>
-              <TableHead>Price</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Created</TableHead>
-              <TableHead className="text-end">Actions</TableHead>
+              <TableHead>عنوان</TableHead>
+              <TableHead>قیمت</TableHead>
+              <TableHead>وضعیت</TableHead>
+              <TableHead>تاریخ ایجاد</TableHead>
+              <TableHead className="text-end">عملیات</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {products.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={5} className="text-muted-foreground py-8 text-center">
-                  No products found.
+                  محصولی یافت نشد.
                 </TableCell>
               </TableRow>
             ) : (
@@ -136,7 +134,7 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
                           : "bg-muted text-muted-foreground border-border"
                       }
                     >
-                      {item.isActive ? "Active" : "Inactive"}
+                      {item.isActive ? "فعال" : "غیرفعال"}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-muted-foreground">
@@ -149,7 +147,7 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
                         variant="outline"
                         size="sm"
                       >
-                        Edit
+                        ویرایش
                       </LinkButton>
                       <Button
                         type="button"
@@ -158,7 +156,7 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
                         disabled={loading}
                         onClick={() => setProductToDelete(item)}
                       >
-                        Delete
+                        حذف
                       </Button>
                     </Flex>
                   </TableCell>
@@ -176,14 +174,14 @@ function AdminProductsTable({ products, currentUserId }: AdminProductsTableProps
             setProductToDelete(null);
           }
         }}
-        title="Delete product?"
+        title="محصول حذف شود؟"
         description={
           productToDelete
-            ? `Are you sure you want to delete "${productToDelete.title}"? Existing orders will retain their product title and price snapshot.`
+            ? `آیا از حذف «${productToDelete.title}» مطمئن هستید؟ سفارش‌های قبلی عنوان و قیمت ثبت‌شده خود را حفظ خواهند کرد.`
             : ""
         }
-        confirmLabel="Delete"
-        pendingLabel="Deleting..."
+        confirmLabel="حذف"
+        pendingLabel="در حال حذف..."
         confirmVariant="destructive"
         loading={loading}
         onConfirm={handleConfirmDelete}

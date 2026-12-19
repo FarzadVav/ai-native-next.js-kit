@@ -387,7 +387,7 @@ export class SmsIrService implements ISmsIrService {
   private getApiKey(): string {
     const apiKey = process.env.SMS_IR_API_KEY?.trim();
     if (!apiKey) {
-      throw new SmsIrError("SMS_IR_API_KEY environment variable is not configured", {
+      throw new SmsIrError("کلید سرویس پیامک (SMS_IR_API_KEY) پیکربندی نشده است.", {
         statusCode: 500,
       });
     }
@@ -462,7 +462,7 @@ export class SmsIrService implements ISmsIrService {
       });
     } catch (error) {
       log.error("SMS.ir network request failed", error, { method, path });
-      throw new SmsIrError("Failed to connect to SMS.ir service", { statusCode: 502 });
+      throw new SmsIrError("برقراری ارتباط با سرویس پیامک ناموفق بود.", { statusCode: 502 });
     }
 
     const rawText = await response.text();
@@ -479,7 +479,7 @@ export class SmsIrService implements ISmsIrService {
     if (!response.ok || !payload || payload.status !== 1) {
       const apiStatus = payload?.status;
       const apiMessage = payload?.message ?? (rawText || response.statusText);
-      const error = new SmsIrError(`SMS.ir API request failed: ${apiMessage}`, {
+      const error = new SmsIrError(`خطا در سرویس پیامک: ${apiMessage}`, {
         statusCode: response.status,
         apiStatus,
         apiMessage,

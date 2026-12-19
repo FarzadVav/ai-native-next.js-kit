@@ -15,12 +15,12 @@ export async function getAdminProducts(): Promise<ServerFunctionResult<ProductDT
     const products = await shopRepository.adminListProducts();
     return {
       success: true,
-      message: "Products retrieved successfully",
+      message: "محصولات با موفقیت دریافت شد",
       data: products,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getShopActionErrorMessage(error, "Could not load products");
+    const message = getShopActionErrorMessage(error, "امکان بارگذاری محصولات وجود نداشت");
     log.error("Admin get products action failed", error);
     return {
       success: false,

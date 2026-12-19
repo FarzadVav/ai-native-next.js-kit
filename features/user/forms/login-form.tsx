@@ -63,7 +63,7 @@ function LoginForm({ onSuccess }: LoginFormProps) {
       if (!result.success) {
         log.warn("Client OTP request failed", { reason: result.message });
         toast.add({
-          title: "Something went wrong",
+          title: "خطا در ارسال کد",
           description: result.message,
           type: "error",
         });
@@ -76,15 +76,18 @@ function LoginForm({ onSuccess }: LoginFormProps) {
       setStep(2);
 
       toast.add({
-        title: "Code sent",
-        description: result.message,
+        title: "کد تایید ارسال شد",
+        description: result.data?.devOtpCode
+          ? `${result.message} — کد تایید: ${result.data.devOtpCode}`
+          : result.message,
         type: "success",
+        ...(result.data?.devOtpCode ? { timeout: 10000 } : {}),
       });
     } catch (error) {
       log.error("Client OTP request threw an unexpected error", error);
       toast.add({
-        title: "Something went wrong",
-        description: "Could not send the verification code.",
+        title: "خطا در ارسال کد",
+        description: "امکان ارسال کد تایید وجود نداشت.",
         type: "error",
       });
     } finally {
@@ -103,7 +106,7 @@ function LoginForm({ onSuccess }: LoginFormProps) {
       if (!result.success) {
         log.warn("Client login failed", { reason: result.message });
         toast.add({
-          title: "Login failed",
+          title: "ورود ناموفق بود",
           description: result.message,
           type: "error",
         });
@@ -112,7 +115,7 @@ function LoginForm({ onSuccess }: LoginFormProps) {
 
       log.info("Client login succeeded");
       toast.add({
-        title: "Login successful",
+        title: "ورود موفق",
         description: result.message,
         type: "success",
       });
@@ -125,8 +128,8 @@ function LoginForm({ onSuccess }: LoginFormProps) {
     } catch (error) {
       log.error("Client login threw an unexpected error", error);
       toast.add({
-        title: "Something went wrong",
-        description: "Could not verify the code.",
+        title: "خطا در تایید کد",
+        description: "امکان تایید کد وجود نداشت.",
         type: "error",
       });
     } finally {
@@ -145,7 +148,7 @@ function LoginForm({ onSuccess }: LoginFormProps) {
       <FormischField of={phoneForm} path={["phoneNumber"]}>
         {(field) => (
           <Field data-invalid={field.errors !== null}>
-            <FieldLabel htmlFor="phonenumber">Phone number</FieldLabel>
+            <FieldLabel htmlFor="phonenumber">شماره موبایل</FieldLabel>
 
             <Input
               type="tel"
@@ -174,21 +177,21 @@ function LoginForm({ onSuccess }: LoginFormProps) {
         <DialogClose
           render={
             <Button type="button" variant="outline">
-              Cancel
+              انصراف
             </Button>
           }
         />
 
         <Button type="submit" disabled={loading}>
-          {loading ? "Sending..." : "Get Code"}
+          {loading ? "در حال ارسال..." : "دریافت کد"}
         </Button>
       </DialogFooter>
     </Form>
   ) : (
     <Form of={otpForm} onSubmit={handleOTPSubmit}>
       <Flex direction="col" gap={"sm"}>
-        <Text>Enter the code we sent</Text>
-        <Text variant="sub-text">We sent a code to {phoneNumber}</Text>
+        <Text>کد تایید ارسال‌شده را وارد کنید</Text>
+        <Text variant="sub-text">کد تایید به شماره {phoneNumber} ارسال شد</Text>
       </Flex>
 
       <Spacer />
@@ -196,7 +199,7 @@ function LoginForm({ onSuccess }: LoginFormProps) {
       <FormischField of={otpForm} path={["code"]}>
         {(field) => (
           <Field data-invalid={field.errors !== null}>
-            <FieldLabel htmlFor="otp">Verification code</FieldLabel>
+            <FieldLabel htmlFor="otp">کد تایید</FieldLabel>
 
             <InputOTP
               id="otp"
@@ -240,11 +243,11 @@ function LoginForm({ onSuccess }: LoginFormProps) {
 
       <DialogFooter>
         <Button type="button" variant="outline" onClick={handleChangeNumber} disabled={loading}>
-          Change Number
+          تغییر شماره
         </Button>
 
         <Button type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
+          {loading ? "در حال ورود..." : "ورود"}
         </Button>
       </DialogFooter>
     </Form>

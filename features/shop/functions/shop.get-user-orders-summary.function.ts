@@ -15,12 +15,12 @@ export async function getUserOrdersSummary(): Promise<ServerFunctionResult<UserO
     const summary = await shopRepository.getUserOrdersSummary();
     return {
       success: true,
-      message: "Orders summary retrieved successfully",
+      message: "خلاصه سفارش‌ها با موفقیت دریافت شد",
       data: summary,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getShopActionErrorMessage(error, "Could not load your orders summary");
+    const message = getShopActionErrorMessage(error, "امکان بارگذاری خلاصه سفارش‌ها وجود نداشت");
     log.error("Get user orders summary action failed", error);
     return {
       success: false,

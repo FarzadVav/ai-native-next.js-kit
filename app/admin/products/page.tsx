@@ -20,16 +20,16 @@ function AdminProductsPage() {
             <Container withPadding withSpacing="y" width="tablet">
               <Flex direction="col" gap="sm">
                 <Text variant="heading" render="h1">
-                  Products Management
+                  مدیریت محصولات
                 </Text>
-                <Text variant="sub-text">Manage catalog items, pricing, and availability</Text>
+                <Text variant="sub-text">مدیریت اقلام فروشگاه، قیمت‌گذاری و وضعیت نمایش</Text>
               </Flex>
 
               <Suspense
                 fallback={
                   <Card>
                     <CardContent>
-                      <Text variant="sub-text">Loading products...</Text>
+                      <Text variant="sub-text">در حال بارگذاری محصولات...</Text>
                     </CardContent>
                   </Card>
                 }

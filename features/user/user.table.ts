@@ -18,6 +18,12 @@ export const user = pgTable("user", {
   phoneNumber: text("phone_number").unique(),
   phoneNumberVerified: boolean("phone_number_verified").default(false).notNull(),
 
+  // Profile, KYC (AML) & Moderation fields
+  firstName: varchar("first_name", { length: 120 }),
+  lastName: varchar("last_name", { length: 120 }),
+  nationalCode: varchar("national_code", { length: 10 }),
+  isBlocked: boolean("is_blocked").default(false).notNull(),
+
   // Role
   role: userRoleEnum().notNull().default("user"),
 

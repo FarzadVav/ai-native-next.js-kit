@@ -3,30 +3,46 @@ import * as v from "valibot";
 export const SupportTicketIdSchema = v.pipe(
   v.string(),
   v.trim(),
-  v.minLength(1, "Ticket ID is required."),
+  v.minLength(1, "شناسه تیکت الزامی است."),
 );
 
 export const CreateSupportTicketSchema = v.object({
   title: v.pipe(
     v.string(),
     v.trim(),
-    v.minLength(3, "Title must be at least 3 characters."),
-    v.maxLength(255, "Title must be 255 characters or fewer."),
+    v.minLength(3, "عنوان باید حداقل ۳ کاراکتر باشد."),
+    v.maxLength(255, "عنوان نباید بیشتر از ۲۵۵ کاراکتر باشد."),
   ),
   description: v.pipe(
     v.string(),
     v.trim(),
-    v.minLength(10, "Description must be at least 10 characters."),
-    v.maxLength(4000, "Description must be 4000 characters or fewer."),
+    v.minLength(10, "توضیحات باید حداقل ۱۰ کاراکتر باشد."),
+    v.maxLength(4000, "توضیحات نباید بیشتر از ۴۰۰۰ کاراکتر باشد."),
   ),
+  orderId: v.optional(v.nullable(v.pipe(v.string(), v.trim()))),
+  paymentId: v.optional(v.nullable(v.pipe(v.string(), v.trim()))),
+});
+
+export const SupportMessageFormSchema = v.object({
+  body: v.pipe(
+    v.string("متن پیام الزامی است."),
+    v.trim(),
+    v.minLength(1, "متن پیام را وارد کنید."),
+    v.maxLength(4000, "پیام نباید بیشتر از ۴۰۰۰ کاراکتر باشد."),
+  ),
+});
+
+export const SendSupportMessageSchema = v.object({
+  ticketId: SupportTicketIdSchema,
+  body: SupportMessageFormSchema.entries.body,
 });
 
 export const AnswerSupportTicketFormSchema = v.object({
   answer: v.pipe(
     v.string(),
     v.trim(),
-    v.minLength(1, "Enter an answer."),
-    v.maxLength(4000, "Answer must be 4000 characters or fewer."),
+    v.minLength(1, "متن پاسخ را وارد کنید."),
+    v.maxLength(4000, "پاسخ نباید بیشتر از ۴۰۰۰ کاراکتر باشد."),
   ),
 });
 

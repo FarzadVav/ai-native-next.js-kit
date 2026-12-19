@@ -20,16 +20,18 @@ function AdminUsersPage() {
             <Container withPadding withSpacing="y" width="tablet">
               <Flex direction="col" gap="sm">
                 <Text variant="heading" render="h1">
-                  Users Management
+                  مدیریت مشتریان و کاربران
                 </Text>
-                <Text variant="sub-text">View, create, update, and manage user roles</Text>
+                <Text variant="sub-text">
+                  مشاهده، ایجاد، ویرایش اطلاعات، مسدودسازی مشتری و مدیریت نقش کاربران
+                </Text>
               </Flex>
 
               <Suspense
                 fallback={
                   <Card>
                     <CardContent>
-                      <Text variant="sub-text">Loading users...</Text>
+                      <Text variant="sub-text">در حال بارگذاری کاربران...</Text>
                     </CardContent>
                   </Card>
                 }

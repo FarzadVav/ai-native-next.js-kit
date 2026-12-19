@@ -17,10 +17,10 @@ function LoginButton({ children, ...p }: ButtonProps) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button {...p}>{children || "Login"}</Button>} />
+      <DialogTrigger render={<Button {...p}>{children || "ورود"}</Button>} />
       <DialogContent className={""}>
         <DialogHeader>
-          <DialogTitle>Login</DialogTitle>
+          <DialogTitle>ورود به حساب کاربری</DialogTitle>
         </DialogHeader>
 
         <LoginForm onSuccess={() => setOpen(false)} />

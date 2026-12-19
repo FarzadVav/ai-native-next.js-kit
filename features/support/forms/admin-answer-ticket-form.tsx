@@ -56,7 +56,7 @@ function AdminAnswerTicketForm({
           reason: result.message,
         });
         toast.add({
-          title: "Could not send answer",
+          title: "امکان ارسال پاسخ وجود نداشت",
           description: result.message,
           type: "error",
         });
@@ -65,7 +65,7 @@ function AdminAnswerTicketForm({
 
       log.info("Admin answer ticket form submission succeeded", { ticketId: ticket.id });
       toast.add({
-        title: hasExistingAnswer ? "Answer updated" : "Answer sent",
+        title: hasExistingAnswer ? "پاسخ به‌روزرسانی شد" : "پاسخ ارسال شد",
         description: result.message,
         type: "success",
       });
@@ -77,8 +77,8 @@ function AdminAnswerTicketForm({
         ticketId: ticket.id,
       });
       toast.add({
-        title: "Something went wrong",
-        description: "Could not send the answer. Please try again.",
+        title: "خطا",
+        description: "امکان ارسال پاسخ وجود نداشت. لطفاً دوباره تلاش کنید.",
         type: "error",
       });
     } finally {
@@ -92,11 +92,11 @@ function AdminAnswerTicketForm({
         <FormischField of={form} path={["answer"]}>
           {(field) => (
             <Field data-invalid={field.errors !== null}>
-              <FieldLabel htmlFor="answer">Admin Answer</FieldLabel>
+              <FieldLabel htmlFor="answer">پاسخ مدیر</FieldLabel>
               <Textarea
                 id="answer"
                 rows={4}
-                placeholder="Write your response to the user..."
+                placeholder="پاسخ خود را برای کاربر بنویسید..."
                 disabled={loading}
                 value={field.input ?? ""}
                 aria-invalid={field.errors !== null}
@@ -112,13 +112,13 @@ function AdminAnswerTicketForm({
 
       <Spacer />
 
-      <Flex alignItems="center" justifyBetween="end">
+      <Flex alignItems="center" justifyBetween="end" wrap="wrap" gap="sm">
         <Button type="button" variant="outline" disabled={loading} onClick={onCancel}>
-          Cancel
+          انصراف
         </Button>
 
         <Button type="submit" disabled={loading}>
-          {loading ? "Sending..." : hasExistingAnswer ? "Update Answer" : "Send Answer"}
+          {loading ? "در حال ارسال..." : hasExistingAnswer ? "به‌روزرسانی پاسخ" : "ارسال پاسخ"}
         </Button>
       </Flex>
     </Form>

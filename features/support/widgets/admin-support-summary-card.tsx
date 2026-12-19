@@ -12,7 +12,7 @@ async function AdminSupportSummaryCard() {
     return (
       <Card className="justify-between">
         <CardHeader>
-          <Text variant="title">Support</Text>
+          <Text variant="title">پشتیبانی</Text>
           <Text variant="sub-text">{result.message}</Text>
         </CardHeader>
       </Card>
@@ -25,13 +25,11 @@ async function AdminSupportSummaryCard() {
     <Card className="justify-between">
       <CardHeader>
         <Flex direction="col" gap="sm">
-          <Text variant="sub-text">Support Tickets</Text>
+          <Text variant="sub-text">تیکت‌های پشتیبانی</Text>
           <Text variant="heading" render="h2">
             {totalTickets}
           </Text>
-          <Text variant="sub-text">
-            {openTickets} {openTickets === 1 ? "ticket" : "tickets"} awaiting answer
-          </Text>
+          <Text variant="sub-text">{openTickets} تیکت در انتظار پاسخ</Text>
         </Flex>
       </CardHeader>
 
@@ -40,11 +38,11 @@ async function AdminSupportSummaryCard() {
       <CardContent>
         <Flex direction="col" gap="sm" alignItems="stretch">
           <Flex alignItems="center" justifyBetween="space-between">
-            <Text variant="sub-text">Open</Text>
+            <Text variant="sub-text">باز</Text>
             <Text>{openTickets}</Text>
           </Flex>
           <Flex alignItems="center" justifyBetween="space-between">
-            <Text variant="sub-text">Answered</Text>
+            <Text variant="sub-text">پاسخ‌داده‌شده</Text>
             <Text>{answeredTickets}</Text>
           </Flex>
         </Flex>
@@ -52,7 +50,7 @@ async function AdminSupportSummaryCard() {
 
       <CardFooter className="gap-space-md flex-wrap justify-between">
         <LinkButton href="/admin/support" variant="outline">
-          Manage Support
+          مدیریت پشتیبانی
         </LinkButton>
       </CardFooter>
     </Card>

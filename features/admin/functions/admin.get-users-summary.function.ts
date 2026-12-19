@@ -17,12 +17,12 @@ export async function getUsersSummary(): Promise<ServerFunctionResult<AdminUsers
     log.debug("Fetched admin users summary", summary);
     return {
       success: true,
-      message: "Users summary retrieved successfully",
+      message: "خلاصه کاربران با موفقیت دریافت شد",
       data: summary,
     };
   } catch (error) {
     unstable_rethrow(error);
-    const message = getAdminActionErrorMessage(error, "Could not retrieve users summary");
+    const message = getAdminActionErrorMessage(error, "امکان دریافت خلاصه کاربران وجود نداشت");
     log.error("Failed to fetch admin users summary", error);
     return {
       success: false,
