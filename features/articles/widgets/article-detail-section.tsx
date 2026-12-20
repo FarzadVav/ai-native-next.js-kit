@@ -6,6 +6,7 @@ import Flex from "@/shared/ui/flex";
 import Grid from "@/shared/ui/grid";
 import Text from "@/shared/ui/text";
 import Spacer from "@/shared/ui/spacer";
+import Container from "@/shared/ui/container";
 import { Badge } from "@/shared/ui/badge";
 import LinkButton from "@/shared/ui/link-button";
 import { Separator } from "@/shared/ui/separator";
@@ -103,7 +104,7 @@ async function ArticleDetailSection({ params }: ArticleDetailSectionProps) {
         <Separator />
 
         <CardContent className="py-space-lg">
-          <div className="article-prose" dangerouslySetInnerHTML={{ __html: safeHtml }} />
+          <Container className="article-prose" dangerouslySetInnerHTML={{ __html: safeHtml }} />
         </CardContent>
       </Card>
 

@@ -27,10 +27,9 @@ const containerVariants = cva("", {
   },
 });
 
-type ContainerProps = Omit<ComponentProps<"div">, "className" | "style"> &
-  VariantProps<typeof containerVariants>;
+type ContainerProps = ComponentProps<"div"> & VariantProps<typeof containerVariants>;
 
-function Container({ width, withPadding, withSpacing, ...p }: ContainerProps) {
+function Container({ width, withPadding, withSpacing, className, ...p }: ContainerProps) {
   return (
     <div
       className={cn(
@@ -39,7 +38,9 @@ function Container({ width, withPadding, withSpacing, ...p }: ContainerProps) {
           withPadding,
           withSpacing,
         }),
+        "w-full",
         width !== "auto" && "mx-auto",
+        className,
       )}
       {...p}
     />

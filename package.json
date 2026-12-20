@@ -13,8 +13,8 @@
     "db:push": "drizzle-kit push",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx services/db/seed.ts",
     "db:seed-admin": "tsx services/db/seed-admin.ts",
-    "db:seed-shop": "tsx services/db/seed-shop.ts",
     "prepare": "husky"
   },
   "dependencies": {

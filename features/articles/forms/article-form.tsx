@@ -9,6 +9,7 @@ import Text from "@/shared/ui/text";
 import Flex from "@/shared/ui/flex";
 import Grid from "@/shared/ui/grid";
 import Spacer from "@/shared/ui/spacer";
+import Container from "@/shared/ui/container";
 import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
@@ -303,7 +304,7 @@ function ArticleForm({ mode, initialArticle, currentUserId }: ArticleFormProps) 
             <Field data-invalid={field.errors !== null}>
               <FieldLabel htmlFor="article-image-url">تصویر شاخص مقاله</FieldLabel>
               <Flex alignItems="center" gap="sm" wrap="wrap">
-                <div className="mobile:min-w-60 mobile:flex-1 w-full min-w-0">
+                <Container className="mobile:min-w-60 mobile:flex-1 w-full min-w-0">
                   <Input
                     id="article-image-url"
                     type="text"
@@ -316,7 +317,7 @@ function ArticleForm({ mode, initialArticle, currentUserId }: ArticleFormProps) 
                     onBlur={field.props.onBlur}
                     name={field.props.name}
                   />
-                </div>
+                </Container>
                 <Button
                   type="button"
                   variant="outline"
@@ -357,14 +358,14 @@ function ArticleForm({ mode, initialArticle, currentUserId }: ArticleFormProps) 
                 نمایید.
               </FieldDescription>
               {field.input ? (
-                <div className="border-border bg-card relative mt-2 h-48 w-full max-w-md overflow-hidden rounded-lg border">
+                <Container className="border-border bg-card relative mt-2 h-48 w-full max-w-md overflow-hidden rounded-lg border">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={field.input}
                     alt="پیش‌نمایش تصویر شاخص"
                     className="h-full w-full object-cover"
                   />
-                </div>
+                </Container>
               ) : null}
               {field.errors && <FieldError errors={field.errors.map((message) => ({ message }))} />}
             </Field>

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { SearchIcon, XIcon } from "lucide-react";
 
 import Flex from "@/shared/ui/flex";
+import Container from "@/shared/ui/container";
 import { Input } from "@/shared/ui/input";
 import { Button } from "@/shared/ui/button";
 import { Card, CardContent } from "@/shared/ui/card";
@@ -75,7 +76,7 @@ function ArticlesSearchBar({
       <CardContent>
         <form onSubmit={handleSubmit}>
           <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="md">
-            <div className="mobile:min-w-60 mobile:flex-1 relative w-full min-w-0">
+            <Container className="mobile:min-w-60 mobile:flex-1 relative w-full min-w-0">
               <SearchIcon
                 className="text-muted-foreground pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2"
                 aria-hidden="true"
@@ -89,9 +90,9 @@ function ArticlesSearchBar({
                 disabled={isPending}
                 aria-label="جستجوی مقالات"
               />
-            </div>
+            </Container>
 
-            <div className="gap-space-sm mobile:w-auto flex w-full flex-wrap items-center">
+            <Flex alignItems="center" wrap="wrap" gap="sm" className="mobile:w-auto w-full">
               {categories.length > 0 ? (
                 <Select
                   items={categoryItems}
@@ -163,7 +164,7 @@ function ArticlesSearchBar({
                   پاک کردن
                 </Button>
               ) : null}
-            </div>
+            </Flex>
           </Flex>
         </form>
       </CardContent>

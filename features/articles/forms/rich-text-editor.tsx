@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 
 import Flex from "@/shared/ui/flex";
+import Container from "@/shared/ui/container";
 import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
@@ -212,15 +213,15 @@ function RichTextEditor({ value, onChange, disabled = false }: RichTextEditorPro
 
   if (!editor) {
     return (
-      <div className="border-input bg-background/40 min-h-80 rounded-lg border p-4 text-sm">
+      <Container className="border-input bg-background/40 min-h-80 rounded-lg border p-4 text-sm">
         در حال آماده‌سازی ویرایشگر...
-      </div>
+      </Container>
     );
   }
 
   return (
-    <div className="border-input bg-background/40 overflow-hidden rounded-lg border">
-      <div className="bg-card/80 border-border p-space-sm border-b">
+    <Container className="border-input bg-background/40 overflow-hidden rounded-lg border">
+      <Container className="bg-card/80 border-border p-space-sm border-b">
         <Flex alignItems="center" gap="sm" wrap="wrap">
           <ToolbarButton
             label="درشت (Bold)"
@@ -394,7 +395,7 @@ function RichTextEditor({ value, onChange, disabled = false }: RichTextEditorPro
             <Redo2Icon className="size-4" />
           </ToolbarButton>
         </Flex>
-      </div>
+      </Container>
 
       <EditorContent editor={editor} />
 
@@ -425,7 +426,7 @@ function RichTextEditor({ value, onChange, disabled = false }: RichTextEditorPro
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </Container>
   );
 }
 

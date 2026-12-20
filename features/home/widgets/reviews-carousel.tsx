@@ -43,36 +43,41 @@ function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
             <Card className="h-full justify-between">
               <CardHeader>
                 <Flex alignItems="center" justifyBetween="space-between" gap="sm">
-                  <div className="gap-space-sm flex min-w-0 items-center">
-                    <div className="bg-primary/15 border-primary/30 text-primary flex size-10 shrink-0 items-center justify-center rounded-full border text-sm font-bold">
+                  <Flex alignItems="center" gap="sm" className="min-w-0">
+                    <Flex
+                      alignItems="center"
+                      justifyBetween="center"
+                      gap="none"
+                      className="bg-primary/15 border-primary/30 text-primary size-10 shrink-0 rounded-full border text-sm font-bold"
+                    >
                       {review.authorName.charAt(0)}
-                    </div>
-                    <div className="min-w-0">
-                      <Flex direction="col" gap="none">
-                        <Flex alignItems="center" gap="sm" wrap="wrap">
-                          <Text variant="title">{review.authorName}</Text>
-                          <CheckCircle2Icon
-                            className="text-primary size-4 shrink-0"
-                            aria-hidden="true"
-                          />
-                        </Flex>
-                        {review.telegramHandle ? (
-                          <Text variant="sub-text" dir="ltr" inline>
-                            {review.telegramHandle}
-                          </Text>
-                        ) : (
-                          <Text variant="sub-text" inline>
-                            خریدار تاییدشده
-                          </Text>
-                        )}
+                    </Flex>
+                    <Flex direction="col" gap="none" className="min-w-0">
+                      <Flex alignItems="center" gap="sm" wrap="wrap">
+                        <Text variant="title">{review.authorName}</Text>
+                        <CheckCircle2Icon
+                          className="text-primary size-4 shrink-0"
+                          aria-hidden="true"
+                        />
                       </Flex>
-                    </div>
-                  </div>
+                      {review.telegramHandle ? (
+                        <Text variant="sub-text" dir="ltr" inline>
+                          {review.telegramHandle}
+                        </Text>
+                      ) : (
+                        <Text variant="sub-text" inline>
+                          خریدار تاییدشده
+                        </Text>
+                      )}
+                    </Flex>
+                  </Flex>
                 </Flex>
 
                 <Flex alignItems="center" gap="sm" wrap="wrap">
-                  <div
-                    className="flex items-center gap-0.5"
+                  <Flex
+                    alignItems="center"
+                    gap="none"
+                    className="gap-0.5"
                     aria-label={`امتیاز ${review.rating} از ۵`}
                   >
                     {Array.from({ length: review.rating }).map((_, starIndex) => (
@@ -82,7 +87,7 @@ function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
                         aria-hidden="true"
                       />
                     ))}
-                  </div>
+                  </Flex>
                   {review.purchasedStars ? (
                     <Badge variant="outline">
                       خریدار {NUMBER_FORMATTER.format(review.purchasedStars)} استارز

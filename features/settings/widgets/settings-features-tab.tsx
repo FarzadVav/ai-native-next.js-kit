@@ -128,9 +128,14 @@ function SettingsFeaturesTab({ features, currentUserId }: SettingsFeaturesTabPro
                 <TableRow key={item.id}>
                   <TableCell className="font-medium">
                     <Flex alignItems="center" gap="sm">
-                      <div className="bg-background/80 border-border flex size-9 shrink-0 items-center justify-center rounded-lg border">
+                      <Flex
+                        alignItems="center"
+                        justifyBetween="center"
+                        gap="none"
+                        className="bg-background/80 border-border size-9 shrink-0 rounded-lg border"
+                      >
                         <FeatureIcon icon={item.icon} className="text-primary size-4" />
-                      </div>
+                      </Flex>
                       <Flex direction="col" gap="none">
                         <Text>{item.title}</Text>
                         {item.badge ? <Text variant="sub-text">{item.badge}</Text> : null}

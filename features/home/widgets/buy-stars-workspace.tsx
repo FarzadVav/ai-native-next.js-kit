@@ -5,6 +5,7 @@ import { CheckIcon, ShieldCheckIcon, SparklesIcon } from "lucide-react";
 import Flex from "@/shared/ui/flex";
 import Grid from "@/shared/ui/grid";
 import Text from "@/shared/ui/text";
+import Container from "@/shared/ui/container";
 import { Badge } from "@/shared/ui/badge";
 import BuyStarsForm from "../forms/buy-stars-form";
 import { STAR_PRICE_IRT } from "../home.data";
@@ -77,7 +78,7 @@ function BuyStarsWorkspace({
         </Flex>
       </Flex>
 
-      <div className="bg-card/95 mobile:rounded-[28px] mobile:p-space-lg tablet:p-8 w-full min-w-0 rounded-[22px] border border-white/15 p-4 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+      <Container className="bg-card/95 mobile:rounded-[28px] mobile:p-space-lg tablet:p-8 min-w-0 rounded-[22px] border border-white/15 p-4 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.65)] backdrop-blur-xl">
         <BuyStarsForm
           userId={userId}
           isAuthenticated={isAuthenticated}
@@ -85,7 +86,7 @@ function BuyStarsWorkspace({
           activeOrder={activeOrder}
           initialUnitPriceIrt={initialUnitPriceIrt}
         />
-      </div>
+      </Container>
     </Grid>
   );
 }

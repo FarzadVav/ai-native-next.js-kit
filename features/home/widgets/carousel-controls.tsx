@@ -54,7 +54,7 @@ function CarouselFooterBar({ prevLabel, nextLabel }: CarouselFooterBarProps) {
       </Flex>
 
       {snapCount > 1 ? (
-        <div className="flex items-center gap-1.5" role="tablist" aria-label="صفحات اسلایدر">
+        <Flex alignItems="center" gap="sm" role="tablist" aria-label="صفحات اسلایدر">
           {Array.from({ length: snapCount }).map((_, index) => {
             const isActive = index === selectedIndex;
             return (
@@ -73,7 +73,7 @@ function CarouselFooterBar({ prevLabel, nextLabel }: CarouselFooterBarProps) {
               />
             );
           })}
-        </div>
+        </Flex>
       ) : null}
     </Flex>
   );

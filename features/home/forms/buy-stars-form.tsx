@@ -27,6 +27,7 @@ import {
 import Flex from "@/shared/ui/flex";
 import Text from "@/shared/ui/text";
 import Spacer from "@/shared/ui/spacer";
+import Container from "@/shared/ui/container";
 import { Input } from "@/shared/ui/input";
 import { Badge } from "@/shared/ui/badge";
 import { toast } from "@/shared/ui/toast";
@@ -492,7 +493,7 @@ function BuyStarsForm({
               {(field) => (
                 <Field data-invalid={field.errors !== null}>
                   <FieldLabel htmlFor="starsAmount">مقدار استارز مورد نیاز</FieldLabel>
-                  <div dir="ltr" className="relative">
+                  <Container dir="ltr" className="relative">
                     <Input
                       id="starsAmount"
                       name={field.props.name}
@@ -513,10 +514,13 @@ function BuyStarsForm({
                         setPreviewStars(parsed);
                       }}
                     />
-                    <span className="text-secondary pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-xs font-semibold">
+                    <Text
+                      inline
+                      className="text-secondary pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-xs font-semibold"
+                    >
                       استارز
-                    </span>
-                  </div>
+                    </Text>
+                  </Container>
                   <FieldDescription>حداقل ۵۰ و حداکثر ۱۰۰,۰۰۰ استارز در هر سفارش</FieldDescription>
                   {field.errors && (
                     <FieldError errors={field.errors.map((message) => ({ message }))} />
@@ -529,7 +533,7 @@ function BuyStarsForm({
               {(field) => (
                 <Field data-invalid={field.errors !== null}>
                   <FieldLabel htmlFor="telegramUsername">آیدی تلگرام مقصد</FieldLabel>
-                  <div dir="ltr" className="relative">
+                  <Container dir="ltr" className="relative">
                     <Input
                       id="telegramUsername"
                       type="text"
@@ -548,7 +552,7 @@ function BuyStarsForm({
                       className="text-muted-foreground pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2"
                       aria-hidden="true"
                     />
-                  </div>
+                  </Container>
                   <FieldDescription>
                     بدون نیاز به رمز عبور؛ در مرحله بعد نام حساب تلگرام با MTProto استعلام می‌شود.
                   </FieldDescription>
@@ -559,7 +563,12 @@ function BuyStarsForm({
               )}
             </FormischField>
 
-            <div className="bg-background/70 border-border/80 gap-space-sm mobile:flex-row mobile:items-center mobile:px-space-lg flex w-full flex-col flex-wrap items-start justify-between rounded-2xl border px-4 py-3">
+            <Flex
+              direction="col"
+              wrap="wrap"
+              gap="sm"
+              className="bg-background/70 border-border/80 mobile:flex-row mobile:items-center mobile:px-space-lg w-full items-start justify-between rounded-2xl border px-4 py-3"
+            >
               <Flex direction="col" gap="none">
                 <Text variant="sub-text">مبلغ تقریبی با نرخ لحظه‌ای دلار</Text>
                 <Text variant="title">{PRICE_FORMATTER.format(estimatedPriceIrt)} تومان</Text>
@@ -567,7 +576,7 @@ function BuyStarsForm({
               <Text variant="sub-text" inline>
                 هر استارز {PRICE_FORMATTER.format(initialUnitPriceIrt)} تومان
               </Text>
-            </div>
+            </Flex>
 
             {estimatedRequiresKyc ? (
               <Alert variant="warning">
@@ -614,9 +623,9 @@ function BuyStarsForm({
             </Button>
           </Flex>
 
-          <div className="bg-background/75 border-border/80 p-space-md rounded-2xl border">
+          <Container className="bg-background/75 border-border/80 p-space-md rounded-2xl border">
             <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="md">
-              <div className="gap-space-md flex min-w-0 items-center">
+              <Flex alignItems="center" gap="md" className="min-w-0">
                 {prepared.telegramAccount.photoDataUrl ? (
                   <Image
                     src={prepared.telegramAccount.photoDataUrl}
@@ -627,49 +636,52 @@ function BuyStarsForm({
                     className="border-primary/40 size-12 shrink-0 rounded-full border object-cover"
                   />
                 ) : (
-                  <div className="bg-primary/20 text-primary border-primary/30 flex size-12 shrink-0 items-center justify-center rounded-full border text-sm font-bold">
+                  <Flex
+                    alignItems="center"
+                    justifyBetween="center"
+                    gap="none"
+                    className="bg-primary/20 text-primary border-primary/30 size-12 shrink-0 rounded-full border text-sm font-bold"
+                  >
                     {getAccountInitials(
                       prepared.telegramAccount.fullName,
                       prepared.telegramAccount.username,
                     )}
-                  </div>
+                  </Flex>
                 )}
 
-                <div className="min-w-0 break-words">
-                  <Flex direction="col" gap="none">
-                    <Flex alignItems="center" gap="sm" wrap="wrap">
-                      <Text variant="title">{prepared.telegramAccount.fullName}</Text>
-                      {prepared.telegramAccount.isVerified ? (
-                        <Badge variant="default">
-                          <BadgeCheckIcon className="size-3" aria-hidden="true" />
-                          تاییدشده
-                        </Badge>
-                      ) : null}
-                      {prepared.telegramAccount.isPremium ? (
-                        <Badge variant="secondary">
-                          <CrownIcon className="size-3" aria-hidden="true" />
-                          پرمیوم
-                        </Badge>
-                      ) : null}
-                      {prepared.telegramAccount.isBot ? (
-                        <Badge variant="outline">
-                          <BotIcon className="size-3" aria-hidden="true" />
-                          ربات
-                        </Badge>
-                      ) : null}
-                    </Flex>
-                    <Text variant="sub-text" inline>
-                      <span dir="ltr" className="break-all">
-                        {prepared.telegramAccount.username}
-                      </span>{" "}
-                      · شناسه:{" "}
-                      <span dir="ltr" className="break-all">
-                        {prepared.telegramAccount.id}
-                      </span>
-                    </Text>
+                <Flex direction="col" gap="none" className="min-w-0 break-words">
+                  <Flex alignItems="center" gap="sm" wrap="wrap">
+                    <Text variant="title">{prepared.telegramAccount.fullName}</Text>
+                    {prepared.telegramAccount.isVerified ? (
+                      <Badge variant="default">
+                        <BadgeCheckIcon className="size-3" aria-hidden="true" />
+                        تاییدشده
+                      </Badge>
+                    ) : null}
+                    {prepared.telegramAccount.isPremium ? (
+                      <Badge variant="secondary">
+                        <CrownIcon className="size-3" aria-hidden="true" />
+                        پرمیوم
+                      </Badge>
+                    ) : null}
+                    {prepared.telegramAccount.isBot ? (
+                      <Badge variant="outline">
+                        <BotIcon className="size-3" aria-hidden="true" />
+                        ربات
+                      </Badge>
+                    ) : null}
                   </Flex>
-                </div>
-              </div>
+                  <Text variant="sub-text" inline>
+                    <Text variant="sub-text" inline dir="ltr" className="break-all">
+                      {prepared.telegramAccount.username}
+                    </Text>{" "}
+                    · شناسه:{" "}
+                    <Text variant="sub-text" inline dir="ltr" className="break-all">
+                      {prepared.telegramAccount.id}
+                    </Text>
+                  </Text>
+                </Flex>
+              </Flex>
 
               <Badge variant="outline">
                 {prepared.telegramAccount.source === "mtproto"
@@ -677,9 +689,9 @@ function BuyStarsForm({
                   : "پیش‌نمایش آزمایشی"}
               </Badge>
             </Flex>
-          </div>
+          </Container>
 
-          <div className="bg-background/75 border-border/80 p-space-md rounded-2xl border">
+          <Container className="bg-background/75 border-border/80 p-space-md rounded-2xl border">
             <Flex direction="col" gap="sm" alignItems="stretch">
               <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                 <Text variant="sub-text">تعداد استارز</Text>
@@ -696,14 +708,12 @@ function BuyStarsForm({
               <Separator />
               <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                 <Text variant="title">مبلغ نهایی قابل پرداخت</Text>
-                <Text variant="title">
-                  <span className="text-primary">
-                    {PRICE_FORMATTER.format(prepared.quote.totalAmountIrt)} تومان
-                  </span>
+                <Text variant="title" className="text-primary">
+                  {PRICE_FORMATTER.format(prepared.quote.totalAmountIrt)} تومان
                 </Text>
               </Flex>
             </Flex>
-          </div>
+          </Container>
 
           {prepared.quote.requiresKyc ? (
             <Form of={kycForm} onSubmit={handleKycConfirmedSubmit}>

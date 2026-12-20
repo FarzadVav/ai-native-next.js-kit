@@ -9,6 +9,7 @@ import Flex from "@/shared/ui/flex";
 import Grid from "@/shared/ui/grid";
 import Text from "@/shared/ui/text";
 import Spacer from "@/shared/ui/spacer";
+import Container from "@/shared/ui/container";
 import { Badge } from "@/shared/ui/badge";
 import { toast } from "@/shared/ui/toast";
 import { Button } from "@/shared/ui/button";
@@ -143,8 +144,8 @@ function UserSupportTicketThread({ ticket, currentUserId }: UserSupportTicketThr
                   {ticket.order.telegramUsername ? (
                     <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                       <Text variant="sub-text">آیدی تلگرام</Text>
-                      <Text dir="ltr">
-                        <span className="break-all">{ticket.order.telegramUsername}</span>
+                      <Text dir="ltr" className="break-all">
+                        {ticket.order.telegramUsername}
                       </Text>
                     </Flex>
                   ) : null}
@@ -178,16 +179,14 @@ function UserSupportTicketThread({ ticket, currentUserId }: UserSupportTicketThr
                   </Flex>
                   <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                     <Text variant="sub-text">کد پیگیری (Ref ID)</Text>
-                    <Text dir="ltr">
-                      <span className="break-all">{ticket.payment.refId ?? "—"}</span>
+                    <Text dir="ltr" className="break-all">
+                      {ticket.payment.refId ?? "—"}
                     </Text>
                   </Flex>
                   <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                     <Text variant="sub-text">Authority</Text>
-                    <Text variant="sub-text" dir="ltr">
-                      <span className="break-all">
-                        {ticket.payment.authority ? ticket.payment.authority.slice(0, 14) : "—"}
-                      </span>
+                    <Text variant="sub-text" dir="ltr" className="break-all">
+                      {ticket.payment.authority ? ticket.payment.authority.slice(0, 14) : "—"}
                     </Text>
                   </Flex>
                   <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
@@ -217,12 +216,12 @@ function UserSupportTicketThread({ ticket, currentUserId }: UserSupportTicketThr
               ticket.messages.map((message) => {
                 const isAdminMessage = message.senderRole === "admin";
                 return (
-                  <div
+                  <Container
                     key={message.id}
                     className={
                       isAdminMessage
-                        ? "border-primary/30 bg-primary/10 me-auto w-full max-w-2xl rounded-xl border p-4"
-                        : "border-border bg-background/60 ms-auto w-full max-w-2xl rounded-xl border p-4"
+                        ? "border-primary/30 bg-primary/10 me-auto max-w-2xl rounded-xl border p-4"
+                        : "border-border bg-background/60 ms-auto max-w-2xl rounded-xl border p-4"
                     }
                   >
                     <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
@@ -241,10 +240,8 @@ function UserSupportTicketThread({ ticket, currentUserId }: UserSupportTicketThr
                       </Text>
                     </Flex>
                     <Spacer size="sm" />
-                    <div className="break-words whitespace-pre-wrap">
-                      <Text>{message.body}</Text>
-                    </div>
-                  </div>
+                    <Text className="break-words whitespace-pre-wrap">{message.body}</Text>
+                  </Container>
                 );
               })
             )}

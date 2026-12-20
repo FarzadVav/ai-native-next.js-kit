@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const spacerVariants = cva("shrink-0", {
@@ -88,18 +89,20 @@ const spacerVariants = cva("shrink-0", {
   },
 });
 
-type SpacerProps = VariantProps<typeof spacerVariants>;
+type SpacerProps = ComponentProps<"div"> & VariantProps<typeof spacerVariants>;
 
-function Spacer({ size, orientation, withBorder }: SpacerProps) {
+function Spacer({ size, orientation, withBorder, className, ...props }: SpacerProps) {
   return (
     <div
       aria-hidden="true"
+      {...props}
       className={cn(
         spacerVariants({
           size,
           orientation,
           withBorder,
         }),
+        className,
       )}
     />
   );

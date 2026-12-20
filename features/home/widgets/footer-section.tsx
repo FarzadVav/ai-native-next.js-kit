@@ -55,50 +55,53 @@ function TrustBadgeIcon({ type }: { type: (typeof TRUST_BADGES)[number]["icon"] 
 function FooterSection() {
   return (
     <footer className="mobile:rounded-t-[36px] relative overflow-hidden rounded-t-[24px] bg-linear-to-b from-[#13202e] via-[#0e1824] to-[#091018]">
-      <div
+      <Container
         aria-hidden="true"
         className="via-primary/45 pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent to-transparent"
       />
-      <div
+      <Container
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_65%_55%_at_50%_0%,rgba(50,171,231,0.20),rgba(50,171,231,0.06)_48%,transparent_78%)]"
       />
-      <div
+      <Container
         aria-hidden="true"
         className="bg-primary/14 pointer-events-none absolute start-1/4 -top-24 size-72 rounded-full blur-[110px]"
       />
-      <div
+      <Container
         aria-hidden="true"
         className="bg-secondary/10 pointer-events-none absolute end-1/4 top-4 size-56 rounded-full blur-[100px]"
       />
-      <div
+      <Container
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-80 [background-image:linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_60%_65%_at_50%_10%,black,transparent)] [background-size:44px_44px] opacity-15"
       />
 
       <Container width="desktop" withPadding>
-        <div className="tablet:py-20 relative z-10 py-12 text-center">
-          <Flex direction="col" alignItems="center" gap="lg">
-            <Text variant="heading" render="h2">
-              سفارش استارز تلگرام خود را همین حالا ثبت کنید
-            </Text>
-            <Text variant="sub-text">
-              کمتر از ۲ دقیقه تا دریافت آنی استارز در حساب تلگرام شما، با پشتیبانی ۲۴ ساعته و نرخ
-              لحظه‌ای دلار
-            </Text>
-            <Flex gap="md" wrap="wrap" justifyBetween="center">
-              <LinkButton href="/#buy-stars" size="lg">
-                <SparklesIcon className="size-4" aria-hidden="true" />
-                خرید استارز
-                <ArrowLeftIcon className="size-4" aria-hidden="true" />
-              </LinkButton>
-              <LinkButton href="/user/support" variant="outline" size="lg">
-                <MessageCircleIcon className="size-4" aria-hidden="true" />
-                ارتباط با پشتیبانی
-              </LinkButton>
-            </Flex>
+        <Flex
+          direction="col"
+          alignItems="center"
+          gap="lg"
+          className="tablet:py-20 relative z-10 py-12 text-center"
+        >
+          <Text variant="heading" render="h2">
+            سفارش استارز تلگرام خود را همین حالا ثبت کنید
+          </Text>
+          <Text variant="sub-text">
+            کمتر از ۲ دقیقه تا دریافت آنی استارز در حساب تلگرام شما، با پشتیبانی ۲۴ ساعته و نرخ
+            لحظه‌ای دلار
+          </Text>
+          <Flex gap="md" wrap="wrap" justifyBetween="center">
+            <LinkButton href="/#buy-stars" size="lg">
+              <SparklesIcon className="size-4" aria-hidden="true" />
+              خرید استارز
+              <ArrowLeftIcon className="size-4" aria-hidden="true" />
+            </LinkButton>
+            <LinkButton href="/user/support" variant="outline" size="lg">
+              <MessageCircleIcon className="size-4" aria-hidden="true" />
+              ارتباط با پشتیبانی
+            </LinkButton>
           </Flex>
-        </div>
+        </Flex>
 
         <Separator />
 
@@ -151,15 +154,19 @@ function FooterSection() {
             <Text variant="title">نمادهای اعتماد</Text>
             <Grid cols={3} gap="sm">
               {TRUST_BADGES.map((badge) => (
-                <div
+                <Flex
                   key={badge.title}
-                  className="bg-card/70 border-border/70 mobile:p-3 flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border p-2 text-center backdrop-blur-sm"
+                  direction="col"
+                  alignItems="center"
+                  justifyBetween="center"
+                  gap="sm"
+                  className="bg-card/70 border-border/70 mobile:p-3 min-w-0 rounded-2xl border p-2 text-center backdrop-blur-sm"
                 >
                   <TrustBadgeIcon type={badge.icon} />
                   <Text variant="sub-text" inline>
                     {badge.title}
                   </Text>
-                </div>
+                </Flex>
               ))}
             </Grid>
             <Text variant="sub-text">پرداخت تحت نظارت شبکه شاپرک و درگاه رسمی</Text>
@@ -170,16 +177,20 @@ function FooterSection() {
 
         <Separator />
 
-        <div className="py-space-lg mobile:text-start text-center">
-          <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
-            <Text variant="sub-text" inline>
-              © ۱۴۰۵ گت استارز (GetStars). تمامی حقوق برای فروشگاه استارز تلگرام محفوظ است.
-            </Text>
-            <Text variant="sub-text" inline>
-              طراحی و مهندسی بر پایه نرخ لحظه‌ای و امنیت تراکنش
-            </Text>
-          </Flex>
-        </div>
+        <Flex
+          alignItems="center"
+          justifyBetween="space-between"
+          wrap="wrap"
+          gap="sm"
+          className="py-space-lg mobile:text-start text-center"
+        >
+          <Text variant="sub-text" inline>
+            © ۱۴۰۵ گت استارز (GetStars). تمامی حقوق برای فروشگاه استارز تلگرام محفوظ است.
+          </Text>
+          <Text variant="sub-text" inline>
+            طراحی و مهندسی بر پایه نرخ لحظه‌ای و امنیت تراکنش
+          </Text>
+        </Flex>
       </Container>
     </footer>
   );

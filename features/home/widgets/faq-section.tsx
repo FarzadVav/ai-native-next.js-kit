@@ -46,17 +46,15 @@ function FaqSection() {
   return (
     <section id="faq" aria-labelledby="faq-heading">
       <Container width="tablet" withPadding>
-        <div className="text-center">
-          <Flex direction="col" alignItems="center" gap="md">
-            <Badge variant="outline">پاسخ به ابهامات</Badge>
-            <Text id="faq-heading" variant="heading" render="h2">
-              سوالات متداول
-            </Text>
-            <Text variant="sub-text">
-              هر آنچه پیش از خرید استارز تلگرام باید درباره امنیت، قیمت و نحوه تحویل بدانید
-            </Text>
-          </Flex>
-        </div>
+        <Flex direction="col" alignItems="center" gap="md" className="text-center">
+          <Badge variant="outline">پاسخ به ابهامات</Badge>
+          <Text id="faq-heading" variant="heading" render="h2">
+            سوالات متداول
+          </Text>
+          <Text variant="sub-text">
+            هر آنچه پیش از خرید استارز تلگرام باید درباره امنیت، قیمت و نحوه تحویل بدانید
+          </Text>
+        </Flex>
 
         <Spacer size="lg" />
 

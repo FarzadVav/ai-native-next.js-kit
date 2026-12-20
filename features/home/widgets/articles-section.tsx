@@ -38,17 +38,15 @@ function ArticlesSection() {
   return (
     <section id="articles" aria-labelledby="articles-heading">
       <Container width="desktop" withPadding>
-        <div className="text-center">
-          <Flex direction="col" alignItems="center" gap="md">
-            <Badge variant="outline">وبلاگ و راهنما</Badge>
-            <Text id="articles-heading" variant="heading" render="h2">
-              جدیدترین مقالات گت استارز
-            </Text>
-            <Text variant="sub-text">
-              ۶ مقاله اخیر درباره استارز تلگرام، امنیت خرید، مینی‌اپ‌ها و کسب درآمد از کانال‌ها
-            </Text>
-          </Flex>
-        </div>
+        <Flex direction="col" alignItems="center" gap="md" className="text-center">
+          <Badge variant="outline">وبلاگ و راهنما</Badge>
+          <Text id="articles-heading" variant="heading" render="h2">
+            جدیدترین مقالات گت استارز
+          </Text>
+          <Text variant="sub-text">
+            ۶ مقاله اخیر درباره استارز تلگرام، امنیت خرید، مینی‌اپ‌ها و کسب درآمد از کانال‌ها
+          </Text>
+        </Flex>
 
         <Spacer size="lg" />
 

@@ -439,12 +439,10 @@ function AdminOrdersTable({ orders, currentUserId }: AdminOrdersTableProps) {
                 {selectedOrder.telegramUsername ? (
                   <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                     <Text variant="sub-text">حساب تلگرام مقصد</Text>
-                    <Text dir="ltr">
-                      <span className="break-all">
-                        {selectedOrder.telegramDisplayName
-                          ? `${selectedOrder.telegramDisplayName} (${selectedOrder.telegramUsername})`
-                          : selectedOrder.telegramUsername}
-                      </span>
+                    <Text dir="ltr" className="break-all">
+                      {selectedOrder.telegramDisplayName
+                        ? `${selectedOrder.telegramDisplayName} (${selectedOrder.telegramUsername})`
+                        : selectedOrder.telegramUsername}
                     </Text>
                   </Flex>
                 ) : null}
@@ -475,20 +473,20 @@ function AdminOrdersTable({ orders, currentUserId }: AdminOrdersTableProps) {
                 </Flex>
                 <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                   <Text variant="sub-text">کد پیگیری (Ref ID)</Text>
-                  <Text dir="ltr">
-                    <span className="break-all">{selectedOrder.payment.refId ?? "—"}</span>
+                  <Text dir="ltr" className="break-all">
+                    {selectedOrder.payment.refId ?? "—"}
                   </Text>
                 </Flex>
                 <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                   <Text variant="sub-text">شماره کارت</Text>
-                  <Text dir="ltr">
-                    <span className="break-all">{selectedOrder.payment.cardPan ?? "—"}</span>
+                  <Text dir="ltr" className="break-all">
+                    {selectedOrder.payment.cardPan ?? "—"}
                   </Text>
                 </Flex>
                 <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                   <Text variant="sub-text">Authority</Text>
-                  <Text variant="sub-text" dir="ltr">
-                    <span className="break-all">{selectedOrder.payment.authority ?? "—"}</span>
+                  <Text variant="sub-text" dir="ltr" className="break-all">
+                    {selectedOrder.payment.authority ?? "—"}
                   </Text>
                 </Flex>
               </Flex>

@@ -16,17 +16,15 @@ function ArticlesPage({ searchParams }: ArticlesPageProps) {
   return (
     <PageWrapper withHeaderHeight>
       <Container width="desktop" withPadding withSpacing="y">
-        <div className="text-center">
-          <Flex direction="col" alignItems="center" gap="md">
-            <Badge variant="outline">وبلاگ و راهنمای گت استارز</Badge>
-            <Text variant="heading" render="h1">
-              مقالات و آموزش‌های استارز تلگرام
-            </Text>
-            <Text variant="sub-text">
-              جستجو و مطالعه راهنماهای تخصصی درباره خرید امن، کاربردها و اکوسیستم تلگرام
-            </Text>
-          </Flex>
-        </div>
+        <Flex direction="col" alignItems="center" gap="md" className="text-center">
+          <Badge variant="outline">وبلاگ و راهنمای گت استارز</Badge>
+          <Text variant="heading" render="h1">
+            مقالات و آموزش‌های استارز تلگرام
+          </Text>
+          <Text variant="sub-text">
+            جستجو و مطالعه راهنماهای تخصصی درباره خرید امن، کاربردها و اکوسیستم تلگرام
+          </Text>
+        </Flex>
 
         <Suspense
           fallback={

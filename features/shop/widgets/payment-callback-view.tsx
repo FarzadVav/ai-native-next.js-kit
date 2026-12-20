@@ -77,9 +77,7 @@ async function PaymentCallbackView({ authority, status }: PaymentCallbackViewPro
         <Flex direction="col" gap="sm" alignItems="stretch">
           <Flex justifyBetween="space-between" alignItems="center" wrap="wrap" gap="sm">
             <Text variant="sub-text">شناسه سفارش</Text>
-            <Text>
-              <span dir="ltr">{order.id.slice(0, 8)}</span>
-            </Text>
+            <Text dir="ltr">{order.id.slice(0, 8)}</Text>
           </Flex>
           <Flex justifyBetween="space-between" alignItems="center" wrap="wrap" gap="sm">
             <Text variant="sub-text">شرح سفارش</Text>
@@ -94,12 +92,12 @@ async function PaymentCallbackView({ authority, status }: PaymentCallbackViewPro
           {order.telegramUsername ? (
             <Flex justifyBetween="space-between" alignItems="center" wrap="wrap" gap="sm">
               <Text variant="sub-text">حساب تلگرام مقصد</Text>
-              <Text>
-                <span className="break-all">
-                  {order.telegramDisplayName ? `${order.telegramDisplayName} (` : ""}
-                  <span dir="ltr">{order.telegramUsername}</span>
-                  {order.telegramDisplayName ? ")" : ""}
-                </span>
+              <Text className="break-all">
+                {order.telegramDisplayName ? `${order.telegramDisplayName} (` : ""}
+                <Text inline dir="ltr" className="text-[length:inherit]">
+                  {order.telegramUsername}
+                </Text>
+                {order.telegramDisplayName ? ")" : ""}
               </Text>
             </Flex>
           ) : null}
@@ -118,30 +116,24 @@ async function PaymentCallbackView({ authority, status }: PaymentCallbackViewPro
           {order.payment.refId ? (
             <Flex justifyBetween="space-between" alignItems="center" wrap="wrap" gap="sm">
               <Text variant="sub-text">کد پیگیری</Text>
-              <Text>
-                <span dir="ltr" className="break-all">
-                  {order.payment.refId}
-                </span>
+              <Text dir="ltr" className="break-all">
+                {order.payment.refId}
               </Text>
             </Flex>
           ) : null}
           {order.payment.cardPan ? (
             <Flex justifyBetween="space-between" alignItems="center" wrap="wrap" gap="sm">
               <Text variant="sub-text">شماره کارت</Text>
-              <Text>
-                <span dir="ltr" className="break-all">
-                  {order.payment.cardPan}
-                </span>
+              <Text dir="ltr" className="break-all">
+                {order.payment.cardPan}
               </Text>
             </Flex>
           ) : null}
           {order.payment.authority ? (
             <Flex justifyBetween="space-between" alignItems="center" wrap="wrap" gap="sm">
               <Text variant="sub-text">شناسه تراکنش</Text>
-              <Text>
-                <span dir="ltr" className="break-all">
-                  {order.payment.authority}
-                </span>
+              <Text dir="ltr" className="break-all">
+                {order.payment.authority}
               </Text>
             </Flex>
           ) : null}

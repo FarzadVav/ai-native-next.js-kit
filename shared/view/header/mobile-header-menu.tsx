@@ -6,6 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { MenuIcon, XIcon } from "lucide-react";
 
 import Flex from "@/shared/ui/flex";
+import Container from "@/shared/ui/container";
 import { Button } from "@/shared/ui/button";
 import BrandLogo from "@/shared/view/brand-logo";
 
@@ -47,7 +48,7 @@ function MobileHeaderMenu({ links, drawerFooter }: MobileHeaderMenuProps) {
 
   return (
     <>
-      <div className="tablet:hidden shrink-0">
+      <Container className="tablet:hidden w-auto shrink-0">
         <Button
           type="button"
           variant="outline"
@@ -58,23 +59,30 @@ function MobileHeaderMenu({ links, drawerFooter }: MobileHeaderMenuProps) {
         >
           <MenuIcon className="size-4" aria-hidden="true" />
         </Button>
-      </div>
+      </Container>
 
       {open
         ? createPortal(
-            <div
-              className="tablet:hidden fixed inset-0 z-50 flex"
+            <Flex
+              alignItems="stretch"
+              gap="none"
+              className="tablet:hidden fixed inset-0 z-50"
               role="dialog"
               aria-modal="true"
               aria-label="منوی ناوبری"
             >
-              <div
+              <Container
                 className="fixed inset-0 bg-black/60 backdrop-blur-xs"
                 aria-hidden="true"
                 onClick={closeMenu}
               />
               <aside className="bg-background text-foreground border-border relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-e shadow-2xl">
-                <div className="border-border flex min-h-16 items-center justify-between gap-2 border-b px-4 py-3">
+                <Flex
+                  alignItems="center"
+                  justifyBetween="space-between"
+                  gap="none"
+                  className="border-border min-h-16 gap-2 border-b px-4 py-3"
+                >
                   <BrandLogo />
                   <Button
                     type="button"
@@ -85,7 +93,7 @@ function MobileHeaderMenu({ links, drawerFooter }: MobileHeaderMenuProps) {
                   >
                     <XIcon className="size-4" aria-hidden="true" />
                   </Button>
-                </div>
+                </Flex>
 
                 <nav
                   className="flex flex-1 flex-col gap-1.5 overflow-y-auto px-3 py-5"
@@ -104,14 +112,14 @@ function MobileHeaderMenu({ links, drawerFooter }: MobileHeaderMenuProps) {
                 </nav>
 
                 {drawerFooter ? (
-                  <div className="border-border border-t p-3" onClick={closeMenu}>
+                  <Container className="border-border border-t p-3" onClick={closeMenu}>
                     <Flex direction="col" gap="sm" alignItems="stretch">
                       {drawerFooter}
                     </Flex>
-                  </div>
+                  </Container>
                 ) : null}
               </aside>
-            </div>,
+            </Flex>,
             document.body,
           )
         : null}

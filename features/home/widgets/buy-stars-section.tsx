@@ -49,26 +49,24 @@ function BuyStarsSection() {
       aria-label="خرید استارز تلگرام"
       className="mobile:py-16 mobile:min-h-[calc(100dvh-5rem)] relative flex min-h-[calc(100dvh-4rem)] w-full items-center overflow-hidden bg-linear-to-br from-[#0e2238] via-[#15487c] to-[#2388c7] py-10"
     >
-      <div
+      <Container
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(50,171,231,0.38),transparent_45%),radial-gradient(circle_at_85%_80%,rgba(247,193,0,0.22),transparent_42%)]"
       />
-      <div
+      <Container
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:44px_44px] opacity-20"
       />
 
-      <div className="relative z-10 w-full">
-        <Container width="desktop" withPadding>
-          <Suspense
-            fallback={
-              <BuyStarsWorkspace isAuthenticated={false} initialUnitPriceIrt={STAR_PRICE_IRT} />
-            }
-          >
-            <BuyStarsDynamicContent />
-          </Suspense>
-        </Container>
-      </div>
+      <Container width="desktop" withPadding className="relative z-10">
+        <Suspense
+          fallback={
+            <BuyStarsWorkspace isAuthenticated={false} initialUnitPriceIrt={STAR_PRICE_IRT} />
+          }
+        >
+          <BuyStarsDynamicContent />
+        </Suspense>
+      </Container>
     </section>
   );
 }

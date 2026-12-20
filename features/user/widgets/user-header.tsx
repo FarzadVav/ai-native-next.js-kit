@@ -2,6 +2,8 @@ import type { PropsWithChildren } from "react";
 import { ShieldIcon, SparklesIcon } from "lucide-react";
 
 import Flex from "@/shared/ui/flex";
+import Text from "@/shared/ui/text";
+import Container from "@/shared/ui/container";
 import { Badge } from "@/shared/ui/badge";
 import LinkButton from "@/shared/ui/link-button";
 import AuthGuard from "@/features/user/providers/auth-guard";
@@ -17,22 +19,29 @@ function UserHeader({ children }: PropsWithChildren) {
 
         return (
           <Flex direction="col" gap="sm" alignItems="stretch">
-            <div className="bg-background/60 border-border rounded-lg border p-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2">
-                  <div className="bg-primary/15 border-primary/30 text-primary flex size-9 shrink-0 items-center justify-center rounded-full border text-sm font-bold">
+            <Container className="bg-background/60 border-border rounded-lg border p-3">
+              <Flex alignItems="center" justifyBetween="space-between" gap="none" className="gap-2">
+                <Flex alignItems="center" gap="none" className="min-w-0 gap-2">
+                  <Flex
+                    alignItems="center"
+                    justifyBetween="center"
+                    gap="none"
+                    className="bg-primary/15 border-primary/30 text-primary size-9 shrink-0 rounded-full border text-sm font-bold"
+                  >
                     {displayName.charAt(0)}
-                  </div>
-                  <div className="flex min-w-0 flex-col">
-                    <span className="truncate text-sm font-medium">{displayName}</span>
-                    <span className="text-muted-foreground truncate text-xs" dir="ltr">
+                  </Flex>
+                  <Flex direction="col" gap="none" alignItems="stretch" className="min-w-0">
+                    <Text inline className="truncate text-sm font-medium">
+                      {displayName}
+                    </Text>
+                    <Text variant="sub-text" inline className="truncate" dir="ltr">
                       {session.phoneNumber ?? "—"}
-                    </span>
-                  </div>
-                </div>
+                    </Text>
+                  </Flex>
+                </Flex>
                 {session.role === "admin" ? <Badge variant="secondary">مدیر</Badge> : null}
-              </div>
-            </div>
+              </Flex>
+            </Container>
 
             {session.role === "admin" ? (
               <LinkButton href="/admin" variant="secondary" size="sm">

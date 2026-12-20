@@ -2,6 +2,7 @@ import { BookOpenIcon, SparklesIcon } from "lucide-react";
 
 import Flex from "@/shared/ui/flex";
 import Text from "@/shared/ui/text";
+import Container from "@/shared/ui/container";
 import { Badge } from "@/shared/ui/badge";
 
 type ArticleCoverProps = {
@@ -16,7 +17,7 @@ function ArticleCover({ title, imageUrl, category, size = "card" }: ArticleCover
 
   if (imageUrl.trim().length > 0) {
     return (
-      <div className={`bg-card relative ${heightClass} w-full overflow-hidden`}>
+      <Container className={`bg-card relative ${heightClass} overflow-hidden`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={imageUrl}
@@ -24,19 +25,23 @@ function ArticleCover({ title, imageUrl, category, size = "card" }: ArticleCover
           className="h-full w-full object-cover"
           loading={size === "hero" ? "eager" : "lazy"}
         />
-        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#091018]/75 via-transparent to-[#091018]/30" />
-        <div className="p-space-md absolute inset-x-0 top-0">
+        <Container className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#091018]/75 via-transparent to-[#091018]/30" />
+        <Container className="p-space-md absolute inset-x-0 top-0">
           <Badge variant="secondary">{category}</Badge>
-        </div>
-      </div>
+        </Container>
+      </Container>
     );
   }
 
   return (
-    <div
-      className={`p-space-lg relative flex ${heightClass} w-full flex-col justify-between overflow-hidden bg-linear-to-br from-[#133256] via-[#1c5998] to-[#32abe7]/70`}
+    <Flex
+      direction="col"
+      alignItems="stretch"
+      justifyBetween="space-between"
+      gap="none"
+      className={`p-space-lg relative ${heightClass} w-full overflow-hidden bg-linear-to-br from-[#133256] via-[#1c5998] to-[#32abe7]/70`}
     >
-      <div
+      <Container
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:28px_28px] opacity-25"
       />
@@ -50,7 +55,7 @@ function ArticleCover({ title, imageUrl, category, size = "card" }: ArticleCover
           مجله گت استارز
         </Text>
       </Flex>
-    </div>
+    </Flex>
   );
 }
 

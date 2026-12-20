@@ -298,12 +298,10 @@ function UserOrdersTable({ orders, userId }: UserOrdersTableProps) {
                 {selectedOrder.telegramUsername ? (
                   <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                     <Text variant="sub-text">حساب تلگرام مقصد</Text>
-                    <Text dir="ltr">
-                      <span className="break-all">
-                        {selectedOrder.telegramDisplayName
-                          ? `${selectedOrder.telegramDisplayName} (${selectedOrder.telegramUsername})`
-                          : selectedOrder.telegramUsername}
-                      </span>
+                    <Text dir="ltr" className="break-all">
+                      {selectedOrder.telegramDisplayName
+                        ? `${selectedOrder.telegramDisplayName} (${selectedOrder.telegramUsername})`
+                        : selectedOrder.telegramUsername}
                     </Text>
                   </Flex>
                 ) : null}
@@ -341,8 +339,8 @@ function UserOrdersTable({ orders, userId }: UserOrdersTableProps) {
                 </Flex>
                 <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                   <Text variant="sub-text">کد پیگیری (Ref ID)</Text>
-                  <Text dir="ltr">
-                    <span className="break-all">{selectedOrder.payment.refId ?? "—"}</span>
+                  <Text dir="ltr" className="break-all">
+                    {selectedOrder.payment.refId ?? "—"}
                   </Text>
                 </Flex>
                 <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">

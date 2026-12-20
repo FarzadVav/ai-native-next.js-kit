@@ -224,20 +224,20 @@ function UserPaymentsTable({ orders, userId }: UserPaymentsTableProps) {
                 </Flex>
                 <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                   <Text variant="sub-text">کد پیگیری (Ref ID)</Text>
-                  <Text dir="ltr">
-                    <span className="break-all">{selectedOrder.payment.refId ?? "—"}</span>
+                  <Text dir="ltr" className="break-all">
+                    {selectedOrder.payment.refId ?? "—"}
                   </Text>
                 </Flex>
                 <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                   <Text variant="sub-text">شناسه Authority</Text>
-                  <Text variant="sub-text" dir="ltr">
-                    <span className="break-all">{selectedOrder.payment.authority ?? "—"}</span>
+                  <Text variant="sub-text" dir="ltr" className="break-all">
+                    {selectedOrder.payment.authority ?? "—"}
                   </Text>
                 </Flex>
                 <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">
                   <Text variant="sub-text">شماره کارت پرداخت‌کننده</Text>
-                  <Text dir="ltr">
-                    <span className="break-all">{selectedOrder.payment.cardPan ?? "—"}</span>
+                  <Text dir="ltr" className="break-all">
+                    {selectedOrder.payment.cardPan ?? "—"}
                   </Text>
                 </Flex>
                 <Flex alignItems="center" justifyBetween="space-between" wrap="wrap" gap="sm">

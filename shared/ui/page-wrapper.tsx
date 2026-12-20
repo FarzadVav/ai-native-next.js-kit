@@ -1,11 +1,11 @@
 import { cn } from "cn";
 import { ComponentProps } from "react";
 
-type PageWrapperProps = Omit<ComponentProps<"div">, "className" | "style"> & {
+type PageWrapperProps = ComponentProps<"div"> & {
   withHeaderHeight?: boolean;
 };
 
-function PageWrapper({ withHeaderHeight, ...p }: PageWrapperProps) {
+function PageWrapper({ withHeaderHeight, className, ...p }: PageWrapperProps) {
   return (
     <div
       className={cn(
@@ -13,6 +13,7 @@ function PageWrapper({ withHeaderHeight, ...p }: PageWrapperProps) {
         withHeaderHeight
           ? "mobile:min-h-[calc(100dvh-5rem)] min-h-[calc(100dvh-4rem)]"
           : "min-h-dvh",
+        className,
       )}
       {...p}
     />

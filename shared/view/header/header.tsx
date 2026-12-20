@@ -15,9 +15,9 @@ const HEADER_NAV_LINKS: readonly HeaderNavLink[] = [
   { href: "/articles", label: "مقالات" },
 ] as const;
 
-function HeaderNavLinks() {
+function HeaderNavLinks({ className }: { className?: string }) {
   return (
-    <Flex alignItems="center" gap="sm" wrap="wrap">
+    <Flex alignItems="center" gap="sm" wrap="wrap" className={className}>
       {HEADER_NAV_LINKS.map((item) => (
         <LinkButton key={item.href} href={item.href} variant="ghost" size="sm">
           {item.label}
@@ -29,23 +29,24 @@ function HeaderNavLinks() {
 
 function Header() {
   return (
-    <header className="bg-background/80 border-border/80 mobile:min-h-20 sticky top-0 z-40 grid min-h-16 items-center border-b backdrop-blur-xl">
-      <Container width="desktop" withPadding>
+    <header className="bg-background/80 border-border/80 mobile:h-20 sticky top-0 z-40 h-16 border-b backdrop-blur-xl">
+      <Container width="desktop" withPadding className="h-full">
         <AuthGuard
           suspenseFallback={
-            <Flex alignItems="center" justifyBetween="space-between" gap="sm">
-              <div className="min-w-0 shrink-0">
-                <BrandLogo />
-              </div>
-              <div className="tablet:block hidden">
-                <HeaderNavLinks />
-              </div>
+            <Flex
+              alignItems="center"
+              justifyBetween="space-between"
+              gap="sm"
+              className="h-full w-full"
+            >
+              <BrandLogo />
+              <HeaderNavLinks className="tablet:flex hidden" />
               <Flex alignItems="center" gap="sm">
-                <div className="mobile:block hidden">
+                <Container className="mobile:block hidden w-auto">
                   <LinkButton href="/#buy-stars" size="sm">
                     خرید استارز
                   </LinkButton>
-                </div>
+                </Container>
                 <MobileHeaderMenu
                   links={HEADER_NAV_LINKS}
                   drawerFooter={
@@ -58,19 +59,20 @@ function Header() {
             </Flex>
           }
           fallback={
-            <Flex alignItems="center" justifyBetween="space-between" gap="sm">
-              <div className="min-w-0 shrink-0">
-                <BrandLogo />
-              </div>
-              <div className="tablet:block hidden">
-                <HeaderNavLinks />
-              </div>
+            <Flex
+              alignItems="center"
+              justifyBetween="space-between"
+              gap="sm"
+              className="h-full w-full"
+            >
+              <BrandLogo />
+              <HeaderNavLinks className="tablet:flex hidden" />
               <Flex alignItems="center" gap="sm">
-                <div className="mobile:block hidden">
+                <Container className="mobile:block hidden w-auto">
                   <LinkButton href="/#buy-stars" variant="outline" size="sm">
                     خرید سریع
                   </LinkButton>
-                </div>
+                </Container>
                 <LoginButton size="sm">ورود / ثبت نام</LoginButton>
                 <MobileHeaderMenu
                   links={HEADER_NAV_LINKS}
@@ -85,23 +87,24 @@ function Header() {
           }
         >
           {(session) => (
-            <Flex alignItems="center" justifyBetween="space-between" gap="sm">
-              <div className="min-w-0 shrink-0">
-                <BrandLogo />
-              </div>
-              <div className="tablet:block hidden">
-                <HeaderNavLinks />
-              </div>
+            <Flex
+              alignItems="center"
+              justifyBetween="space-between"
+              gap="sm"
+              className="h-full w-full"
+            >
+              <BrandLogo />
+              <HeaderNavLinks className="tablet:flex hidden" />
               <Flex alignItems="center" gap="sm">
                 <LinkButton href="/user" variant="outline" size="sm">
                   پروفایل
                 </LinkButton>
                 {session.role === "admin" ? (
-                  <div className="mobile:block hidden">
+                  <Container className="mobile:block hidden w-auto">
                     <LinkButton href="/admin" variant="secondary" size="sm">
                       مدیریت
                     </LinkButton>
-                  </div>
+                  </Container>
                 ) : null}
                 <MobileHeaderMenu
                   links={HEADER_NAV_LINKS}

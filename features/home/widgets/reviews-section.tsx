@@ -34,20 +34,18 @@ function ReviewsSection() {
   return (
     <section id="reviews" aria-labelledby="reviews-heading">
       <Container width="desktop" withPadding>
-        <div className="text-center">
-          <Flex direction="col" alignItems="center" gap="md">
-            <Badge variant="outline">
-              <StarIcon className="text-secondary fill-secondary size-3.5" aria-hidden="true" />
-              تجربه واقعی خریداران تاییدشده
-            </Badge>
-            <Text id="reviews-heading" variant="heading" render="h2">
-              نظرات مشتریان گت استارز
-            </Text>
-            <Text variant="sub-text">
-              دیدگاه خریداران استارز تلگرام از سرعت تحویل، پشتیبانی و قیمت‌گذاری
-            </Text>
-          </Flex>
-        </div>
+        <Flex direction="col" alignItems="center" gap="md" className="text-center">
+          <Badge variant="outline">
+            <StarIcon className="text-secondary fill-secondary size-3.5" aria-hidden="true" />
+            تجربه واقعی خریداران تاییدشده
+          </Badge>
+          <Text id="reviews-heading" variant="heading" render="h2">
+            نظرات مشتریان گت استارز
+          </Text>
+          <Text variant="sub-text">
+            دیدگاه خریداران استارز تلگرام از سرعت تحویل، پشتیبانی و قیمت‌گذاری
+          </Text>
+        </Flex>
 
         <Spacer size="lg" />
 

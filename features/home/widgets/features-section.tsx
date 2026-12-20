@@ -41,9 +41,14 @@ async function FeaturesListContent() {
             >
               <CardHeader>
                 <Flex alignItems="center" justifyBetween="space-between" wrap="wrap">
-                  <div className="bg-primary/15 border-primary/30 flex size-12 items-center justify-center rounded-2xl border">
+                  <Flex
+                    alignItems="center"
+                    justifyBetween="center"
+                    gap="none"
+                    className="bg-primary/15 border-primary/30 size-12 rounded-2xl border"
+                  >
                     <FeatureIcon icon={item.icon} />
-                  </div>
+                  </Flex>
                   {item.badge ? <Badge variant="secondary">{item.badge}</Badge> : null}
                 </Flex>
                 <Spacer size="sm" />
@@ -62,9 +67,14 @@ async function FeaturesListContent() {
           {standardCards.map((item) => (
             <Card key={item.id} className="border-border/80 justify-between">
               <CardHeader>
-                <div className="bg-background/80 border-border flex size-11 items-center justify-center rounded-2xl border">
+                <Flex
+                  alignItems="center"
+                  justifyBetween="center"
+                  gap="none"
+                  className="bg-background/80 border-border size-11 rounded-2xl border"
+                >
                   <FeatureIcon icon={item.icon} />
-                </div>
+                </Flex>
                 <Spacer size="sm" />
                 <CardTitle>{item.title}</CardTitle>
                 <CardDescription className="leading-relaxed">{item.description}</CardDescription>
@@ -81,17 +91,15 @@ function FeaturesSection() {
   return (
     <section id="features" aria-labelledby="features-heading">
       <Container width="desktop" withPadding>
-        <div className="text-center">
-          <Flex direction="col" alignItems="center" gap="md">
-            <Badge variant="outline">چرا گت استارز؟</Badge>
-            <Text id="features-heading" variant="heading" render="h2">
-              یک پلتفرم یکپارچه برای خرید استارز
-            </Text>
-            <Text variant="sub-text">
-              سرعت، شفافیت قیمت و امنیت کامل در تمام مراحل خرید و دریافت استارز تلگرام
-            </Text>
-          </Flex>
-        </div>
+        <Flex direction="col" alignItems="center" gap="md" className="text-center">
+          <Badge variant="outline">چرا گت استارز؟</Badge>
+          <Text id="features-heading" variant="heading" render="h2">
+            یک پلتفرم یکپارچه برای خرید استارز
+          </Text>
+          <Text variant="sub-text">
+            سرعت، شفافیت قیمت و امنیت کامل در تمام مراحل خرید و دریافت استارز تلگرام
+          </Text>
+        </Flex>
 
         <Spacer size="lg" />
 
@@ -109,12 +117,10 @@ function FeaturesSection() {
 
         <Spacer size="element" />
 
-        <div className="text-center">
-          <Flex direction="col" alignItems="center" gap="sm">
-            <Text variant="title">نحوه شروع و دریافت استارز</Text>
-            <Text variant="sub-text">تنها در سه قدم ساده استارز را به اکانت خود اضافه کنید</Text>
-          </Flex>
-        </div>
+        <Flex direction="col" alignItems="center" gap="sm" className="text-center">
+          <Text variant="title">نحوه شروع و دریافت استارز</Text>
+          <Text variant="sub-text">تنها در سه قدم ساده استارز را به اکانت خود اضافه کنید</Text>
+        </Flex>
 
         <Spacer size="lg" />
 
