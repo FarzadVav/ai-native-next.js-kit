@@ -109,7 +109,7 @@ function FooterSection() {
 
         <Grid cols={{ base: 1, mobile: 2, tablet: 4 }} gap="lg">
           <Flex direction="col" gap="md">
-            <BrandLogo showSubtext />
+            <BrandLogo />
             <Text variant="sub-text">
               گت استارز (GetStars) پلتفرم تخصصی خرید سریع، قانونی و بدون واسطه ارز دیجیتال استارز
               تلگرام است که با اتصال مستقیم به درگاه پرداخت امن و استعلام لحظه‌ای حساب تلگرام،
